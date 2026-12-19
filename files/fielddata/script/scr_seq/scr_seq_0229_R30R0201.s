@@ -186,7 +186,7 @@ scr_seq_R30R0201_002:
 	WaitMovement
 	BufferPlayersName 0
 	GetGameVersion VAR_SPECIAL_RESULT
-	Compare VAR_SPECIAL_RESULT, 7
+	Compare VAR_SPECIAL_RESULT, VERSION_HEARTGOLD
 	GoToIfNe _02B0
 	SetVar VAR_SPECIAL_x8004, 535
 	GoTo _02B6

@@ -870,7 +870,7 @@ scr_seq_T25R1101_002:
 	TouchscreenMenuHide
 	ScrCmd_116 0, 20, 2
 	GetGameVersion VAR_TEMP_x4000
-	Compare VAR_TEMP_x4000, 7
+	Compare VAR_TEMP_x4000, VERSION_HEARTGOLD
 	GoToIfNe _0EC7
 	GoTo _0ECD
 
@@ -939,7 +939,7 @@ _0FD5:
 	GoToIfEq _1016
 	CloseMsg
 	GetGameVersion VAR_TEMP_x4000
-	Compare VAR_TEMP_x4000, 7
+	Compare VAR_TEMP_x4000, VERSION_HEARTGOLD
 	GoToIfNe _1010
 	GoTo _0ECD
 
@@ -1006,7 +1006,7 @@ _10FB:
 _10FF:
 	ScrCmd_118 0
 	GetGameVersion VAR_TEMP_x4000
-	Compare VAR_TEMP_x4000, 7
+	Compare VAR_TEMP_x4000, VERSION_HEARTGOLD
 	GoToIfNe _111F
 	GoTo _0ECD
 
@@ -1080,7 +1080,7 @@ _11C8:
 _11D3:
 	NPCMsg msg_0599_T25R1101_00009
 	GetGameVersion VAR_TEMP_x4000
-	Compare VAR_TEMP_x4000, 7
+	Compare VAR_TEMP_x4000, VERSION_HEARTGOLD
 	GoToIfNe _11F3
 	GoTo _0ECD
 

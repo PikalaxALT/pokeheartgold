@@ -7,6 +7,8 @@
 #include "constants/badge.h"
 #include "constants/flags.h"
 #include "constants/game_stats.h"
+
+#include "config.h"
 // #include "constants/global.h"
 #include "constants/global_fieldmap.h"
 #include "constants/init_script_types.h"

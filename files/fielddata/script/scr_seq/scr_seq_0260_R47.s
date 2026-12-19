@@ -15,7 +15,7 @@ scr_seq_R47_000:
 	SetVar VAR_UNK_40EB, 1
 	SetFlag FLAG_UNK_9C9
 	GetGameVersion VAR_TEMP_x4000
-	Compare VAR_TEMP_x4000, 7
+	Compare VAR_TEMP_x4000, VERSION_HEARTGOLD
 	GoToIfNe _004F
 	MoveWarp 4, 87, 385
 	MoveWarp 5, 87, 389
@@ -72,7 +72,7 @@ scr_seq_R47_002:
 	Compare VAR_SCENE_EMBEDDED_TOWER, 5
 	GoToIfGe _0162
 	GetGameVersion VAR_TEMP_x4000
-	Compare VAR_TEMP_x4000, 7
+	Compare VAR_TEMP_x4000, VERSION_HEARTGOLD
 	GoToIfNe _0148
 	MoveWarp 4, 87, 385
 	MoveWarp 5, 87, 389

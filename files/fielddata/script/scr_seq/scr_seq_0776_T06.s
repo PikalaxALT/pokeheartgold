@@ -61,7 +61,7 @@ scr_seq_T06_013:
 	ApplyMovement obj_T06_daigo, _0180
 	WaitMovement
 	GetGameVersion VAR_TEMP_x4004
-	Compare VAR_TEMP_x4004, 8
+	Compare VAR_TEMP_x4004, VERSION_SOULSILVER
 	GoToIfEq _0109
 	DrawPokemonPicFromSpecies SPECIES_LATIAS, 1
 	NPCMsg msg_0483_T06_00017

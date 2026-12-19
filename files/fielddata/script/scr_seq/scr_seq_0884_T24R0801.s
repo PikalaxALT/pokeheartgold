@@ -12,7 +12,7 @@ scr_seq_T24R0801_000:
 	LockAll
 	FacePlayer
 	GetGameVersion VAR_SPECIAL_RESULT
-	Compare VAR_SPECIAL_RESULT, 7
+	Compare VAR_SPECIAL_RESULT, VERSION_HEARTGOLD
 	GoToIfNe _002B
 	GoTo _0031
 
