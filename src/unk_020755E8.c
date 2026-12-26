@@ -6,6 +6,8 @@
 #include "gf_3d_vramman.h"
 #include "msgdata.h"
 #include "text.h"
+#include "touchscreen.h"
+#include "unk_02005D10.h"
 
 typedef struct UnkStruct_02075A7C {
     BgConfig *unk_00;
@@ -67,8 +69,10 @@ void sub_02075770(UnkStruct_02075A7C *a0);
 void sub_020757AC(UnkStruct_02075A7C *a0);
 void sub_02075804(UnkStruct_02075A7C *a0, Window *a1, MsgData *a2, int a3);
 void sub_0207584C(UnkStruct_02075A7C *a0, BOOL a1);
+BOOL sub_020758D0(UnkStruct_02075A7C *a0);
 
 extern const s16 _020FFEC4[2][2];
+extern const TouchscreenHitbox _020FFECC[];
 
 ManagedSprite *sub_020755E8(SpriteSystem *spriteSystem, SpriteManager *spriteManager, s16 x, s16 y, u8 animation) {
     extern const ManagedSpriteTemplate _020FFF5C;
@@ -181,4 +185,59 @@ void sub_0207584C(UnkStruct_02075A7C *a0, BOOL a1) {
     ToggleBgLayer(GF_BG_LYR_SUB_1, GF_PLANE_TOGGLE_ON);
     ToggleBgLayer(GF_BG_LYR_SUB_2, GF_PLANE_TOGGLE_ON);
     ManagedSprite_SetDrawFlag(a0->unk_B4, TRUE);
+}
+
+BOOL sub_020758D0(UnkStruct_02075A7C *a0) {
+    BOOL r4 = FALSE;
+    int r6 = TouchscreenHitbox_FindRectAtTouchNew(_020FFECC);
+
+    GF_ASSERT(a0->unk_B8);
+
+    if (r6 != TOUCH_MENU_NO_INPUT) {
+        PlaySE(SEQ_SE_DP_SELECT);
+        switch (r6) {
+        case 0:
+            a0->unk_8B = 1;
+            r4 = TRUE;
+            break;
+        case 1:
+            a0->unk_8B = 2;
+            r4 = TRUE;
+            break;
+        default:
+            GF_ASSERT(FALSE);
+            break;
+        }
+    } else {
+        if (gSystem.newKeys & PAD_KEY_UP) {
+            if (a0->unk_8B != 1) {
+                a0->unk_8B = 1;
+                sub_020757AC(a0);
+                PlaySE(SEQ_SE_DP_SELECT);
+            }
+        } else if (gSystem.newKeys & PAD_KEY_DOWN) {
+            if (a0->unk_8B != 2) {
+                a0->unk_8B = 2;
+                sub_020757AC(a0);
+                PlaySE(SEQ_SE_DP_SELECT);
+            }
+        } else if (gSystem.newKeys & PAD_BUTTON_A) {
+            if (a0->unk_8B == 0) {
+                GF_ASSERT(FALSE);
+                a0->unk_8B = 2;
+            }
+            r4 = TRUE;
+        } else if (gSystem.newKeys & PAD_BUTTON_B) {
+            a0->unk_8B = 2;
+            r4 = TRUE;
+        }
+    }
+
+    if (r4) {
+        sub_020757AC(a0);
+        ManagedSprite_SetAnim(a0->unk_B4, 3);
+        PlaySE(SEQ_SE_DP_SELECT);
+    }
+
+    return r4;
 }
