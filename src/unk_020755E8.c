@@ -50,7 +50,8 @@ typedef struct UnkStruct_02075A7C {
     u8 unk_88;
     u8 unk_89;
     u8 unk_8A;
-    u8 filler_8B[0x21];
+    u8 unk_8B;
+    u8 filler_8C[0x20];
     SpriteSystem *unk_AC;
     SpriteManager *unk_B0;
     ManagedSprite *unk_B4;
@@ -59,6 +60,10 @@ typedef struct UnkStruct_02075A7C {
 
 ManagedSprite *sub_020755E8(SpriteSystem *spriteSystem, SpriteManager *spriteManager, s16 x, s16 y, u8 animation);
 void sub_02075630(UnkStruct_02075A7C *a0);
+void sub_02075770(UnkStruct_02075A7C *a0);
+void sub_020757AC(UnkStruct_02075A7C *a0);
+
+extern const s16 _020FFEC4[2][2];
 
 ManagedSprite *sub_020755E8(SpriteSystem *spriteSystem, SpriteManager *spriteManager, s16 x, s16 y, u8 animation) {
     extern const ManagedSpriteTemplate _020FFF5C;
@@ -104,4 +109,36 @@ void sub_02075630(UnkStruct_02075A7C *a0) {
     a0->unk_B4 = sub_020755E8(a0->unk_AC, a0->unk_B0, 0x80, 0x48, 1);
     ManagedSprite_SetDrawFlag(a0->unk_B4, FALSE);
     a0->unk_B8 = TRUE;
+}
+
+void sub_02075770(UnkStruct_02075A7C *a0) {
+    SpriteSystem *r4 = a0->unk_AC;
+    SpriteManager *r6 = a0->unk_B0;
+
+    GF_ASSERT(a0->unk_B4 != NULL);
+
+    Sprite_DeleteAndFreeResources(a0->unk_B4);
+    SpriteSystem_FreeResourcesAndManager(r4, r6);
+    SpriteSystem_Free(r4);
+    a0->unk_B8 = FALSE;
+}
+
+void sub_020757AC(UnkStruct_02075A7C *a0) {
+    GF_ASSERT(a0->unk_B8);
+    GF_ASSERT(a0->unk_B4 != NULL);
+
+    int r4;
+    switch (a0->unk_8B) {
+    case 1:
+        r4 = 0;
+        break;
+    case 2:
+        r4 = 1;
+        break;
+    default:
+        GF_ASSERT(FALSE);
+        break;
+    }
+
+    ManagedSprite_SetPositionXY(a0->unk_B4, _020FFEC4[r4][0], _020FFEC4[r4][1]);
 }
