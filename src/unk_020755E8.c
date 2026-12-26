@@ -9,6 +9,7 @@
 #include "msgdata.h"
 #include "render_text.h"
 #include "render_window.h"
+#include "screen_fade.h"
 #include "text.h"
 #include "touchscreen.h"
 #include "unk_02005D10.h"
@@ -87,6 +88,7 @@ void sub_02075D08(SysTask *sysTask, void *taskData);
 void sub_02075E14(EvolutionTaskData *taskData);
 void sub_02076E64(EvolutionTaskData *evolutionData, BgConfig *bgConfig);
 void sub_020771E8(EvolutionTaskData *evolutionData);
+void sub_020771A0(BgConfig *bgConfig);
 
 extern const s16 _020FFEC4[2][2];
 extern const TouchscreenHitbox _020FFECC[];
@@ -328,9 +330,9 @@ EvolutionTaskData *sub_02075A7C(Party *party, Pokemon *mon, int species, Options
 
     sub_02076E64(evolutionData, evolutionData->unk_00);
     sub_02075630(evolutionData);
-    AddWindowParameterized(evolutionData->unk_00, evolutionData->unk_04, GF_BG_LYR_MAIN_1, 2, 19, 27, 4, 11, 0x01F);
-    FillWindowPixelBuffer(evolutionData->unk_04, 0xFF);
-    Window_DrawMessageBoxWithScrollCursor(evolutionData->unk_04, FALSE, 0x001, 10);
+    AddWindowParameterized(evolutionData->unk_00, &evolutionData->unk_04[0], GF_BG_LYR_MAIN_1, 2, 19, 27, 4, 11, 0x01F);
+    FillWindowPixelBuffer(&evolutionData->unk_04[0], 0xFF);
+    Window_DrawMessageBoxWithScrollCursor(&evolutionData->unk_04[0], FALSE, 0x001, 10);
     AddWindowParameterized(evolutionData->unk_00, &evolutionData->unk_8C[0], GF_BG_LYR_SUB_2, 3, 8, 26, 2, 15, 0x050);
     AddWindowParameterized(evolutionData->unk_00, &evolutionData->unk_8C[1], GF_BG_LYR_SUB_2, 3, 14, 26, 2, 15, 0x084);
 
@@ -380,4 +382,39 @@ void sub_02075D08(SysTask *sysTask, void *taskData) {
     if (evolutionData->unk_67) {
         SysTask_Destroy(sysTask);
     }
+}
+
+BOOL sub_02075D3C(EvolutionTaskData *evolutionData) {
+    return evolutionData->unk_67 == TRUE;
+}
+
+void sub_02075D4C(EvolutionTaskData *evolutionData) {
+    sub_0200FBF4(PM_LCD_TOP, RGB_BLACK);
+    sub_0200FBF4(PM_LCD_BOTTOM, RGB_BLACK);
+    Main_SetVBlankIntrCB(NULL, NULL);
+    FontID_Release(FONT_UNK_4);
+    sub_02075770(evolutionData);
+    WindowArray_Delete(evolutionData->unk_04, 1);
+    RemoveWindow(&evolutionData->unk_8C[0]);
+    RemoveWindow(&evolutionData->unk_8C[1]);
+    PaletteData_FreeBuffers(evolutionData->unk_14, PLTTBUF_MAIN_BG);
+    PaletteData_FreeBuffers(evolutionData->unk_14, PLTTBUF_SUB_BG);
+    PaletteData_FreeBuffers(evolutionData->unk_14, PLTTBUF_MAIN_OBJ);
+    PaletteData_Free(evolutionData->unk_14);
+    PokepicManager_Delete(evolutionData->unk_18);
+    sub_02016F2C(evolutionData->unk_44);
+    GF_3DVramMan_Delete(evolutionData->unk_34);
+    sub_020771A0(evolutionData->unk_00);
+    DestroyMsgData(evolutionData->unk_08);
+    MessageFormat_Delete(evolutionData->unk_0C);
+    Heap_Free(evolutionData->unk_10);
+    Heap_Free(evolutionData->unk_3C);
+    sub_020164C4(evolutionData->unk_58);
+    Heap_Free(evolutionData->unk_00);
+    NARC_Delete(evolutionData->unk_84);
+    Heap_Free(evolutionData);
+    TextFlags_SetCanABSpeedUpPrint(FALSE);
+    TextFlags_SetCanTouchSpeedUpPrint(FALSE);
+    gSystem.screensFlipped = TRUE;
+    GfGfx_SwapDisplay();
 }
