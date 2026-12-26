@@ -8,6 +8,7 @@
 #include "text.h"
 #include "touchscreen.h"
 #include "unk_02005D10.h"
+#include "yes_no_prompt.h"
 
 typedef struct UnkStruct_02075A7C {
     BgConfig *unk_00;
@@ -70,6 +71,8 @@ void sub_020757AC(UnkStruct_02075A7C *a0);
 void sub_02075804(UnkStruct_02075A7C *a0, Window *a1, MsgData *a2, int a3);
 void sub_0207584C(UnkStruct_02075A7C *a0, BOOL a1);
 BOOL sub_020758D0(UnkStruct_02075A7C *a0);
+BOOL sub_020759CC(UnkStruct_02075A7C *a0);
+YesNoResponse sub_02075A04(UnkStruct_02075A7C *a0);
 
 extern const s16 _020FFEC4[2][2];
 extern const TouchscreenHitbox _020FFECC[];
@@ -197,11 +200,11 @@ BOOL sub_020758D0(UnkStruct_02075A7C *a0) {
         PlaySE(SEQ_SE_DP_SELECT);
         switch (r6) {
         case 0:
-            a0->unk_8B = 1;
+            a0->unk_8B = YESNORESPONSE_YES;
             r4 = TRUE;
             break;
         case 1:
-            a0->unk_8B = 2;
+            a0->unk_8B = YESNORESPONSE_NO;
             r4 = TRUE;
             break;
         default:
@@ -210,25 +213,25 @@ BOOL sub_020758D0(UnkStruct_02075A7C *a0) {
         }
     } else {
         if (gSystem.newKeys & PAD_KEY_UP) {
-            if (a0->unk_8B != 1) {
-                a0->unk_8B = 1;
+            if (a0->unk_8B != YESNORESPONSE_YES) {
+                a0->unk_8B = YESNORESPONSE_YES;
                 sub_020757AC(a0);
                 PlaySE(SEQ_SE_DP_SELECT);
             }
         } else if (gSystem.newKeys & PAD_KEY_DOWN) {
-            if (a0->unk_8B != 2) {
-                a0->unk_8B = 2;
+            if (a0->unk_8B != YESNORESPONSE_NO) {
+                a0->unk_8B = YESNORESPONSE_NO;
                 sub_020757AC(a0);
                 PlaySE(SEQ_SE_DP_SELECT);
             }
         } else if (gSystem.newKeys & PAD_BUTTON_A) {
-            if (a0->unk_8B == 0) {
+            if (a0->unk_8B == YESNORESPONSE_WAIT) {
                 GF_ASSERT(FALSE);
-                a0->unk_8B = 2;
+                a0->unk_8B = YESNORESPONSE_NO;
             }
             r4 = TRUE;
         } else if (gSystem.newKeys & PAD_BUTTON_B) {
-            a0->unk_8B = 2;
+            a0->unk_8B = YESNORESPONSE_NO;
             r4 = TRUE;
         }
     }
@@ -240,4 +243,35 @@ BOOL sub_020758D0(UnkStruct_02075A7C *a0) {
     }
 
     return r4;
+}
+
+BOOL sub_020759CC(UnkStruct_02075A7C *a0) {
+    GF_ASSERT(a0->unk_B8);
+    GF_ASSERT(ManagedSprite_GetActiveAnim(a0->unk_B4) == 3);
+    return !ManagedSprite_IsAnimated(a0->unk_B4);
+}
+
+YesNoResponse sub_02075A04(UnkStruct_02075A7C *a0) {
+    switch (a0->unk_8A) {
+    case 0:
+        if (sub_020758D0(a0)) {
+            ++a0->unk_8A;
+        }
+        break;
+    case 1:
+        if (sub_020759CC(a0)) {
+            GF_ASSERT(a0->unk_B8);
+            GF_ASSERT(a0->unk_8B != YESNORESPONSE_WAIT);
+            ToggleBgLayer(GF_BG_LYR_SUB_1, GF_PLANE_TOGGLE_OFF);
+            ToggleBgLayer(GF_BG_LYR_SUB_2, GF_PLANE_TOGGLE_OFF);
+            ManagedSprite_SetDrawFlag(a0->unk_B4, FALSE);
+            return (YesNoResponse)a0->unk_8B;
+        }
+        break;
+    default:
+        GF_ASSERT(FALSE);
+        break;
+    }
+
+    return YESNORESPONSE_WAIT;
 }
