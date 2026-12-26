@@ -1,8 +1,11 @@
 #include "unk_020755E8.h"
 
+#include "msgdata/msg/msg_0197.h"
+
 #include "bg_window.h"
 #include "gf_3d_vramman.h"
 #include "msgdata.h"
+#include "text.h"
 
 typedef struct UnkStruct_02075A7C {
     BgConfig *unk_00;
@@ -51,7 +54,7 @@ typedef struct UnkStruct_02075A7C {
     u8 unk_89;
     u8 unk_8A;
     u8 unk_8B;
-    u8 filler_8C[0x20];
+    Window unk_8C[2];
     SpriteSystem *unk_AC;
     SpriteManager *unk_B0;
     ManagedSprite *unk_B4;
@@ -62,6 +65,8 @@ ManagedSprite *sub_020755E8(SpriteSystem *spriteSystem, SpriteManager *spriteMan
 void sub_02075630(UnkStruct_02075A7C *a0);
 void sub_02075770(UnkStruct_02075A7C *a0);
 void sub_020757AC(UnkStruct_02075A7C *a0);
+void sub_02075804(UnkStruct_02075A7C *a0, Window *a1, MsgData *a2, int a3);
+void sub_0207584C(UnkStruct_02075A7C *a0, BOOL a1);
 
 extern const s16 _020FFEC4[2][2];
 
@@ -123,6 +128,10 @@ void sub_02075770(UnkStruct_02075A7C *a0) {
     a0->unk_B8 = FALSE;
 }
 
+#ifndef __MWERKS__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wsometimes-uninitialized"
+#endif // __MWERKS__
 void sub_020757AC(UnkStruct_02075A7C *a0) {
     GF_ASSERT(a0->unk_B8);
     GF_ASSERT(a0->unk_B4 != NULL);
@@ -141,4 +150,35 @@ void sub_020757AC(UnkStruct_02075A7C *a0) {
     }
 
     ManagedSprite_SetPositionXY(a0->unk_B4, _020FFEC4[r4][0], _020FFEC4[r4][1]);
+}
+#ifndef __MWERKS__
+#pragma clang diagnostic pop
+#endif // __MWERKS__
+
+void sub_02075804(UnkStruct_02075A7C *a0, Window *a1, MsgData *a2, int a3) {
+    String *r4 = ReadMsgData_ExpandPlaceholders(a0->unk_0C, a0->unk_08, a3, a0->unk_5C);
+    FillWindowPixelBuffer(a1, 0);
+    AddTextPrinterParameterizedWithColor(a1, FONT_UNK_4, r4, 0, 0, TEXT_SPEED_INSTANT, MAKE_TEXT_COLOR(1, 2, 0), NULL);
+    CopyWindowToVram(a1);
+    String_Delete(r4);
+}
+
+void sub_0207584C(UnkStruct_02075A7C *a0, BOOL a1) {
+    int r6 = msg_0197_01181; // Forget a move!
+    int r4 = msg_0197_01182; // Keep old moves!
+
+    GF_ASSERT(a0->unk_B8);
+    if (!a1) {
+        BufferMoveName(a0->unk_0C, 0, a0->unk_6C);
+        r6 = msg_0197_01186; // Give up on %s!
+        r4 = msg_0197_01187; // Don't give up on %s!
+    }
+    sub_02075804(a0, &a0->unk_8C[0], a0->unk_08, r6);
+    sub_02075804(a0, &a0->unk_8C[1], a0->unk_08, r4);
+    a0->unk_8A = 0;
+    a0->unk_8B = 1;
+    sub_020757AC(a0);
+    ToggleBgLayer(GF_BG_LYR_SUB_1, GF_PLANE_TOGGLE_ON);
+    ToggleBgLayer(GF_BG_LYR_SUB_2, GF_PLANE_TOGGLE_ON);
+    ManagedSprite_SetDrawFlag(a0->unk_B4, TRUE);
 }
