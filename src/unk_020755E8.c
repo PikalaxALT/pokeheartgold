@@ -13,6 +13,7 @@
 #include "touchscreen.h"
 #include "unk_02005D10.h"
 #include "unk_020163E0.h"
+#include "unk_02026E30.h"
 #include "unk_02026E84.h"
 #include "unk_0203A3B0.h"
 #include "unk_02088288.h"
@@ -83,6 +84,7 @@ BOOL sub_020758D0(EvolutionTaskData *evolutionData);
 BOOL sub_020759CC(EvolutionTaskData *evolutionData);
 YesNoResponse sub_02075A04(EvolutionTaskData *evolutionData);
 void sub_02075D08(SysTask *sysTask, void *taskData);
+void sub_02075E14(EvolutionTaskData *taskData);
 void sub_02076E64(EvolutionTaskData *evolutionData, BgConfig *bgConfig);
 void sub_020771E8(EvolutionTaskData *evolutionData);
 
@@ -364,4 +366,18 @@ EvolutionTaskData *sub_02075A7C(Party *party, Pokemon *mon, int species, Options
     sub_0203A880();
 
     return evolutionData;
+}
+
+void sub_02075D08(SysTask *sysTask, void *taskData) {
+    EvolutionTaskData *evolutionData = taskData;
+
+    sub_02075E14(evolutionData);
+    if (!evolutionData->unk_38) {
+        PokepicManager_DrawAll(evolutionData->unk_18);
+        sub_020774E0();
+        RequestSwap3DBuffers(GX_SORTMODE_MANUAL, GX_BUFFERMODE_Z);
+    }
+    if (evolutionData->unk_67) {
+        SysTask_Destroy(sysTask);
+    }
 }

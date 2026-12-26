@@ -90,38 +90,8 @@ _020FFFE4:
 
 	.extern sub_02075630
 	.extern sub_02075770
-	.extern sub_020757AC
 	.extern sub_0207584C
-	.extern sub_020758D0
-	.extern sub_020759CC
 	.extern sub_02075A04
-
-	thumb_func_start sub_02075D08
-sub_02075D08: ; 0x02075D08
-	push {r3, r4, r5, lr}
-	add r4, r1, #0
-	add r5, r0, #0
-	add r0, r4, #0
-	bl sub_02075E14
-	ldr r0, [r4, #0x38]
-	cmp r0, #0
-	bne _02075D2C
-	ldr r0, [r4, #0x18]
-	bl PokepicManager_DrawAll
-	bl sub_020774E0
-	mov r0, #1
-	mov r1, #0
-	bl RequestSwap3DBuffers
-_02075D2C:
-	add r4, #0x67
-	ldrb r0, [r4]
-	cmp r0, #0
-	beq _02075D3A
-	add r0, r5, #0
-	bl SysTask_Destroy
-_02075D3A:
-	pop {r3, r4, r5, pc}
-	thumb_func_end sub_02075D08
 
 	thumb_func_start sub_02075D3C
 sub_02075D3C: ; 0x02075D3C
