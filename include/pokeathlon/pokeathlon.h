@@ -24,11 +24,18 @@ typedef struct PokeathlonStateInfo {
     u8 field_07;      // 0x07 - Field at offset 7
 } PokeathlonStateInfo;
 
+typedef struct PokeathlonParticipantUnkSub_04 {
+    u16 unk_00;
+    u16 unk_02;
+    u8 filler_04[0x4];
+    u8 unk_08;
+    u8 unk_09[0x1F];
+} PokeathlonParticipantUnkSub_04; // size: 0x28
+
 // Participant data structure (0x7C = 124 bytes each)
 typedef struct PokeathlonParticipantData {
-    u8 field_00[0x04];
-    u8 field_04;
-    u8 field_05[0x77];
+    u8 filler_00[0x04];
+    PokeathlonParticipantUnkSub_04 unk_04[3];
 } PokeathlonParticipantData;
 
 // Field data structure (0x60 = 96 bytes each)
@@ -73,6 +80,10 @@ typedef struct PokeathlonUnkSubStruct_974 {
     u8 data[0x74]; // Opaque data for now
 } PokeathlonUnkSubStruct_974;
 
+typedef struct PokeathlonUnkSub618 {
+    u32 unk_00[20 / 4];
+} PokeathlonUnkSub618;
+
 // Pokeathlon course data structure (0xD70 = 3440 bytes)
 struct PokeathlonCourseData {
     u32 field_0[4];                            // 0x000
@@ -111,7 +122,8 @@ struct PokeathlonCourseData {
     u16 field_5F0[4][2];                       // 0x5F0
     u8 filler_600[0x14];                       // 0x600
     void *graphicsSystem;                      // 0x614 - Graphics/UI subsystem pointer
-    u8 filler_618[0x112];                      // 0x618
+    PokeathlonUnkSub618 unk_618[4][3];         // 0x618
+    u8 filler_708[34];                         // 0x708
     u8 maxParticipants;                        // 0x72A - Maximum participant limit (3 or 4)
     u8 filler_72B[1];                          // 0x72B
     PokeathlonFieldData fieldData[6];          // 0x72C - Array of PokeathlonFieldData (6 * 0x60 = 0x1E0 bytes)
@@ -140,7 +152,7 @@ void PokeathlonCourse_InitPlayerProfiles(PokeathlonCourseData *data);
 PlayerProfile *PokeathlonCourse_GetPlayerProfile(PlayerProfile *profiles, int index);
 u8 PokeathlonCourse_GetParticipantCount(PokeathlonCourseData *data);
 PokeathlonParticipantData *PokeathlonCourse_GetParticipantData(PokeathlonCourseData *data, int index);
-u8 *PokeathlonCourse_GetParticipantUnk04(PokeathlonCourseData *data, int index);
+void *PokeathlonCourse_GetParticipantUnk04(PokeathlonCourseData *data, int index);
 SaveData *PokeathlonCourse_GetSaveData(PokeathlonCourseData *data);
 PokeathlonFieldData *PokeathlonCourse_GetFieldData(PokeathlonCourseData *data);
 PokeathlonFieldData *PokeathlonCourse_GetFieldData_AtIndex(PokeathlonCourseData *data, int index);

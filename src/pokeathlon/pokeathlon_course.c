@@ -19,6 +19,11 @@ extern int ov97_0221E69C(OverlayManager *man, int *state); // Exit
 extern void sub_02037AC0(u8 param);
 extern BOOL sub_02037B38(u8 param);
 extern BOOL GF_heap_c_dummy_return_true(enum HeapID heapId);
+void ov96_021E604C(PokeathlonCourseData *courseData);
+PokeathlonUnkSub618 *ov96_021E60C0(PokeathlonCourseData *courseData, int a1, int a2);
+void *ov96_021E60D8(PokeathlonCourseData *courseData, int a1, int a2);
+int ov96_021E6104(void);
+int ov96_021E679C(int a0, int a1);
 
 // Data tables in assembly
 extern const OverlayManagerTemplate subOverlayTemplate;
@@ -306,8 +311,8 @@ PokeathlonParticipantData *PokeathlonCourse_GetParticipantData(PokeathlonCourseD
     return &data->participants[index];
 }
 
-u8 *PokeathlonCourse_GetParticipantUnk04(PokeathlonCourseData *data, int index) {
-    return &data->participants[index].field_04;
+void *PokeathlonCourse_GetParticipantUnk04(PokeathlonCourseData *data, int index) {
+    return &data->participants[index].unk_04;
 }
 
 SaveData *PokeathlonCourse_GetSaveData(PokeathlonCourseData *data) {
@@ -503,4 +508,34 @@ void PokeathlonCourse_SetVBlankIntrCB(PokeathlonCourseData *data) {
 
 void *PokeathlonCourse_GetGraphicsSystem(PokeathlonCourseData *data) {
     return data->graphicsSystem;
+}
+
+void ov96_021E604C(PokeathlonCourseData *courseData) {
+    int i, j;
+    NARC *narc = NARC_New(NARC_poketool_personal_performance, courseData->heapId);
+
+    for (i = 0; i < 4; ++i) {
+        for (j = 0; j < 3; ++j) {
+            int v0 = courseData->participants[i].unk_04[j].unk_00;
+            int v1 = courseData->participants[i].unk_04[j].unk_02;
+            int v2 = ov96_021E679C(courseData->participants[i].unk_04[j].unk_00, courseData->participants[i].unk_04[j].unk_02);
+            NARC_ReadWholeMember(narc, v2, &courseData->unk_618[i][j]);
+        }
+    }
+
+    NARC_Delete(narc);
+}
+
+PokeathlonUnkSub618 *ov96_021E60C0(PokeathlonCourseData *courseData, int a1, int a2) {
+    return &courseData->unk_618[a1][a2];
+}
+
+void *ov96_021E60D8(PokeathlonCourseData *courseData, int a1, int a2) {
+    GF_ASSERT(a1 < 4);
+    GF_ASSERT(a2 < 3);
+    return &courseData->participants[a1].unk_04[a2].unk_08;
+}
+
+int ov96_021E6104(void) {
+    return 80;
 }
