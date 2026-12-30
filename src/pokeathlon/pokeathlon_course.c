@@ -27,6 +27,12 @@ int ov96_021E6104(void);
 int ov96_021E6108(PokeathlonUnkSub618 *a0);
 int ov96_021E6138(PokeathlonUnkSub618 *a0);
 void ov96_021E6168(PokeathlonCourseData *courseData, int a1, int a2, UnkStruct_ov96_021E6168 *a3);
+PokeathlonUnkSub708 *ov96_021E61D8(PokeathlonCourseData *courseData, int a1, void *a2, SpriteList *a3);
+PokeathlonUnkSub708 *ov96_021E6290(PokeathlonCourseData *courseData, int a1, void *a2, void *a3);
+Sprite *ov96_021EA214(void *a0, SpriteList *a1, int a2, int a3, enum HeapID heapId);
+Sprite *ov96_021EA4D4(void *a0, SpriteList *a1, int a2, enum HeapID heapId);
+Sprite *ov96_021EA584(void *a0, SpriteList *a1, int a2, enum HeapID heapId);
+SpriteList *ov96_021EB5E8(void *a0);
 int ov96_021E679C(int a0, int a1);
 
 // Data tables in assembly
@@ -474,8 +480,8 @@ u32 PokeathlonCourse_GetField3A4(PokeathlonCourseData *data) {
     return data->field_3A4[1];
 }
 
-u32 PokeathlonCourse_GetUnkConstant4() {
-    return 4; // might be max participants or something; needs to see where it's called
+u32 PokeathlonCourse_GetUnkConstant4(void) {
+    return 4; // seems to be the size of some struct?
 }
 
 void PokeathlonCourse_SetField5E0_AtIndex(PokeathlonCourseData *data, int index, u16 value) {
@@ -603,4 +609,33 @@ void ov96_021E6168(PokeathlonCourseData *courseData, int a1, int a2, UnkStruct_o
     } else {
         a3->unk_04 = FALSE;
     }
+}
+
+PokeathlonUnkSub708 *ov96_021E61D8(PokeathlonCourseData *courseData, int a1, void *a2, SpriteList *a3) {
+    courseData->unk_708.unk_00 = ov96_021EA214(a2, a3, 0, 1, courseData->heapId);
+    courseData->unk_708.unk_08 = ov96_021EA4D4(a2, a3, 0, courseData->heapId);
+    courseData->unk_708.unk_0C = ov96_021EA584(a2, a3, 0, courseData->heapId);
+
+    VecFx32 sp10;
+    sp10.z = 0;
+    sp10.x = FX32_CONST(128);
+    sp10.y = (96 + a1) * FX32_ONE;
+    Sprite_SetMatrix(courseData->unk_708.unk_00, &sp10);
+    courseData->unk_708.unk_06 = a1;
+
+    VecFx32 sp4;
+    sp4.z = 0;
+    sp4.x = FX32_CONST(128);
+    sp4.y = (72 + courseData->unk_708.unk_06) * FX32_ONE;
+    Sprite_SetMatrix(courseData->unk_708.unk_0C, &sp4);
+    courseData->unk_708.unk_05 = 0;
+
+    sp10.y = (130 + a1) * FX32_ONE;
+    Sprite_SetMatrix(courseData->unk_708.unk_08, &sp10);
+
+    return &courseData->unk_708;
+}
+
+PokeathlonUnkSub708 *ov96_021E6290(PokeathlonCourseData *courseData, int a1, void *a2, void *a3) {
+    return ov96_021E61D8(courseData, a1, a2, ov96_021EB5E8(a3));
 }

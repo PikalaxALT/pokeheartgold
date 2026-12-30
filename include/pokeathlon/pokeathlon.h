@@ -8,6 +8,7 @@
 #include "overlay_manager.h"
 #include "player_data.h"
 #include "save.h"
+#include "sprite.h"
 
 typedef struct PokeathlonCourseData PokeathlonCourseData;
 
@@ -101,6 +102,15 @@ typedef struct PokeathlonUnkSub618 {
     u8 filler_09[11];
 } PokeathlonUnkSub618; // size: 0x14
 
+typedef struct PokeathlonUnkSub708 {
+    Sprite *unk_00;
+    u8 unk_04;
+    u8 unk_05;
+    u16 unk_06;
+    Sprite *unk_08;
+    Sprite *unk_0C;
+} PokeathlonUnkSub708; // size: 0x10
+
 // Pokeathlon course data structure (0xD70 = 3440 bytes)
 struct PokeathlonCourseData {
     u32 field_0[4];                            // 0x000
@@ -108,7 +118,7 @@ struct PokeathlonCourseData {
     u8 field_15C;                              // 0x15C
     u8 filler_15D[0x83];                       // 0x15D
     u32 state;                                 // 0x1E0
-    void *heapAllocPtr4;                       // 0x1E4 - Heap allocated pointer
+    void *heapAllocPtr4;                       // 0x1E4 - Heap allocated pointer, variable size and type
     u8 filler_1E8[0x5];                        // 0x1E8
     u8 field_1ED;                              // 0x1ED
     u8 participantCount;                       // 0x1EE - Number of active participants (1-4)
@@ -140,22 +150,23 @@ struct PokeathlonCourseData {
     u8 filler_600[0x14];                       // 0x600
     void *graphicsSystem;                      // 0x614 - Graphics/UI subsystem pointer
     PokeathlonUnkSub618 unk_618[4][3];         // 0x618
-    u8 filler_708[34];                         // 0x708
-    u8 maxParticipants;                        // 0x72A - Maximum participant limit (3 or 4)
-    u8 filler_72B[1];                          // 0x72B
-    PokeathlonFieldData fieldData[6];          // 0x72C - Array of PokeathlonFieldData (6 * 0x60 = 0x1E0 bytes)
-    u8 filler_96C[8];                          // 0x96C
-    PokeathlonUnkSubStruct_974 field_974[4];   // 0x974 - Array of 4 unknown sub-structures (0x74 bytes each = 0x1D0 bytes)
-    u8 filler_B44[0x60];                       // 0xB44
-    u8 field_BA4[0x180];                       // 0xBA4
-    s32 frameCounter;                          // 0xD24 - Increments every 0x708 frames (max 0xEA5F)
-    u16 frameTimer;                            // 0xD28 - Frame counter, resets at 0x708
-    u16 filler_D2A;                            // 0xD2A - Alignment padding
-    u32 counterEnabled;                        // 0xD2C - Flag to enable frame counters
-    u8 filler_D30[0x34];                       // 0xD30
-    void *heapAllocPtr2;                       // 0xD64 - Heap allocated pointer (freed in Exit if mode == 0)
-    void *heapAllocPtr3;                       // 0xD68 - Heap allocated pointer (freed in Exit if mode == 0)
-    u8 filler_D6C[4];                          // 0xD6C
+    PokeathlonUnkSub708 unk_708;               // 0x708
+    u8 filler_718[0x12];
+    u8 maxParticipants;                      // 0x72A - Maximum participant limit (3 or 4)
+    u8 filler_72B[1];                        // 0x72B
+    PokeathlonFieldData fieldData[6];        // 0x72C - Array of PokeathlonFieldData (6 * 0x60 = 0x1E0 bytes)
+    u8 filler_96C[8];                        // 0x96C
+    PokeathlonUnkSubStruct_974 field_974[4]; // 0x974 - Array of 4 unknown sub-structures (0x74 bytes each = 0x1D0 bytes)
+    u8 filler_B44[0x60];                     // 0xB44
+    u8 field_BA4[0x180];                     // 0xBA4
+    s32 frameCounter;                        // 0xD24 - Increments every 0x708 frames (max 0xEA5F)
+    u16 frameTimer;                          // 0xD28 - Frame counter, resets at 0x708
+    u16 filler_D2A;                          // 0xD2A - Alignment padding
+    u32 counterEnabled;                      // 0xD2C - Flag to enable frame counters
+    u8 filler_D30[0x34];                     // 0xD30
+    void *heapAllocPtr2;                     // 0xD64 - Heap allocated pointer (freed in Exit if mode == 0)
+    void *heapAllocPtr3;                     // 0xD68 - Heap allocated pointer (freed in Exit if mode == 0)
+    u8 filler_D6C[4];                        // 0xD6C
 };
 
 BOOL PokeathlonCourse_Init(OverlayManager *manager, int *state);
