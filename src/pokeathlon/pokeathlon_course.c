@@ -6,6 +6,7 @@
 #include "pokeathlon/pokeathlon_save.h"
 
 #include "assert.h"
+#include "follow_mon.h"
 #include "heap.h"
 #include "player_data.h"
 #include "render_text.h"
@@ -23,6 +24,9 @@ void ov96_021E604C(PokeathlonCourseData *courseData);
 PokeathlonUnkSub618 *ov96_021E60C0(PokeathlonCourseData *courseData, int a1, int a2);
 void *ov96_021E60D8(PokeathlonCourseData *courseData, int a1, int a2);
 int ov96_021E6104(void);
+int ov96_021E6108(PokeathlonUnkSub618 *a0);
+int ov96_021E6138(PokeathlonUnkSub618 *a0);
+void ov96_021E6168(PokeathlonCourseData *courseData, int a1, int a2, UnkStruct_ov96_021E6168 *a3);
 int ov96_021E679C(int a0, int a1);
 
 // Data tables in assembly
@@ -538,4 +542,65 @@ void *ov96_021E60D8(PokeathlonCourseData *courseData, int a1, int a2) {
 
 int ov96_021E6104(void) {
     return 80;
+}
+
+int ov96_021E6108(PokeathlonUnkSub618 *a0) {
+    if (a0 == NULL) {
+        return 0;
+    }
+
+    switch (a0->unk_08) {
+    case 1:
+        return 1;
+    case 2:
+        return 2;
+    case 3:
+        return 3;
+    }
+
+    GF_ASSERT(FALSE);
+    return 0;
+}
+
+int ov96_021E6138(PokeathlonUnkSub618 *a0) {
+    if (a0 == NULL) {
+        return 0;
+    }
+
+    switch (a0->unk_06) {
+    case 1:
+        return 1;
+    case 2:
+        return 2;
+    case 3:
+        return 3;
+    }
+
+    GF_ASSERT(FALSE);
+    return 0;
+}
+
+void ov96_021E6168(PokeathlonCourseData *courseData, int a1, int a2, UnkStruct_ov96_021E6168 *a3) {
+    GF_ASSERT(a2 < 3);
+    PokeathlonParticipantUnkSub_04 *v0 = PokeathlonCourse_GetParticipantUnk04(courseData, a1);
+    PokeathlonParticipantUnkSub_04 *v1 = &v0[a2];
+    a3->unk_06 = v1->unk_10;
+    a3->unk_00 = v1->unk_00;
+    a3->unk_02 = v1->unk_02;
+    a3->unk_07 = v1->unk_11;
+    a3->unk_08 = a1;
+    a3->unk_0C = v1->unk_04;
+
+    GF_ASSERT(a3->unk_00 != SPECIES_NONE);
+    if (a3->unk_00 == SPECIES_NONE) {
+        a3->unk_00 = SPECIES_BULBASAUR;
+    }
+
+    u8 sp0[4];
+    ReadWholeNarcMemberByIdPair(sp0, NARC_fielddata_tsurepoke_tp_param, SpeciesToOverworldModelIndexOffset(a3->unk_00));
+    if (sp0[1]) {
+        a3->unk_04 = TRUE;
+    } else {
+        a3->unk_04 = FALSE;
+    }
 }

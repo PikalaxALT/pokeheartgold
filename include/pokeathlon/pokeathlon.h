@@ -27,9 +27,12 @@ typedef struct PokeathlonStateInfo {
 typedef struct PokeathlonParticipantUnkSub_04 {
     u16 unk_00;
     u16 unk_02;
-    u8 filler_04[0x4];
+    u32 unk_04;
     u8 unk_08;
-    u8 unk_09[0x1F];
+    u8 filler_09[7];
+    u8 unk_10;
+    u8 unk_11;
+    u8 filler_12[0x16];
 } PokeathlonParticipantUnkSub_04; // size: 0x28
 
 // Participant data structure (0x7C = 124 bytes each)
@@ -42,6 +45,16 @@ typedef struct PokeathlonParticipantData {
 typedef struct PokeathlonFieldData {
     u8 data[0x60]; // Opaque data for now
 } PokeathlonFieldData;
+
+typedef struct UnkStruct_ov96_021E6168 {
+    u16 unk_00;
+    u16 unk_02;
+    u16 unk_04;
+    u8 unk_06;
+    u8 unk_07;
+    u32 unk_08;
+    u32 unk_0C;
+} UnkStruct_ov96_021E6168;
 
 // Pokeathlon course arguments structure
 typedef struct PokeathlonCourseArgs {
@@ -81,8 +94,12 @@ typedef struct PokeathlonUnkSubStruct_974 {
 } PokeathlonUnkSubStruct_974;
 
 typedef struct PokeathlonUnkSub618 {
-    u32 unk_00[20 / 4];
-} PokeathlonUnkSub618;
+    u8 filler_00[6];
+    u8 unk_06;
+    u8 unk_07;
+    u8 unk_08;
+    u8 filler_09[11];
+} PokeathlonUnkSub618; // size: 0x14
 
 // Pokeathlon course data structure (0xD70 = 3440 bytes)
 struct PokeathlonCourseData {
