@@ -50,7 +50,6 @@ Static main
     Object src/screen_fade.c
     Object src/screen_fade_funcs.c
     Object asm/unk_0201010C.s
-    Object asm/unk_02012DD8.s
     Object src/hardware_window.c
     Object asm/unk_02013534.s
     Object src/unk_02013FDC.c
