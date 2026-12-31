@@ -385,6 +385,7 @@ void sub_02012DD8(ScreenFade *fade, const UnkStruct_02012DD8 *a1);
 void sub_02012E6C(UnkHeapStruct_02012DD8 *a0, const UnkStruct_02012DD8 *a1, int steps, int framesPerStep, enum GFScreen screen, HardwareWindowSettings *hwSettings, ScreenFadeHBlanks *hblanks, enum HeapID heapID);
 BOOL sub_02012E10(ScreenFade *fade);
 BOOL sub_02012F54(UnkHeapStruct_02012DD8 *a0);
+void sub_02013004(int a0, int a1, int a2, int a3, int a4, int a5, int *a6, int *a7);
 void sub_020131AC(UnkHeapStruct_02012DD8 *a0);
 
 BOOL FadeFunc_00(ScreenFade *param0) {
@@ -3273,4 +3274,69 @@ BOOL sub_02012F54(UnkHeapStruct_02012DD8 *a0) {
     }
 
     return FALSE;
+}
+
+void sub_02013004(int a0, int a1, int a2, int a3, int a4, int a5, int *a6, int *a7) {
+    int v0, v1;
+    int v2;
+    int v3, v4;
+    int v5, v6;
+
+    v2 = 0xFFFF;
+    v3 = a1 + ((v2 * FX_CosIdx(a4)) >> FX32_SHIFT);
+    v4 = a2 + ((v2 * FX_SinIdx(a4)) >> FX32_SHIFT);
+    v5 = a1 + ((v2 * FX_CosIdx(a5)) >> FX32_SHIFT);
+    v6 = a2 + ((v2 * FX_SinIdx(a5)) >> FX32_SHIFT);
+    if (a5 - a4 == 0x7FFF) {
+        if (0 <= a3 && a3 < a2) {
+            *a6 = 0;
+            *a7 = 255;
+        }
+    } else if (0 <= a5 && a5 < 0x7FFF) {
+        v0 = v4 < a2 ? v4 : a2;
+        v1 = v4 > a2 ? v4 : a2;
+
+        if (v0 <= a3 && a3 <= v1) {
+            *a6 = (v3 - a1) * (a3 - v4) / (v4 - a2) + v3;
+        } else {
+            *a6 = (v5 - a1) * (a3 - v6) / (v6 - a2) + v5;
+        }
+        *a6 = MATH_CLAMP(*a6, 0, 255);
+        *a7 = 255;
+    } else {
+        v0 = v4 < a2 ? v4 : a2;
+        v1 = v4 > a2 ? v4 : a2;
+        if (v0 <= a3 && a3 <= v1) {
+            *a6 = (v3 - a1) * (a3 - v4) / (v4 - a2) + v3;
+            *a6 = MATH_CLAMP(*a6, 0, 255);
+        } else {
+            *a6 = 0;
+        }
+
+        v0 = v6 < a2 ? v6 : a2;
+        v1 = v6 > a2 ? v6 : a2;
+        if (v0 <= a3 && a3 <= v1) {
+            *a7 = (v5 - a1) * (a3 - v6) / (v6 - a2) + v5;
+            *a7 = MATH_CLAMP(*a7, 0, 255);
+        } else {
+            *a7 = *a6;
+        }
+
+        if (*a6 > *a7) {
+            int v8 = *a6;
+            *a6 = *a7;
+            *a7 = v8;
+        }
+    }
+}
+
+void sub_020131AC(UnkHeapStruct_02012DD8 *a0) {
+    UnkStruct_02010FC0 *r4 = sub_02010EE0(&a0->unk_00, 0);
+    int sp14, sp10;
+
+    for (int i = 0; i < 192; ++i) {
+        sub_02013004(a0->unk_14, a0->unk_0C, a0->unk_10, i, a0->unk_18, a0->unk_1C, &sp14, &sp10);
+        r4->unk_300[0][i] = sp14;
+        r4->unk_300[1][i] = sp10;
+    }
 }
