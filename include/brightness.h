@@ -8,6 +8,10 @@
 #define SCREEN_MASK_MAIN 1
 #define SCREEN_MASK_SUB  2
 
+#define BRIGHTNESS_WHITE  16
+#define BRIGHTNESS_NORMAL 0
+#define BRIGHTNESS_BLACK  -16
+
 typedef struct BrightnessData {
     GXBlendPlaneMask surfaceMask;
     u32 screenMask;

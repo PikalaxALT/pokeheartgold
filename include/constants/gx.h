@@ -8,6 +8,7 @@
 
 #define RGB_BLACK RGB(0, 0, 0)
 #define RGB_WHITE RGB(31, 31, 31)
+#define RGB_SAVED 0xFFFF
 #endif
 
 #define GF_GX_CLEARCOLORDEPTH_MAX 0x7FFF

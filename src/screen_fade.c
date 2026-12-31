@@ -1,5 +1,7 @@
 #include "screen_fade.h"
 
+#include "brightness.h"
+
 #define LOCAL_TASK_PRIORIITY 1024
 
 enum ScreenFadeOrder {
@@ -40,10 +42,13 @@ typedef struct ScreenFadeManager {
     u16 savedColor;
 } ScreenFadeManager;
 
+BOOL DoFadeUpdateFrame(ScreenFadeParams *params, ScreenFade *fadeMain, ScreenFade *fadeSub);
+void HandleEndFade(ScreenFadeManager *manager);
 void FadeWork_UpdateFrame(BOOL *active, ScreenFade *fade);
 void sub_0200FE14(enum FadeMode fadeMode, ScreenFadeParams *params);
 void sub_0200FE84(ScreenFade *fade, enum FadeType type, int steps, int framesPerStep, enum FadeState state, void *data, enum GFScreen screen, HardwareWindowSettings *hwSettings, ScreenFadeHBlanks *hblanks, enum HeapID heapID, u16 color);
 void sub_0200FEB0(ScreenFadeHBlanks *hblanks);
+void sub_0200FF5C(ScreenFadeHBlanks *hblanks, enum GFScreen screen);
 u16 sub_02010018(ScreenFadeManager *manager, u16 color);
 void sub_02010064(ScreenFade *fade);
 void sub_020100C4(ScreenFadeManager *manager);
@@ -77,4 +82,60 @@ void BeginNormalPaletteFade(enum FadeMode fadeMode, enum FadeType typeMain, enum
         sub_02010064(&manager->subScreenFade);
         manager->dummy_14F = 1;
     }
+}
+
+void HandleFadeUpdateFrame(void) {
+    ScreenFadeManager *manager = &sScreenFadeManager;
+    if (manager->active && DoFadeUpdateFrame(&manager->screen, &manager->mainScreenFade, &manager->subScreenFade) == TRUE) {
+        HandleEndFade(manager);
+    }
+}
+
+BOOL IsPaletteFadeFinished(void) {
+    return !sScreenFadeManager.active;
+}
+
+void sub_0200FB70(void) {
+    sub_0200FF5C(&sScreenFadeManager.hblanks, SCREEN_MAIN);
+    sub_0200FF5C(&sScreenFadeManager.hblanks, SCREEN_SUB);
+
+    if (sScreenFadeManager.screen.activeMain) {
+        sScreenFadeManager.mainScreenFade.state = FADE_CLEANUP;
+    }
+
+    if (sScreenFadeManager.screen.activeSub) {
+        sScreenFadeManager.subScreenFade.state = FADE_CLEANUP;
+    }
+
+    FadeWork_UpdateFrame(&sScreenFadeManager.screen.activeMain, &sScreenFadeManager.mainScreenFade);
+    FadeWork_UpdateFrame(&sScreenFadeManager.screen.activeSub, &sScreenFadeManager.subScreenFade);
+
+    sScreenFadeManager.active = 0;
+    sScreenFadeManager.dummy_14E = 0;
+    sScreenFadeManager.dummy_14F = 0;
+
+    sub_020100C4(&sScreenFadeManager);
+}
+
+void ResetVisibleHardwareWindows(enum GFScreen screen) {
+    SetVisibleHardwareWindows(GX_WNDMASK_NONE, screen);
+}
+
+void SetMasterBrightnessNeutral(enum GFScreen screen) {
+    SetMasterBrightness(screen, BRIGHTNESS_NORMAL);
+}
+
+void sub_0200FBF4(enum GFScreen screen, u16 color) {
+    if (color == RGB_SAVED) {
+        color = sScreenFadeManager.savedColor;
+    }
+
+    int brightness;
+    if (color == RGB_WHITE) {
+        brightness = BRIGHTNESS_WHITE;
+    } else {
+        brightness = BRIGHTNESS_BLACK;
+    }
+
+    SetMasterBrightness(screen, brightness);
 }

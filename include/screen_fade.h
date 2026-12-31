@@ -74,6 +74,7 @@ BOOL IsPaletteFadeFinished(void);
 void sub_0200FB70(void);
 void ResetVisibleHardwareWindows(enum GFScreen screen);
 void SetMasterBrightnessNeutral(enum GFScreen screen);
+void SetMasterBrightness(enum GFScreen screen, int brightness);
 void sub_0200FBF4(enum GFScreen screen, u16 color);
 
 #endif // POKEHEARTGOLD_SCREEN_FADE_H
