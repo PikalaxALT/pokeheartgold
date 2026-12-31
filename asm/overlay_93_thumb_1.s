@@ -638,10 +638,10 @@ _0225CAB2:
 	bl IsPaletteFadeFinished
 	cmp r0, #1
 	bne _0225CABE
-	bl sub_0200FB70
+	bl FinishScreenFade
 _0225CABE:
 	mov r0, #0
-	bl sub_0200FC20
+	bl SetColorBrightness
 	mov r2, #1
 	lsl r2, r2, #0x1a
 	ldr r1, [r2]

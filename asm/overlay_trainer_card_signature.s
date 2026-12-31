@@ -22,10 +22,10 @@ _021E80D4:
 _021E80D6:
 	mov r0, #0
 	add r1, r0, #0
-	bl sub_0200FBF4
+	bl SetScreenColorBrightness
 	mov r0, #1
 	mov r1, #0
-	bl sub_0200FBF4
+	bl SetScreenColorBrightness
 	mov r0, #0
 	add r1, r0, #0
 	bl Main_SetVBlankIntrCB

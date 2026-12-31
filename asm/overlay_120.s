@@ -1117,7 +1117,7 @@ _0225F826:
 	b _0225F892
 _0225F842:
 	mov r0, #0
-	bl sub_0200FC20
+	bl SetColorBrightness
 	ldr r1, [r5, #0x14]
 	cmp r1, #0
 	beq _0225F852
@@ -1532,7 +1532,7 @@ _0225FB5A:
 	pop {r4, r5, r6, pc}
 _0225FB74:
 	mov r0, #0
-	bl sub_0200FC20
+	bl SetColorBrightness
 	ldr r1, [r4, #0x14]
 	cmp r1, #0
 	beq _0225FB84
@@ -1705,7 +1705,7 @@ _0225FCAA:
 	pop {r4, r5, r6, pc}
 _0225FCC4:
 	mov r0, #0
-	bl sub_0200FC20
+	bl SetColorBrightness
 	ldr r1, [r4, #0x14]
 	cmp r1, #0
 	beq _0225FCD4
@@ -2245,7 +2245,7 @@ _022600E8:
 	b _0226011A
 _022600F8:
 	mov r0, #0
-	bl sub_0200FC20
+	bl SetColorBrightness
 	ldr r1, [r4, #0x14]
 	cmp r1, #0
 	beq _02260108

@@ -345,7 +345,7 @@ _0225F2DC: .word ov117_0225FB10
 _0225F2E0:
 	mov r0, #1
 	mov r1, #0
-	bl sub_0200FBF4
+	bl SetScreenColorBrightness
 	ldr r0, [sp, #0x18]
 	ldr r0, [r0, #0x10]
 	ldr r0, [r0, #4]

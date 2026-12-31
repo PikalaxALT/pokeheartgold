@@ -757,7 +757,7 @@ _0225F638: .word 0xFFFC0000
 _0225F63C: .word 0x00007FFF
 _0225F640:
 	mov r0, #1
-	bl sub_0200FBF4
+	bl SetScreenColorBrightness
 	ldr r1, [r5, #0x14]
 	cmp r1, #0
 	beq _0225F650
@@ -2181,7 +2181,7 @@ _02260102:
 _022601A8:
 	ldr r1, _0226024C ; =0x00007FFF
 	mov r0, #1
-	bl sub_0200FBF4
+	bl SetScreenColorBrightness
 	ldr r1, [r6, #0x14]
 	cmp r1, #0
 	beq _022601BA

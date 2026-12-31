@@ -68,10 +68,10 @@ _0225C5BE:
 	bl IsPaletteFadeFinished
 	cmp r0, #1
 	bne _0225C5CA
-	bl sub_0200FB70
+	bl FinishScreenFade
 _0225C5CA:
 	mov r0, #0
-	bl sub_0200FC20
+	bl SetColorBrightness
 	ldr r0, [r4, #0x78]
 	add r0, r0, #1
 	str r0, [r4, #0x78]

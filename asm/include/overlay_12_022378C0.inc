@@ -66,7 +66,7 @@
 .public WaitingIcon_New
 .public WaitingIcon_Destroy
 .public SetMasterBrightnessNeutral
-.public sub_0200FBF4
+.public SetScreenColorBrightness
 .public ParticleSystem_ZeroAll
 .public ParticleSystem_FreeAll
 .public sub_020163E0

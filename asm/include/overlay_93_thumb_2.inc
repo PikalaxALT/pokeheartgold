@@ -35,8 +35,8 @@
 .public ManagedSprite_SetOamMode
 .public SpriteManager_GetSpriteList
 .public IsPaletteFadeFinished
-.public sub_0200FB70
-.public sub_0200FC20
+.public FinishScreenFade
+.public SetColorBrightness
 .public sub_020135D8
 .public FontOAM_Delete
 .public sub_02013688

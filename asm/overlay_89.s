@@ -680,7 +680,7 @@ _02258E04:
 	bl IsPaletteFadeFinished
 	cmp r0, #0
 	bne _02258E10
-	bl sub_0200FB70
+	bl FinishScreenFade
 _02258E10:
 	mov r0, #6
 	str r0, [sp]

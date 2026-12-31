@@ -50,22 +50,22 @@ void HandleEndFade(ScreenFadeManager *manager);
 BOOL DoFadeUpdateFrame(ScreenFadeParams *params, ScreenFade *fadeMain, ScreenFade *fadeSub);
 void FadeWork_UpdateFrame(BOOL *running, ScreenFade *fade);
 BOOL CallFadeFunc(ScreenFade *fade);
-void sub_0200FE14(enum FadeMode fadeMode, ScreenFadeParams *params);
-void sub_0200FE78(ScreenFadeParams *params, enum ScreenFadeOrder order, BOOL fadeMain, BOOL fadeSub);
-void sub_0200FE84(ScreenFade *fade, enum FadeType type, int steps, int framesPerStep, enum FadeState state, void *data, enum GFScreen screen, HardwareWindowSettings *hwSettings, ScreenFadeHBlanks *hblanks, enum HeapID heapID, u16 color);
-void sub_0200FEB0(ScreenFadeHBlanks *hblanks);
-void sub_0200FECC(void *data);
-void sub_0200FEE4(ScreenFadeHBlanks *hblanks, void *data, GFIntrCB callback, enum GFScreen screen);
-void sub_0200FF5C(ScreenFadeHBlanks *hblanks, enum GFScreen screen);
-void sub_0200FFD8(SysTask *task, void *data);
-void sub_0200FFF8(SysTask *task, void *data);
-void sub_02010014(void *arg);
-u16 sub_02010018(ScreenFadeManager *manager, u16 color);
-u16 sub_0201002C(ScreenFadeManager *manager);
-void sub_02010050(SysTask *task, void *data);
-void sub_02010064(ScreenFade *fade);
-void sub_02010094(ScreenFade *fade);
-void sub_020100C4(ScreenFadeManager *manager);
+static void SetupScreenFadeParams(enum FadeMode fadeMode, ScreenFadeParams *params);
+static void InitScreenFadeParams(ScreenFadeParams *params, enum ScreenFadeOrder order, BOOL fadeMain, BOOL fadeSub);
+static void InitScreenFade(ScreenFade *fade, enum FadeType type, int steps, int framesPerStep, enum FadeState state, void *data, enum GFScreen screen, HardwareWindowSettings *hwSettings, ScreenFadeHBlanks *hblanks, enum HeapID heapID, u16 color);
+static void ClearHBlanks(ScreenFadeHBlanks *hblanks);
+static void RunHBlankCallbacks(void *data);
+static void EnableScreenHBlank(ScreenFadeHBlanks *hblanks, void *data, GFIntrCB callback, enum GFScreen screen);
+static void DisableScreenHBlank(ScreenFadeHBlanks *hblanks, enum GFScreen screen);
+static void Task_EnableScreenHBlank(SysTask *task, void *data);
+static void Task_DisableScreenHBlank(SysTask *task, void *data);
+static void DummyHBlankCallback(void *arg);
+static u16 GetFadeColor(ScreenFadeManager *manager, u16 color);
+static u16 GetSavedFadeColor(ScreenFadeManager *manager);
+static void Task_ResetScreenMasterBrightness(SysTask *task, void *data);
+static void RequestResetScreenMasterBrightness(ScreenFade *fade);
+static void ResetWindowScreenFade(ScreenFade *fade);
+static void ZeroScreenFadeManager(ScreenFadeManager *manager);
 
 static const FadeFunc sScreenFadeFuncs[] = {
     FadeFunc_00,
@@ -121,25 +121,25 @@ void BeginNormalPaletteFade(enum FadeMode fadeMode, enum FadeType typeMain, enum
     GF_ASSERT(!sScreenFadeManager.active);
 
     ScreenFadeManager *manager = &sScreenFadeManager;
-    sub_020100C4(manager);
-    sub_0200FE14(fadeMode, &manager->screen);
-    sub_0200FEB0(&manager->hblanks);
+    ZeroScreenFadeManager(manager);
+    SetupScreenFadeParams(fadeMode, &manager->screen);
+    ClearHBlanks(&manager->hblanks);
 
-    u16 fadeColor = sub_02010018(manager, color);
-    sub_0200FE84(&manager->mainScreenFade, typeMain, steps, framesPerStep, FADE_IDLE, NULL, SCREEN_MAIN, &manager->hwSettings, &manager->hblanks, heapID, fadeColor);
-    sub_0200FE84(&manager->subScreenFade, typeSub, steps, framesPerStep, FADE_IDLE, NULL, SCREEN_SUB, &manager->hwSettings, &manager->hblanks, heapID, fadeColor);
+    u16 fadeColor = GetFadeColor(manager, color);
+    InitScreenFade(&manager->mainScreenFade, typeMain, steps, framesPerStep, FADE_IDLE, NULL, SCREEN_MAIN, &manager->hwSettings, &manager->hblanks, heapID, fadeColor);
+    InitScreenFade(&manager->subScreenFade, typeSub, steps, framesPerStep, FADE_IDLE, NULL, SCREEN_SUB, &manager->hwSettings, &manager->hblanks, heapID, fadeColor);
 
     manager->active = TRUE;
     FadeWork_UpdateFrame(&manager->screen.activeMain, &manager->mainScreenFade);
     FadeWork_UpdateFrame(&manager->screen.activeSub, &manager->subScreenFade);
 
     if (manager->screen.existsMain) {
-        sub_02010064(&manager->mainScreenFade);
+        RequestResetScreenMasterBrightness(&manager->mainScreenFade);
         manager->dummy_14E = 1;
     }
 
     if (manager->screen.existsSub) {
-        sub_02010064(&manager->subScreenFade);
+        RequestResetScreenMasterBrightness(&manager->subScreenFade);
         manager->dummy_14F = 1;
     }
 }
@@ -155,9 +155,9 @@ BOOL IsPaletteFadeFinished(void) {
     return !sScreenFadeManager.active;
 }
 
-void sub_0200FB70(void) {
-    sub_0200FF5C(&sScreenFadeManager.hblanks, SCREEN_MAIN);
-    sub_0200FF5C(&sScreenFadeManager.hblanks, SCREEN_SUB);
+void FinishScreenFade(void) {
+    DisableScreenHBlank(&sScreenFadeManager.hblanks, SCREEN_MAIN);
+    DisableScreenHBlank(&sScreenFadeManager.hblanks, SCREEN_SUB);
 
     if (sScreenFadeManager.screen.activeMain) {
         sScreenFadeManager.mainScreenFade.state = FADE_CLEANUP;
@@ -174,7 +174,7 @@ void sub_0200FB70(void) {
     sScreenFadeManager.dummy_14E = 0;
     sScreenFadeManager.dummy_14F = 0;
 
-    sub_020100C4(&sScreenFadeManager);
+    ZeroScreenFadeManager(&sScreenFadeManager);
 }
 
 void ResetVisibleHardwareWindows(enum GFScreen screen) {
@@ -185,7 +185,7 @@ void SetMasterBrightnessNeutral(enum GFScreen screen) {
     SetMasterBrightness(screen, BRIGHTNESS_NORMAL);
 }
 
-void sub_0200FBF4(enum GFScreen screen, u16 color) {
+void SetScreenColorBrightness(enum GFScreen screen, u16 color) {
     if (color == RGB_SAVED) {
         color = sScreenFadeManager.savedColor;
     }
@@ -200,7 +200,7 @@ void sub_0200FBF4(enum GFScreen screen, u16 color) {
     SetMasterBrightness(screen, brightness);
 }
 
-void sub_0200FC20(u16 color) {
+void SetColorBrightness(u16 color) {
     if (color == RGB_SAVED) {
         color = sScreenFadeManager.savedColor;
     }
@@ -217,7 +217,7 @@ void sub_0200FC20(u16 color) {
     sScreenFadeManager.savedColor = color;
 }
 
-void sub_0200FC60(enum GFScreen screen, u16 color) {
+void SetupScreenFadeRegisters(enum GFScreen screen, u16 color) {
     if (color == RGB_SAVED) {
         color = sScreenFadeManager.savedColor;
     }
@@ -234,7 +234,7 @@ void sub_0200FC60(enum GFScreen screen, u16 color) {
     RequestHardwareWindowMaskOutsidePlane(&sScreenFadeManager.hwSettings, GX_BLEND_PLANEMASK_BD, FALSE, screen);
 }
 
-void sub_0200FCDC(u16 color) {
+void SetScreenBackgroundColor(u16 color) {
     GX_LoadBGPltt((void *)&color, 0, sizeof(u16));
     GXS_LoadBGPltt((void *)&color, 0, sizeof(u16));
 }
@@ -249,23 +249,23 @@ void SetMasterBrightness(enum GFScreen screen, int brightness) {
 
 void HandleEndFade(ScreenFadeManager *manager) {
     manager->active = FALSE;
-    manager->savedColor = sub_0201002C(manager);
+    manager->savedColor = GetSavedFadeColor(manager);
 
     if (manager->screen.existsMain) {
-        sub_02010094(&manager->mainScreenFade);
+        ResetWindowScreenFade(&manager->mainScreenFade);
         if (manager->mainScreenFade.direction == FADE_IN) {
             sScreenFadeManager.dummy_14E = 0;
         }
     }
 
     if (manager->screen.existsSub) {
-        sub_02010094(&manager->subScreenFade);
+        ResetWindowScreenFade(&manager->subScreenFade);
         if (manager->mainScreenFade.direction == FADE_IN) {
             sScreenFadeManager.dummy_14F = 0;
         }
     }
 
-    sub_020100C4(manager);
+    ZeroScreenFadeManager(manager);
 }
 
 BOOL DoFadeUpdateFrame(ScreenFadeParams *screen, ScreenFade *fadeMain, ScreenFade *fadeSub) {
@@ -309,31 +309,31 @@ BOOL CallFadeFunc(ScreenFade *fade) {
     return sScreenFadeFuncs[fade->type](fade);
 }
 
-void sub_0200FE14(enum FadeMode mode, ScreenFadeParams *params) {
+static void SetupScreenFadeParams(enum FadeMode mode, ScreenFadeParams *params) {
     switch (mode) {
     case FADE_BOTH_SCREENS:
-        sub_0200FE78(params, ORDER_SIMULTANEOUS, TRUE, TRUE);
+        InitScreenFadeParams(params, ORDER_SIMULTANEOUS, TRUE, TRUE);
         break;
 
     case FADE_MAIN_THEN_SUB:
-        sub_0200FE78(params, ORDER_MAIN_FIRST, TRUE, TRUE);
+        InitScreenFadeParams(params, ORDER_MAIN_FIRST, TRUE, TRUE);
         break;
 
     case FADE_SUB_THEN_MAIN:
-        sub_0200FE78(params, ORDER_SUB_FIRST, TRUE, TRUE);
+        InitScreenFadeParams(params, ORDER_SUB_FIRST, TRUE, TRUE);
         break;
 
     case FADE_MAIN_ONLY:
-        sub_0200FE78(params, ORDER_MAIN_FIRST, TRUE, FALSE);
+        InitScreenFadeParams(params, ORDER_MAIN_FIRST, TRUE, FALSE);
         break;
 
     case FADE_SUB_ONLY:
-        sub_0200FE78(params, ORDER_SUB_FIRST, FALSE, TRUE);
+        InitScreenFadeParams(params, ORDER_SUB_FIRST, FALSE, TRUE);
         break;
     }
 }
 
-void sub_0200FE78(ScreenFadeParams *params, enum ScreenFadeOrder order, BOOL fadeMain, BOOL fadeSub) {
+static void InitScreenFadeParams(ScreenFadeParams *params, enum ScreenFadeOrder order, BOOL fadeMain, BOOL fadeSub) {
     params->order = order;
     params->activeMain = fadeMain;
     params->activeSub = fadeSub;
@@ -341,7 +341,7 @@ void sub_0200FE78(ScreenFadeParams *params, enum ScreenFadeOrder order, BOOL fad
     params->existsSub = fadeSub;
 }
 
-void sub_0200FE84(ScreenFade *fade, enum FadeType type, int steps, int framesPerStep, enum FadeState state, void *data, enum GFScreen screen, HardwareWindowSettings *hwSettings, ScreenFadeHBlanks *hblanks, enum HeapID heapID, u16 color) {
+static void InitScreenFade(ScreenFade *fade, enum FadeType type, int steps, int framesPerStep, enum FadeState state, void *data, enum GFScreen screen, HardwareWindowSettings *hwSettings, ScreenFadeHBlanks *hblanks, enum HeapID heapID, u16 color) {
     fade->type = type;
     fade->steps = steps;
     fade->framesPerStep = framesPerStep;
@@ -354,28 +354,28 @@ void sub_0200FE84(ScreenFade *fade, enum FadeType type, int steps, int framesPer
     fade->color = color;
 }
 
-void sub_0200FEB0(ScreenFadeHBlanks *hblanks) {
+static void ClearHBlanks(ScreenFadeHBlanks *hblanks) {
     for (int screen = 0; screen < SCREEN_MAX; screen++) {
         hblanks->data[screen] = NULL;
-        hblanks->callback[screen] = sub_02010014;
+        hblanks->callback[screen] = DummyHBlankCallback;
         hblanks->running[screen] = FALSE;
     }
 }
 
-void sub_0200FECC(void *data) {
+static void RunHBlankCallbacks(void *data) {
     ScreenFadeHBlanks *hblanks = data;
     for (int screen = 0; screen < SCREEN_MAX; screen++) {
         hblanks->callback[screen](hblanks->data[screen]);
     }
 }
 
-void sub_0200FEE4(ScreenFadeHBlanks *hblanks, void *data, GFIntrCB callback, enum GFScreen screen) {
+static void EnableScreenHBlank(ScreenFadeHBlanks *hblanks, void *data, GFIntrCB callback, enum GFScreen screen) {
     u8 validCallback = TRUE;
     GF_ASSERT(hblanks->running[screen] == FALSE);
     GF_ASSERT(hblanks->callback[screen] != NULL);
 
     if (hblanks->running[SCREEN_MAIN] == FALSE && hblanks->running[SCREEN_SUB] == FALSE) {
-        validCallback = Main_SetHBlankIntrCB(sub_0200FECC, hblanks);
+        validCallback = Main_SetHBlankIntrCB(RunHBlankCallbacks, hblanks);
     }
 
     GF_ASSERT(validCallback == TRUE);
@@ -385,59 +385,59 @@ void sub_0200FEE4(ScreenFadeHBlanks *hblanks, void *data, GFIntrCB callback, enu
     if (callback) {
         hblanks->callback[screen] = callback;
     } else {
-        hblanks->callback[screen] = sub_02010014;
+        hblanks->callback[screen] = DummyHBlankCallback;
     }
 
     hblanks->running[screen] = TRUE;
 }
 
-void sub_0200FF5C(ScreenFadeHBlanks *hblanks, enum GFScreen screen) {
+static void DisableScreenHBlank(ScreenFadeHBlanks *hblanks, enum GFScreen screen) {
     hblanks->running[screen] = FALSE;
 
     if (hblanks->running[SCREEN_MAIN] == FALSE && hblanks->running[SCREEN_SUB] == FALSE) {
         HBlankInterruptDisable();
     }
 
-    hblanks->callback[screen] = sub_02010014;
+    hblanks->callback[screen] = DummyHBlankCallback;
     hblanks->data[screen] = NULL;
 }
 
-void sub_0200FF88(ScreenFadeHBlanks *hblanks, void *data, GFIntrCB callback, enum GFScreen screen, enum HeapID heapID) {
+void RequestEnableScreenHBlank(ScreenFadeHBlanks *hblanks, void *data, GFIntrCB callback, enum GFScreen screen, enum HeapID heapID) {
     EnableHBlankTemplate *template = Heap_AllocAtEnd(heapID, sizeof(EnableHBlankTemplate));
     template->hblanks = hblanks;
     template->data = data;
     template->callback = callback;
     template->screen = screen;
 
-    SysTask_CreateOnVWaitQueue(sub_0200FFD8, template, LOCAL_TASK_PRIORIITY);
+    SysTask_CreateOnVWaitQueue(Task_EnableScreenHBlank, template, LOCAL_TASK_PRIORIITY);
 }
 
-void sub_0200FFB4(ScreenFadeHBlanks *hblanks, enum GFScreen screen, enum HeapID heapID) {
+void RequestDisableScreenHBlank(ScreenFadeHBlanks *hblanks, enum GFScreen screen, enum HeapID heapID) {
     DisableHBlankTemplate *template = Heap_AllocAtEnd(heapID, sizeof(DisableHBlankTemplate));
     template->hblanks = hblanks;
     template->screen = screen;
 
-    SysTask_CreateOnVWaitQueue(sub_0200FFF8, template, LOCAL_TASK_PRIORIITY);
+    SysTask_CreateOnVWaitQueue(Task_DisableScreenHBlank, template, LOCAL_TASK_PRIORIITY);
 }
 
-void sub_0200FFD8(SysTask *task, void *data) {
+static void Task_EnableScreenHBlank(SysTask *task, void *data) {
     EnableHBlankTemplate *template = data;
-    sub_0200FEE4(template->hblanks, template->data, template->callback, template->screen);
+    EnableScreenHBlank(template->hblanks, template->data, template->callback, template->screen);
     SysTask_Destroy(task);
     Heap_Free(data);
 }
 
-void sub_0200FFF8(SysTask *task, void *data) {
+static void Task_DisableScreenHBlank(SysTask *task, void *data) {
     DisableHBlankTemplate *template = data;
-    sub_0200FF5C(template->hblanks, template->screen);
+    DisableScreenHBlank(template->hblanks, template->screen);
     SysTask_Destroy(task);
     Heap_Free(data);
 }
 
-void sub_02010014(void *arg) {
+static void DummyHBlankCallback(void *arg) {
 }
 
-u16 sub_02010018(ScreenFadeManager *manager, u16 color) {
+static u16 GetFadeColor(ScreenFadeManager *manager, u16 color) {
     if (color == RGB_SAVED) {
         return manager->savedColor;
     }
@@ -445,7 +445,7 @@ u16 sub_02010018(ScreenFadeManager *manager, u16 color) {
     return color;
 }
 
-u16 sub_0201002C(ScreenFadeManager *manager) {
+static u16 GetSavedFadeColor(ScreenFadeManager *manager) {
     const ScreenFade *fade;
     if (manager->screen.existsMain == TRUE) {
         fade = &manager->mainScreenFade;
@@ -460,30 +460,30 @@ u16 sub_0201002C(ScreenFadeManager *manager) {
     return manager->savedColor;
 }
 
-void sub_02010050(SysTask *task, void *data) {
+static void Task_ResetScreenMasterBrightness(SysTask *task, void *data) {
     ScreenFade *fade = data;
     SetMasterBrightness(fade->screen, BRIGHTNESS_NORMAL);
     SysTask_Destroy(task);
 }
 
-void sub_02010064(ScreenFade *fade) {
+static void RequestResetScreenMasterBrightness(ScreenFade *fade) {
     if (fade->direction == FADE_IN
         && (fade->color == RGB_WHITE || fade->color == RGB_BLACK)
         && fade->method == FADE_BY_WINDOW) {
-        SysTask_CreateOnVWaitQueue(sub_02010050, fade, LOCAL_TASK_PRIORIITY);
+        SysTask_CreateOnVWaitQueue(Task_ResetScreenMasterBrightness, fade, LOCAL_TASK_PRIORIITY);
     }
 }
 
-void sub_02010094(ScreenFade *fade) {
+static void ResetWindowScreenFade(ScreenFade *fade) {
     if (fade->direction == FADE_OUT
         && (fade->color == RGB_WHITE || fade->color == RGB_BLACK)
         && fade->method == FADE_BY_WINDOW) {
-        sub_0200FBF4(fade->screen, fade->color);
+        SetScreenColorBrightness(fade->screen, fade->color);
         ResetVisibleHardwareWindows(fade->screen);
     }
 }
 
-void sub_020100C4(ScreenFadeManager *manager) {
+static void ZeroScreenFadeManager(ScreenFadeManager *manager) {
     memset(&manager->screen, 0, sizeof(ScreenFadeParams));
     memset(&manager->mainScreenFade, 0, sizeof(ScreenFade));
     memset(&manager->subScreenFade, 0, sizeof(ScreenFade));

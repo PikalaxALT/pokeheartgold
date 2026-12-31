@@ -74,7 +74,7 @@
 .public WaitingIcon_Halt
 .public BeginNormalPaletteFade
 .public IsPaletteFadeFinished
-.public sub_0200FBF4
+.public SetScreenColorBrightness
 .public sub_02014494
 .public GF_RTC_CopyDate
 .public ListMenuItems_New

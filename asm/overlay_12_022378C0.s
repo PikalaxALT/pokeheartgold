@@ -868,10 +868,10 @@ _0223849E:
 _022384A0:
 	mov r0, #0
 	add r1, r5, #0
-	bl sub_0200FBF4
+	bl SetScreenColorBrightness
 	mov r0, #1
 	add r1, r5, #0
-	bl sub_0200FBF4
+	bl SetScreenColorBrightness
 	add r0, r4, #0
 	bl BattleSystem_TryChangeForm
 	ldr r0, _02238784 ; =0x00002420
@@ -4240,7 +4240,7 @@ ov12_0223A088: ; 0x0223A088
 	bl Main_SetVBlankIntrCB
 	mov r0, #0
 	add r1, r0, #0
-	bl sub_0200FBF4
+	bl SetScreenColorBrightness
 	ldr r0, [r4, #0xc]
 	mov r1, #0
 	bl PaletteData_FreeBuffers

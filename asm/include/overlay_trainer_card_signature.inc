@@ -45,7 +45,7 @@
 .public Window_EraseMessageBox
 .public BeginNormalPaletteFade
 .public IsPaletteFadeFinished
-.public sub_0200FBF4
+.public SetScreenColorBrightness
 .public sub_02013A50
 .public YesNoPrompt_Create
 .public YesNoPrompt_Destroy

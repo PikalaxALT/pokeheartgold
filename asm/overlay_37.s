@@ -67,10 +67,10 @@ _021E5916:
 	bl ov37_021E5D10
 	mov r0, #0
 	add r1, r0, #0
-	bl sub_0200FBF4
+	bl SetScreenColorBrightness
 	mov r0, #1
 	mov r1, #0
-	bl sub_0200FBF4
+	bl SetScreenColorBrightness
 	mov r0, #0x10
 	str r0, [sp]
 	mov r0, #1

@@ -83,7 +83,7 @@
 .public Window_DrawMessageBoxWithScrollCursor
 .public ReplaceTransparentTiles
 .public SetMasterBrightnessNeutral
-.public sub_0200FBF4
+.public SetScreenColorBrightness
 .public sub_020163E0
 .public sub_0201649C
 .public sub_020164C4

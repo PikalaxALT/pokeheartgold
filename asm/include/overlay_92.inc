@@ -73,8 +73,8 @@
 .public Window_EraseStandardFrame
 .public BeginNormalPaletteFade
 .public IsPaletteFadeFinished
-.public sub_0200FB70
-.public sub_0200FC20
+.public FinishScreenFade
+.public SetColorBrightness
 .public sub_02018030
 .public sub_02018068
 .public sub_020180BC

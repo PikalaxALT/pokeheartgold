@@ -451,9 +451,9 @@ void Task_IntroMovie_CircleWipeEffect(SysTask *task, void *pVoid) {
 
         u8 screen = effectData->whichScreen == 0 ? SCREEN_SUB : SCREEN_MAIN;
         if (effectData->kind == 1) {
-            sub_0200FBF4((enum GFScreen)screen, RGB_WHITE);
+            SetScreenColorBrightness((enum GFScreen)screen, RGB_WHITE);
         } else if (effectData->kind == 3) {
-            sub_0200FBF4((enum GFScreen)screen, RGB_BLACK);
+            SetScreenColorBrightness((enum GFScreen)screen, RGB_BLACK);
         } else {
             if (effectData->whichScreen) {
                 GX_SetVisibleWnd(GX_WNDMASK_NONE);

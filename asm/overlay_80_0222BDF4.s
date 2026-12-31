@@ -3126,10 +3126,10 @@ _0222D4CC:
 	bl WindowArray_Delete
 	mov r0, #0
 	add r1, r0, #0
-	bl sub_0200FBF4
+	bl SetScreenColorBrightness
 	mov r0, #1
 	mov r1, #0
-	bl sub_0200FBF4
+	bl SetScreenColorBrightness
 	mov r0, #1
 	mov r1, #0x20
 	mov r2, #0
@@ -3260,10 +3260,10 @@ _0222D5E8:
 	bl WindowArray_Delete
 	mov r0, #0
 	add r1, r0, #0
-	bl sub_0200FBF4
+	bl SetScreenColorBrightness
 	mov r0, #1
 	mov r1, #0
-	bl sub_0200FBF4
+	bl SetScreenColorBrightness
 	mov r0, #1
 	mov r1, #0x20
 	mov r2, #0
@@ -4170,10 +4170,10 @@ ov80_0222DCF0: ; 0x0222DCF0
 	bne _0222DD2C
 	mov r0, #0
 	add r1, r0, #0
-	bl sub_0200FBF4
+	bl SetScreenColorBrightness
 	mov r0, #1
 	mov r1, #0
-	bl sub_0200FBF4
+	bl SetScreenColorBrightness
 	ldr r0, [r5]
 	ldr r1, [r4, #0x14]
 	ldr r0, [r0]

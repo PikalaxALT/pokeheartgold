@@ -1,6 +1,6 @@
 
 #pragma once
-.public sub_0200FC20
+.public SetColorBrightness
 .public Heap_Alloc
 .public InitBgFromTemplate
 .public FreeBgTilemapBuffer

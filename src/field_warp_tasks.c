@@ -463,8 +463,8 @@ static BOOL FieldTask_ContinueGame_CommError(TaskManager *taskManager) {
 
     switch (*state_p) {
     case 0:
-        sub_0200FBF4(SCREEN_MAIN, RGB_BLACK);
-        sub_0200FBF4(SCREEN_SUB, RGB_BLACK);
+        SetScreenColorBrightness(SCREEN_MAIN, RGB_BLACK);
+        SetScreenColorBrightness(SCREEN_SUB, RGB_BLACK);
         (*state_p)++;
         break;
     case 1:

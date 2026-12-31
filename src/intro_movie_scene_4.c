@@ -104,8 +104,8 @@ static void IntroMovie_Scene4_Init(IntroMovieOverlayData *data, IntroMovieScene4
     ObjPlttTransfer_Reset();
     gSystem.screensFlipped = TRUE;
     GfGfx_SwapDisplay();
-    sub_0200FBF4(SCREEN_MAIN, RGB_BLACK);
-    sub_0200FBF4(SCREEN_SUB, RGB_BLACK);
+    SetScreenColorBrightness(SCREEN_MAIN, RGB_BLACK);
+    SetScreenColorBrightness(SCREEN_SUB, RGB_BLACK);
     IntroMovie_Scene4_InitBgs(data);
     IntroMovie_InitBgAnimGxState(data);
     Main_SetVBlankIntrCB(IntroMovie_Scene4_VBlankCB, data);

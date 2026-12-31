@@ -76,8 +76,8 @@ void ShowSaveDataWriteError(enum HeapID heapID, int code) {
         msg_no = msg_0009_00000;
     }
 
-    sub_0200FBF4(SCREEN_MAIN, RGB_BLACK);
-    sub_0200FBF4(SCREEN_SUB, RGB_BLACK);
+    SetScreenColorBrightness(SCREEN_MAIN, RGB_BLACK);
+    SetScreenColorBrightness(SCREEN_SUB, RGB_BLACK);
 
     sub_0201A0E0();
 

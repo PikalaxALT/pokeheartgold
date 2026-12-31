@@ -1464,10 +1464,10 @@ ov98_0221F090: ; 0x0221F090
 	push {r3, lr}
 	mov r0, #0
 	add r1, r0, #0
-	bl sub_0200FBF4
+	bl SetScreenColorBrightness
 	mov r0, #1
 	mov r1, #0
-	bl sub_0200FBF4
+	bl SetScreenColorBrightness
 	mov r0, #0
 	add r1, r0, #0
 	bl Main_SetVBlankIntrCB

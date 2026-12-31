@@ -88,8 +88,8 @@ static void Blackout_DrawMessage(FieldSystem *fieldSystem, TaskManager *taskMana
     env->state = 0;
     env->fieldSystem = fieldSystem;
     env->bgConfig = BgConfig_Alloc(HEAP_ID_FIELD2);
-    sub_0200FBF4(SCREEN_MAIN, RGB_WHITE);
-    sub_0200FBF4(SCREEN_SUB, RGB_WHITE);
+    SetScreenColorBrightness(SCREEN_MAIN, RGB_WHITE);
+    SetScreenColorBrightness(SCREEN_SUB, RGB_WHITE);
     ResetVisibleHardwareWindows(SCREEN_MAIN);
     ResetVisibleHardwareWindows(SCREEN_SUB);
     Blackout_InitDisplays(env->bgConfig);

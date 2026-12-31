@@ -183,7 +183,7 @@ _02012F2E:
 	ldr r0, [r5, #0x48]
 	add r1, r5, #0
 	add r3, r6, #0
-	bl sub_0200FF88
+	bl RequestEnableScreenHBlank
 	add sp, #0x20
 	pop {r3, r4, r5, r6, r7, pc}
 	nop
@@ -272,7 +272,7 @@ _02012FE2:
 	ldr r0, [r4, #0x48]
 	ldr r1, [r4, #8]
 	ldr r2, [r4, #0x30]
-	bl sub_0200FFB4
+	bl RequestDisableScreenHBlank
 	mov r0, #1
 	pop {r4, pc}
 _02012FF0:

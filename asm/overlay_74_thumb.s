@@ -4313,10 +4313,10 @@ ov74_0222AE6C: ; 0x0222AE6C
 	bl ov74_0222A744
 	mov r0, #0
 	add r1, r0, #0
-	bl sub_0200FBF4
+	bl SetScreenColorBrightness
 	mov r0, #1
 	mov r1, #0
-	bl sub_0200FBF4
+	bl SetScreenColorBrightness
 	ldr r1, _0222AF18 ; =0x0000047E
 	mov r0, #0xa
 	mov r2, #1
@@ -10171,10 +10171,10 @@ ov74_0222DDFC: ; 0x0222DDFC
 	str r0, [r4]
 	mov r0, #0
 	add r1, r0, #0
-	bl sub_0200FBF4
+	bl SetScreenColorBrightness
 	mov r0, #1
 	mov r1, #0
-	bl sub_0200FBF4
+	bl SetScreenColorBrightness
 	mov r0, #0xaf
 	mov r1, #2
 	lsl r0, r0, #6
@@ -13072,10 +13072,10 @@ ov74_0222F598: ; 0x0222F598
 	str r0, [r4]
 	mov r0, #0
 	add r1, r0, #0
-	bl sub_0200FBF4
+	bl SetScreenColorBrightness
 	mov r0, #1
 	mov r1, #0
-	bl sub_0200FBF4
+	bl SetScreenColorBrightness
 	ldr r0, _0222F5FC ; =0x00002BF4
 	mov r1, #1
 	str r1, [r4, r0]
@@ -20987,10 +20987,10 @@ ov74_02233230: ; 0x02233230
 	str r0, [r4, r1]
 	mov r0, #0
 	add r1, r0, #0
-	bl sub_0200FBF4
+	bl SetScreenColorBrightness
 	mov r0, #1
 	mov r1, #0
-	bl sub_0200FBF4
+	bl SetScreenColorBrightness
 	add r0, r5, #0
 	bl OverlayManager_GetArgs
 	ldr r0, [r0, #8]
@@ -25340,10 +25340,10 @@ ov74_022352D0: ; 0x022352D0
 	bl memset
 	mov r0, #0
 	add r1, r0, #0
-	bl sub_0200FBF4
+	bl SetScreenColorBrightness
 	mov r0, #1
 	mov r1, #0
-	bl sub_0200FBF4
+	bl SetScreenColorBrightness
 	add r0, r5, #0
 	pop {r4, r5, r6, pc}
 	thumb_func_end ov74_022352D0

@@ -5468,10 +5468,10 @@ _022625E4:
 	bl IsPaletteFadeFinished
 	cmp r0, #1
 	bne _022625F0
-	bl sub_0200FB70
+	bl FinishScreenFade
 _022625F0:
 	mov r0, #0
-	bl sub_0200FC20
+	bl SetColorBrightness
 	ldr r1, [r4]
 	add r0, r1, #0
 	add r0, #0x3e

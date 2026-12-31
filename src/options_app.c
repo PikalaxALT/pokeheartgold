@@ -350,8 +350,8 @@ BOOL OptionsMenu_Init(OverlayManager *manager, int *state) {
     TextFlags_SetCanABSpeedUpPrint(FALSE);
     TextFlags_SetCanTouchSpeedUpPrint(FALSE);
 
-    sub_0200FBF4(SCREEN_MAIN, RGB_BLACK);
-    sub_0200FBF4(SCREEN_SUB, RGB_BLACK);
+    SetScreenColorBrightness(SCREEN_MAIN, RGB_BLACK);
+    SetScreenColorBrightness(SCREEN_SUB, RGB_BLACK);
 
     return TRUE;
 }

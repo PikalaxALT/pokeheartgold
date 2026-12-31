@@ -2,10 +2,10 @@
 #pragma once
 .public SysTask_CreateOnVWaitQueue
 .public SysTask_Destroy
-.public sub_0200FCDC
+.public SetScreenBackgroundColor
 .public SetMasterBrightness
-.public sub_0200FF88
-.public sub_0200FFB4
+.public RequestEnableScreenHBlank
+.public RequestDisableScreenHBlank
 .public FadeFunc_00
 .public FadeFunc_01
 .public FadeFunc_02

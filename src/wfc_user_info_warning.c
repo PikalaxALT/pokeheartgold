@@ -67,8 +67,8 @@ void ShowWFCUserInfoWarning(enum HeapID heapID, int a1) {
 #pragma unused(a1)
     Window window;
 
-    sub_0200FBF4(SCREEN_MAIN, RGB_BLACK);
-    sub_0200FBF4(SCREEN_SUB, RGB_BLACK);
+    SetScreenColorBrightness(SCREEN_MAIN, RGB_BLACK);
+    SetScreenColorBrightness(SCREEN_SUB, RGB_BLACK);
 
     Main_SetVBlankIntrCB(NULL, NULL);
     Main_SetHBlankIntrCB(NULL, NULL);

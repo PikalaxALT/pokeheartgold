@@ -2,8 +2,8 @@
 #pragma once
 .public BeginNormalPaletteFade
 .public IsPaletteFadeFinished
-.public sub_0200FBF4
-.public sub_0200FC20
+.public SetScreenColorBrightness
+.public SetColorBrightness
 .public Heap_Alloc
 .public BG_ClearCharDataRange
 .public BG_LoadPlttData

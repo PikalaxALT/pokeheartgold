@@ -232,8 +232,8 @@ BOOL PokegearApp_LoadGFX(PokegearAppData *pokegearApp) {
         GfGfx_DisableEngineBPlanes();
         GX_SetVisiblePlane(0);
         GXS_SetVisiblePlane(0);
-        sub_0200FBF4(SCREEN_MAIN, RGB_BLACK);
-        sub_0200FBF4(SCREEN_SUB, RGB_BLACK);
+        SetScreenColorBrightness(SCREEN_MAIN, RGB_BLACK);
+        SetScreenColorBrightness(SCREEN_SUB, RGB_BLACK);
         ResetVisibleHardwareWindows(SCREEN_MAIN);
         ResetVisibleHardwareWindows(SCREEN_SUB);
         EnableTouchPad();

@@ -485,10 +485,10 @@ _021E5C68:
 	str r0, [r2]
 	mov r0, #0
 	add r1, r0, #0
-	bl sub_0200FBF4
+	bl SetScreenColorBrightness
 	mov r0, #1
 	mov r1, #0
-	bl sub_0200FBF4
+	bl SetScreenColorBrightness
 	mov r0, #0
 	bl ResetVisibleHardwareWindows
 	mov r0, #1

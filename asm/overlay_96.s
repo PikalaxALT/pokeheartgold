@@ -11803,7 +11803,7 @@ _021EB79C:
 	b _021EB990
 _021EB7B4:
 	lsr r0, r5, #0x11
-	bl sub_0200FC20
+	bl SetColorBrightness
 	ldr r0, _021EBA8C ; =0x000008DC
 	bl PlaySE
 	add r0, r4, #0
@@ -19489,7 +19489,7 @@ _021EF35A:
 	strb r1, [r0, #9]
 	bl GfGfx_SwapDisplay
 	ldr r0, _021EF3A4 ; =0x00007FFF
-	bl sub_0200FC20
+	bl SetColorBrightness
 	ldr r0, [r4, #0x24]
 	cmp r0, #0
 	beq _021EF386

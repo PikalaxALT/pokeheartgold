@@ -724,7 +724,7 @@ _0223A5D8:
 _0223A5E8:
 	ldr r1, _0223A628 ; =0x00007FFF
 	mov r0, #1
-	bl sub_0200FBF4
+	bl SetScreenColorBrightness
 	ldr r1, [r4, #0x20]
 	cmp r1, #0
 	beq _0223A5FA

@@ -2362,10 +2362,10 @@ ov92_0225D8E4: ; 0x0225D8E4
 	bl IsPaletteFadeFinished
 	cmp r0, #1
 	bne _0225D908
-	bl sub_0200FB70
+	bl FinishScreenFade
 _0225D908:
 	mov r0, #0
-	bl sub_0200FC20
+	bl SetColorBrightness
 	mov r0, #1
 	add r4, #0x7c
 	strb r0, [r4]

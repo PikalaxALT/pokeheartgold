@@ -94,8 +94,8 @@ void PrintErrorMessageAndReset(void) {
     OS_SetArenaLo(OS_ARENA_MAIN, OS_GetInitArenaLo(OS_ARENA_MAIN));
     Heap_InitSystem(&sErrorMessageHeapParams, 1, 1, 0);
 
-    sub_0200FBF4(SCREEN_MAIN, RGB_BLACK);
-    sub_0200FBF4(SCREEN_SUB, RGB_BLACK);
+    SetScreenColorBrightness(SCREEN_MAIN, RGB_BLACK);
+    SetScreenColorBrightness(SCREEN_SUB, RGB_BLACK);
 
     OS_DisableIrqMask(OS_IE_V_BLANK);
     OS_SetIrqFunction(OS_IE_V_BLANK, VBlankIntr);
@@ -171,8 +171,8 @@ void PrintErrorMessageAndReset(void) {
         OS_WaitIrq(TRUE, OS_IE_V_BLANK);
     }
 
-    sub_0200FBF4(SCREEN_MAIN, RGB_WHITE);
-    sub_0200FBF4(SCREEN_SUB, RGB_WHITE);
+    SetScreenColorBrightness(SCREEN_MAIN, RGB_WHITE);
+    SetScreenColorBrightness(SCREEN_SUB, RGB_WHITE);
 
     RemoveWindow(&window);
     DestroyMsgData(error_msgdata);

@@ -182,7 +182,7 @@ FadeFunc_02: ; 0x02010148
 	ldr r0, _0201017C ; =_0210F64C
 	str r1, [r0]
 	ldrh r0, [r4, #0x24]
-	bl sub_0200FCDC
+	bl SetScreenBackgroundColor
 	ldr r1, _02010180 ; =_0210F64C
 	add r0, r4, #0
 	bl sub_0201289C
@@ -211,7 +211,7 @@ FadeFunc_03: ; 0x02010184
 	ldr r0, _020101B4 ; =_0210F64C
 	str r1, [r0, #0x10]
 	ldrh r0, [r4, #0x24]
-	bl sub_0200FCDC
+	bl SetScreenBackgroundColor
 	ldr r1, _020101B8 ; =_0210F65C
 	add r0, r4, #0
 	bl sub_0201289C
@@ -239,7 +239,7 @@ FadeFunc_04: ; 0x020101BC
 	ldr r0, _020101F0 ; =_0210F64C
 	str r1, [r0, #0x20]
 	ldrh r0, [r4, #0x24]
-	bl sub_0200FCDC
+	bl SetScreenBackgroundColor
 	ldr r1, _020101F4 ; =_0210F66C
 	add r0, r4, #0
 	bl sub_0201289C
@@ -268,7 +268,7 @@ FadeFunc_05: ; 0x020101F8
 	ldr r0, _02010228 ; =_0210F64C
 	str r1, [r0, #0x28]
 	ldrh r0, [r4, #0x24]
-	bl sub_0200FCDC
+	bl SetScreenBackgroundColor
 	ldr r1, _0201022C ; =_0210F674
 	add r0, r4, #0
 	bl sub_0201289C
@@ -293,7 +293,7 @@ FadeFunc_06: ; 0x02010230
 	cmp r1, #0
 	bne _02010252
 	ldrh r0, [r4, #0x24]
-	bl sub_0200FCDC
+	bl SetScreenBackgroundColor
 	ldr r1, _02010258 ; =_020F5E2C
 	add r0, r4, #0
 	bl sub_0201164C
@@ -317,7 +317,7 @@ FadeFunc_07: ; 0x0201025C
 	cmp r1, #0
 	bne _0201027C
 	ldrh r0, [r4, #0x24]
-	bl sub_0200FCDC
+	bl SetScreenBackgroundColor
 	ldr r1, _02010284 ; =_020F5E38
 	add r0, r4, #0
 	bl sub_0201164C
@@ -343,7 +343,7 @@ FadeFunc_08: ; 0x02010288
 	ldr r0, _020102BC ; =_0210F64C
 	str r1, [r0, #8]
 	ldrh r0, [r4, #0x24]
-	bl sub_0200FCDC
+	bl SetScreenBackgroundColor
 	ldr r1, _020102C0 ; =_0210F654
 	add r0, r4, #0
 	bl sub_0201289C
@@ -372,7 +372,7 @@ FadeFunc_09: ; 0x020102C4
 	ldr r0, _020102F4 ; =_0210F64C
 	str r1, [r0, #0x38]
 	ldrh r0, [r4, #0x24]
-	bl sub_0200FCDC
+	bl SetScreenBackgroundColor
 	ldr r1, _020102F8 ; =_0210F684
 	add r0, r4, #0
 	bl sub_0201289C
@@ -400,7 +400,7 @@ FadeFunc_10: ; 0x020102FC
 	ldr r0, _02010330 ; =_0210F64C
 	str r1, [r0, #0x48]
 	ldrh r0, [r4, #0x24]
-	bl sub_0200FCDC
+	bl SetScreenBackgroundColor
 	ldr r1, _02010334 ; =_0210F694
 	add r0, r4, #0
 	bl sub_0201289C
@@ -429,7 +429,7 @@ FadeFunc_11: ; 0x02010338
 	ldr r0, _02010368 ; =_0210F64C
 	str r1, [r0, #0x40]
 	ldrh r0, [r4, #0x24]
-	bl sub_0200FCDC
+	bl SetScreenBackgroundColor
 	ldr r1, _0201036C ; =_0210F68C
 	add r0, r4, #0
 	bl sub_0201289C
@@ -454,7 +454,7 @@ FadeFunc_12: ; 0x02010370
 	cmp r1, #0
 	bne _02010392
 	ldrh r0, [r4, #0x24]
-	bl sub_0200FCDC
+	bl SetScreenBackgroundColor
 	ldr r1, _02010398 ; =_020F5E5C
 	add r0, r4, #0
 	bl sub_0201164C
@@ -478,7 +478,7 @@ FadeFunc_13: ; 0x0201039C
 	cmp r1, #0
 	bne _020103BC
 	ldrh r0, [r4, #0x24]
-	bl sub_0200FCDC
+	bl SetScreenBackgroundColor
 	ldr r1, _020103C4 ; =_020F5E68
 	add r0, r4, #0
 	bl sub_0201164C
@@ -501,7 +501,7 @@ FadeFunc_14: ; 0x020103C8
 	cmp r1, #0
 	bne _020103EC
 	ldrh r0, [r4, #0x24]
-	bl sub_0200FCDC
+	bl SetScreenBackgroundColor
 	ldr r1, _020103F4 ; =_020F5E80
 	ldr r2, _020103F8 ; =_020F5E8C
 	add r0, r4, #0
@@ -527,7 +527,7 @@ FadeFunc_15: ; 0x020103FC
 	cmp r1, #0
 	bne _0201041E
 	ldrh r0, [r4, #0x24]
-	bl sub_0200FCDC
+	bl SetScreenBackgroundColor
 	ldr r1, _02010424 ; =_020F5EA4
 	ldr r2, _02010428 ; =_020F5EB0
 	add r0, r4, #0
@@ -552,7 +552,7 @@ FadeFunc_16: ; 0x0201042C
 	cmp r1, #0
 	bne _0201044E
 	ldrh r0, [r4, #0x24]
-	bl sub_0200FCDC
+	bl SetScreenBackgroundColor
 	ldr r1, _02010454 ; =_020F5EC8
 	add r0, r4, #0
 	bl sub_02011884
@@ -576,7 +576,7 @@ FadeFunc_17: ; 0x02010458
 	cmp r1, #0
 	bne _02010478
 	ldrh r0, [r4, #0x24]
-	bl sub_0200FCDC
+	bl SetScreenBackgroundColor
 	ldr r1, _02010480 ; =_020F5ED4
 	add r0, r4, #0
 	bl sub_02011884
@@ -599,7 +599,7 @@ FadeFunc_18: ; 0x02010484
 	cmp r1, #0
 	bne _020104A6
 	ldrh r0, [r4, #0x24]
-	bl sub_0200FCDC
+	bl SetScreenBackgroundColor
 	ldr r1, _020104AC ; =_020F5DD8
 	add r0, r4, #0
 	bl sub_02011884
@@ -623,7 +623,7 @@ FadeFunc_19: ; 0x020104B0
 	cmp r1, #0
 	bne _020104D0
 	ldrh r0, [r4, #0x24]
-	bl sub_0200FCDC
+	bl SetScreenBackgroundColor
 	ldr r1, _020104D8 ; =_020F5DE4
 	add r0, r4, #0
 	bl sub_02011884
@@ -646,7 +646,7 @@ FadeFunc_20: ; 0x020104DC
 	cmp r1, #0
 	bne _020104FE
 	ldrh r0, [r4, #0x24]
-	bl sub_0200FCDC
+	bl SetScreenBackgroundColor
 	ldr r1, _02010504 ; =_020F5DD0
 	add r0, r4, #0
 	bl sub_02011B5C
@@ -670,7 +670,7 @@ FadeFunc_21: ; 0x02010508
 	cmp r1, #0
 	bne _02010528
 	ldrh r0, [r4, #0x24]
-	bl sub_0200FCDC
+	bl SetScreenBackgroundColor
 	ldr r1, _02010530 ; =_020F5DC8
 	add r0, r4, #0
 	bl sub_02011B5C
@@ -693,7 +693,7 @@ FadeFunc_22: ; 0x02010534
 	cmp r1, #0
 	bne _02010556
 	ldrh r0, [r4, #0x24]
-	bl sub_0200FCDC
+	bl SetScreenBackgroundColor
 	ldr r1, _0201055C ; =_020F5E08
 	add r0, r4, #0
 	bl sub_0201164C
@@ -717,7 +717,7 @@ FadeFunc_23: ; 0x02010560
 	cmp r1, #0
 	bne _02010580
 	ldrh r0, [r4, #0x24]
-	bl sub_0200FCDC
+	bl SetScreenBackgroundColor
 	ldr r1, _02010588 ; =_020F5E14
 	add r0, r4, #0
 	bl sub_0201164C
@@ -740,7 +740,7 @@ FadeFunc_24: ; 0x0201058C
 	cmp r1, #0
 	bne _020105AE
 	ldrh r0, [r4, #0x24]
-	bl sub_0200FCDC
+	bl SetScreenBackgroundColor
 	ldr r1, _020105B4 ; =_020F5E20
 	add r0, r4, #0
 	bl sub_0201164C
@@ -764,7 +764,7 @@ FadeFunc_25: ; 0x020105B8
 	cmp r1, #0
 	bne _020105D8
 	ldrh r0, [r4, #0x24]
-	bl sub_0200FCDC
+	bl SetScreenBackgroundColor
 	ldr r1, _020105E0 ; =_020F5E44
 	add r0, r4, #0
 	bl sub_0201164C
@@ -787,7 +787,7 @@ FadeFunc_26: ; 0x020105E4
 	cmp r1, #0
 	bne _02010606
 	ldrh r0, [r4, #0x24]
-	bl sub_0200FCDC
+	bl SetScreenBackgroundColor
 	ldr r1, _0201060C ; =_020F5DA8
 	add r0, r4, #0
 	bl sub_02011D60
@@ -811,7 +811,7 @@ FadeFunc_27: ; 0x02010610
 	cmp r1, #0
 	bne _02010630
 	ldrh r0, [r4, #0x24]
-	bl sub_0200FCDC
+	bl SetScreenBackgroundColor
 	ldr r1, _02010638 ; =_020F5DA0
 	add r0, r4, #0
 	bl sub_02011D60
@@ -850,7 +850,7 @@ FadeFunc_28: ; 0x0201063C
 	mov r1, #1
 	strh r1, [r0, #0xe]
 	ldrh r0, [r4, #0x24]
-	bl sub_0200FCDC
+	bl SetScreenBackgroundColor
 	add r0, r4, #0
 	add r1, sp, #0
 	bl sub_02011FF8
@@ -892,7 +892,7 @@ FadeFunc_29: ; 0x02010690
 	strb r1, [r0, #0xd]
 	strh r2, [r0, #0xe]
 	ldrh r0, [r4, #0x24]
-	bl sub_0200FCDC
+	bl SetScreenBackgroundColor
 	add r0, r4, #0
 	add r1, sp, #0
 	bl sub_02011FF8
@@ -921,7 +921,7 @@ FadeFunc_30: ; 0x020106E0
 	ldr r0, _02010714 ; =_0210F64C
 	str r1, [r0, #0x30]
 	ldrh r0, [r4, #0x24]
-	bl sub_0200FCDC
+	bl SetScreenBackgroundColor
 	ldr r1, _02010718 ; =_0210F67C
 	add r0, r4, #0
 	bl sub_0201289C
@@ -950,7 +950,7 @@ FadeFunc_31: ; 0x0201071C
 	ldr r0, _0201074C ; =_0210F64C
 	str r1, [r0, #0x18]
 	ldrh r0, [r4, #0x24]
-	bl sub_0200FCDC
+	bl SetScreenBackgroundColor
 	ldr r1, _02010750 ; =_0210F664
 	add r0, r4, #0
 	bl sub_0201289C
@@ -986,7 +986,7 @@ FadeFunc_32: ; 0x02010754
 	strh r2, [r0, #4]
 	strh r1, [r0, #6]
 	ldrh r0, [r4, #0x24]
-	bl sub_0200FCDC
+	bl SetScreenBackgroundColor
 	add r0, r4, #0
 	add r1, sp, #0
 	bl sub_020122B8
@@ -1023,7 +1023,7 @@ FadeFunc_33: ; 0x0201079C
 	strh r2, [r0, #4]
 	strh r1, [r0, #6]
 	ldrh r0, [r4, #0x24]
-	bl sub_0200FCDC
+	bl SetScreenBackgroundColor
 	add r0, r4, #0
 	add r1, sp, #0
 	bl sub_020122B8
@@ -1059,7 +1059,7 @@ FadeFunc_34: ; 0x020107E0
 	strh r2, [r0, #4]
 	strh r1, [r0, #6]
 	ldrh r0, [r4, #0x24]
-	bl sub_0200FCDC
+	bl SetScreenBackgroundColor
 	add r0, r4, #0
 	add r1, sp, #0
 	bl sub_020125EC
@@ -1096,7 +1096,7 @@ FadeFunc_35: ; 0x02010828
 	strh r2, [r0, #4]
 	strh r1, [r0, #6]
 	ldrh r0, [r4, #0x24]
-	bl sub_0200FCDC
+	bl SetScreenBackgroundColor
 	add r0, r4, #0
 	add r1, sp, #0
 	bl sub_020125EC
@@ -1121,7 +1121,7 @@ FadeFunc_36: ; 0x0201086C
 	cmp r1, #0
 	bne _0201088E
 	ldrh r0, [r4, #0x24]
-	bl sub_0200FCDC
+	bl SetScreenBackgroundColor
 	ldr r1, _02010894 ; =_020F5E98
 	add r0, r4, #0
 	bl sub_02011884
@@ -1145,7 +1145,7 @@ FadeFunc_37: ; 0x02010898
 	cmp r1, #0
 	bne _020108B8
 	ldrh r0, [r4, #0x24]
-	bl sub_0200FCDC
+	bl SetScreenBackgroundColor
 	ldr r1, _020108C0 ; =_020F5EE0
 	add r0, r4, #0
 	bl sub_02011884
@@ -1168,7 +1168,7 @@ FadeFunc_38: ; 0x020108C4
 	cmp r1, #0
 	bne _020108E6
 	ldrh r0, [r4, #0x24]
-	bl sub_0200FCDC
+	bl SetScreenBackgroundColor
 	ldr r1, _020108EC ; =_020F5DFC
 	add r0, r4, #0
 	bl sub_0201164C
@@ -1192,7 +1192,7 @@ FadeFunc_39: ; 0x020108F0
 	cmp r1, #0
 	bne _02010910
 	ldrh r0, [r4, #0x24]
-	bl sub_0200FCDC
+	bl SetScreenBackgroundColor
 	ldr r1, _02010918 ; =_020F5E50
 	add r0, r4, #0
 	bl sub_0201164C
@@ -1218,7 +1218,7 @@ FadeFunc_40: ; 0x0201091C
 	ldr r0, _02010950 ; =_0210F64C
 	str r1, [r0, #0x5c]
 	ldrh r0, [r4, #0x24]
-	bl sub_0200FCDC
+	bl SetScreenBackgroundColor
 	ldr r1, _02010954 ; =_0210F69C
 	add r0, r4, #0
 	bl sub_02012B1C
@@ -1247,7 +1247,7 @@ FadeFunc_41: ; 0x02010958
 	ldr r0, _02010988 ; =_0210F64C
 	str r1, [r0, #0x74]
 	ldrh r0, [r4, #0x24]
-	bl sub_0200FCDC
+	bl SetScreenBackgroundColor
 	ldr r1, _0201098C ; =_0210F6B4
 	add r0, r4, #0
 	bl sub_02012B1C
@@ -1272,7 +1272,7 @@ FadeFunc_42: ; 0x02010990
 	cmp r1, #0
 	bne _020109B2
 	ldrh r0, [r4, #0x24]
-	bl sub_0200FCDC
+	bl SetScreenBackgroundColor
 	ldr r1, _020109B8 ; =_020F5E74
 	add r0, r4, #0
 	bl sub_02012DD8
@@ -2282,7 +2282,7 @@ sub_020110DC: ; 0x020110DC
 	str r2, [sp]
 	ldrb r3, [r1, r3]
 	ldr r2, _020110F0 ; =sub_02011130
-	bl sub_0200FF88
+	bl RequestEnableScreenHBlank
 	pop {r3, pc}
 	.balign 4, 0
 _020110EC: .word 0x00000309
@@ -2293,11 +2293,11 @@ _020110F0: .word sub_02011130
 sub_020110F4: ; 0x020110F4
 	ldr r3, _020110FC ; =0x00000309
 	ldrb r1, [r1, r3]
-	ldr r3, _02011100 ; =sub_0200FFB4
+	ldr r3, _02011100 ; =RequestDisableScreenHBlank
 	bx r3
 	.balign 4, 0
 _020110FC: .word 0x00000309
-_02011100: .word sub_0200FFB4
+_02011100: .word RequestDisableScreenHBlank
 	thumb_func_end sub_020110F4
 
 	thumb_func_start sub_02011104
@@ -3496,7 +3496,7 @@ _020119D4:
 	ldr r0, [r5, #0x34]
 	add r1, r5, #0
 	add r3, r6, #0
-	bl sub_0200FF88
+	bl RequestEnableScreenHBlank
 	add sp, #0x24
 	pop {r4, r5, r6, r7, pc}
 	.balign 4, 0
@@ -3536,7 +3536,7 @@ _02011A2A:
 	ldr r0, [r4, #0x34]
 	ldr r1, [r4, #8]
 	ldr r2, [r4, #0x28]
-	bl sub_0200FFB4
+	bl RequestDisableScreenHBlank
 	mov r0, #1
 	pop {r4, pc}
 _02011A38:
@@ -3863,7 +3863,7 @@ _02011C98:
 	ldr r0, [r5, #0x28]
 	add r1, r5, #0
 	add r3, r6, #0
-	bl sub_0200FF88
+	bl RequestEnableScreenHBlank
 	add sp, #0x20
 	pop {r3, r4, r5, r6, r7, pc}
 	.balign 4, 0
@@ -3903,7 +3903,7 @@ _02011CEE:
 	ldr r0, [r4, #0x28]
 	ldr r1, [r4, #8]
 	ldr r2, [r4, #0x2c]
-	bl sub_0200FFB4
+	bl RequestDisableScreenHBlank
 	mov r0, #1
 	pop {r4, pc}
 _02011CFC:
@@ -4127,7 +4127,7 @@ _02011EA0:
 	ldr r0, [r5, #0x2c]
 	add r1, r5, #0
 	add r3, r6, #0
-	bl sub_0200FF88
+	bl RequestEnableScreenHBlank
 	add sp, #0x24
 	pop {r4, r5, r6, r7, pc}
 	.balign 4, 0
@@ -4167,7 +4167,7 @@ _02011EF6:
 	ldr r0, [r4, #0x2c]
 	ldr r1, [r4, #8]
 	ldr r2, [r4, #0x30]
-	bl sub_0200FFB4
+	bl RequestDisableScreenHBlank
 	mov r0, #1
 	pop {r4, pc}
 _02011F04:
@@ -4496,7 +4496,7 @@ _02012182:
 	ldr r0, [r6, #0x28]
 	ldr r3, [sp, #0x38]
 	add r1, r6, #0
-	bl sub_0200FF88
+	bl RequestEnableScreenHBlank
 	add sp, #0x24
 	pop {r4, r5, r6, r7, pc}
 	nop
@@ -4534,7 +4534,7 @@ _020121D8:
 	ldr r0, [r4, #0x28]
 	ldr r1, [r4, #8]
 	ldr r2, [r4, #0x2c]
-	bl sub_0200FFB4
+	bl RequestDisableScreenHBlank
 	mov r0, #1
 	pop {r4, pc}
 _020121E6:
@@ -4852,7 +4852,7 @@ sub_02012358: ; 0x02012358
 	ldr r0, [r5, #0x34]
 	add r1, r5, #0
 	add r3, r6, #0
-	bl sub_0200FF88
+	bl RequestEnableScreenHBlank
 	add sp, #0x28
 	pop {r3, r4, r5, r6, r7, pc}
 	.balign 4, 0
@@ -4894,7 +4894,7 @@ _02012490:
 	ldr r0, [r4, #0x34]
 	ldr r1, [r4, #8]
 	ldr r2, [r4, #0x2c]
-	bl sub_0200FFB4
+	bl RequestDisableScreenHBlank
 	mov r0, #1
 	pop {r4, pc}
 _0201249E:
@@ -5251,7 +5251,7 @@ sub_0201268C: ; 0x0201268C
 	ldr r0, [r5, #0x34]
 	add r1, r5, #0
 	add r3, r6, #0
-	bl sub_0200FF88
+	bl RequestEnableScreenHBlank
 	add sp, #0x20
 	pop {r3, r4, r5, r6, r7, pc}
 	.balign 4, 0
@@ -5293,7 +5293,7 @@ _02012798:
 	ldr r0, [r4, #0x34]
 	ldr r1, [r4, #8]
 	ldr r2, [r4, #0x2c]
-	bl sub_0200FFB4
+	bl RequestDisableScreenHBlank
 	mov r0, #1
 	pop {r4, pc}
 _020127A6:

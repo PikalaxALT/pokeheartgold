@@ -568,8 +568,8 @@ BOOL OakSpeech_Main(OverlayManager *ovyMan, int *pState) {
     BOOL ret = FALSE;
     switch (*pState) {
     case 0:
-        sub_0200FBF4(SCREEN_MAIN, RGB_BLACK);
-        sub_0200FBF4(SCREEN_SUB, RGB_BLACK);
+        SetScreenColorBrightness(SCREEN_MAIN, RGB_BLACK);
+        SetScreenColorBrightness(SCREEN_SUB, RGB_BLACK);
         Main_SetVBlankIntrCB(NULL, NULL);
         Main_SetHBlankIntrCB(NULL, NULL);
         GfGfx_DisableEngineAPlanes();

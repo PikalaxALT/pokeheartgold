@@ -71,7 +71,7 @@
 .public BeginNormalPaletteFade
 .public IsPaletteFadeFinished
 .public ResetVisibleHardwareWindows
-.public sub_0200FBF4
+.public SetScreenColorBrightness
 .public sub_02014494
 .public ParticleSystem_CreateEmitterWithCallback
 .public MailMsg_Init

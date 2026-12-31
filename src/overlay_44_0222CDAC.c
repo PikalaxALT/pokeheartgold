@@ -1791,8 +1791,8 @@ s32 ov44_0222BC78(UnkStruct_ov44_022319EC *arg0, s32 arg1) {
 
     } else {
         if (ov44_02231BB0(&arg0->unk38C) == 1) {
-            sub_0200FBF4(SCREEN_MAIN, RGB_BLACK);
-            sub_0200FBF4(SCREEN_SUB, RGB_BLACK);
+            SetScreenColorBrightness(SCREEN_MAIN, RGB_BLACK);
+            SetScreenColorBrightness(SCREEN_SUB, RGB_BLACK);
             ov44_02231B4C(&arg0->unk38C);
             for (s32 i = 0; i < 33; i++) {
                 arg0->unkA88[i] = 0;

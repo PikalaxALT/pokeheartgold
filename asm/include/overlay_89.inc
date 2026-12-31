@@ -74,7 +74,7 @@
 .public Window_EraseMessageBox
 .public BeginNormalPaletteFade
 .public IsPaletteFadeFinished
-.public sub_0200FB70
+.public FinishScreenFade
 .public SetMasterBrightness
 .public FontSystem_NewInit
 .public sub_020135AC

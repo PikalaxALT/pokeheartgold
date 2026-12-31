@@ -1218,10 +1218,10 @@ ov59_02238624: ; 0x02238624
 	str r0, [r2]
 	mov r0, #0
 	add r1, r0, #0
-	bl sub_0200FBF4
+	bl SetScreenColorBrightness
 	mov r0, #1
 	mov r1, #0
-	bl sub_0200FBF4
+	bl SetScreenColorBrightness
 	mov r0, #0
 	bl ResetVisibleHardwareWindows
 	mov r0, #1
@@ -6219,10 +6219,10 @@ ov59_0223ACD0: ; 0x0223ACD0
 	str r0, [r2]
 	mov r0, #0
 	add r1, r0, #0
-	bl sub_0200FBF4
+	bl SetScreenColorBrightness
 	mov r0, #1
 	mov r1, #0
-	bl sub_0200FBF4
+	bl SetScreenColorBrightness
 	mov r0, #0
 	bl ResetVisibleHardwareWindows
 	mov r0, #1

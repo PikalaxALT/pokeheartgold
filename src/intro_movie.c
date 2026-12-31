@@ -52,8 +52,8 @@ enum HeapID _deadstrip_00(int idx) {
 
 static BOOL IntroMovie_Init(OverlayManager *man, int *state) {
     ScreenBrightnessData_InitAll();
-    sub_0200FBF4(SCREEN_MAIN, RGB_BLACK);
-    sub_0200FBF4(SCREEN_SUB, RGB_BLACK);
+    SetScreenColorBrightness(SCREEN_MAIN, RGB_BLACK);
+    SetScreenColorBrightness(SCREEN_SUB, RGB_BLACK);
     Main_SetVBlankIntrCB(NULL, NULL);
     Main_SetHBlankIntrCB(NULL, NULL);
     GfGfx_DisableEngineAPlanes();
@@ -81,8 +81,8 @@ static BOOL IntroMovie_Main(OverlayManager *man, int *state) {
     if (data->skipAllowed && ((gSystem.newKeys & PAD_BUTTON_A) || (gSystem.newKeys & PAD_BUTTON_START) || gSystem.touchNew)) {
         data->introSkipped = TRUE;
         gSystem.unk70 = FALSE;
-        sub_0200FBF4(SCREEN_MAIN, RGB_WHITE);
-        sub_0200FBF4(SCREEN_SUB, RGB_WHITE);
+        SetScreenColorBrightness(SCREEN_MAIN, RGB_WHITE);
+        SetScreenColorBrightness(SCREEN_SUB, RGB_WHITE);
     }
 
     switch (*state) {
@@ -122,8 +122,8 @@ static BOOL IntroMovie_Exit(OverlayManager *man, int *state) {
     int i;
 
     IntroMovieOverlayData *data = OverlayManager_GetData(man);
-    sub_0200FBF4(SCREEN_MAIN, RGB_WHITE);
-    sub_0200FBF4(SCREEN_SUB, RGB_WHITE);
+    SetScreenColorBrightness(SCREEN_MAIN, RGB_WHITE);
+    SetScreenColorBrightness(SCREEN_SUB, RGB_WHITE);
     IntroMovie_TeardownSpritesManager(data);
     Heap_Free(data->bgConfig);
     if (data->bgAnimCnt.blend[0].task != NULL) {
@@ -156,7 +156,7 @@ static BOOL IntroMovie_Exit(OverlayManager *man, int *state) {
     G2S_BlendNone();
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_SetVisibleWnd(0);
-    sub_0200FB70();
+    FinishScreenFade();
     SetLCRNGSeed(data->savedLCRngSeed);
     OverlayManager_FreeData(man);
     Heap_Destroy(HEAP_ID_INTRO_MOVIE);

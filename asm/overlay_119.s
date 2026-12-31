@@ -362,7 +362,7 @@ _0225F28A:
 	b _0225F35E
 _0225F314:
 	mov r0, #0
-	bl sub_0200FC20
+	bl SetColorBrightness
 	ldr r1, [r7, #0x14]
 	cmp r1, #0
 	beq _0225F324
@@ -716,7 +716,7 @@ _0225F5DA:
 	b _0225F64E
 _0225F604:
 	mov r0, #0
-	bl sub_0200FC20
+	bl SetColorBrightness
 	ldr r1, [r6, #0x14]
 	cmp r1, #0
 	beq _0225F614
@@ -1158,7 +1158,7 @@ _0225F95A:
 _0225F99C:
 	mov r0, #1
 	mov r1, #0
-	bl sub_0200FBF4
+	bl SetScreenColorBrightness
 	ldr r1, [r7, #0x14]
 	cmp r1, #0
 	beq _0225F9AE
@@ -1715,7 +1715,7 @@ _0225FDFC:
 	b _0225FED2
 _0225FE3A:
 	mov r0, #0
-	bl sub_0200FC20
+	bl SetColorBrightness
 	ldr r0, [sp, #0x1c]
 	ldr r1, [r0, #0x14]
 	cmp r1, #0
@@ -2163,7 +2163,7 @@ _022601CC:
 _022601F4:
 	mov r0, #1
 	mov r1, #0
-	bl sub_0200FBF4
+	bl SetScreenColorBrightness
 	ldr r0, [r5, #0x10]
 	ldr r0, [r0, #4]
 	ldr r0, [r0, #0x1c]
@@ -2653,7 +2653,7 @@ _022605FC: .word 0x0000FFFF
 _02260600: .word 0xFFFF0001
 _02260604:
 	mov r0, #0
-	bl sub_0200FC20
+	bl SetColorBrightness
 	ldr r0, [sp, #0x18]
 	ldr r1, [r0, #0x14]
 	cmp r1, #0

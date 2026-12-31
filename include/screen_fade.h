@@ -103,15 +103,15 @@ typedef struct ScreenFade {
 void BeginNormalPaletteFade(enum FadeMode fadeMode, enum FadeType typeMain, enum FadeType typeSub, u16 color, int steps, int framesPerStep, enum HeapID heapID);
 void HandleFadeUpdateFrame(void);
 BOOL IsPaletteFadeFinished(void);
-void sub_0200FB70(void);
+void FinishScreenFade(void);
 void ResetVisibleHardwareWindows(enum GFScreen screen);
 void SetMasterBrightnessNeutral(enum GFScreen screen);
-void sub_0200FBF4(enum GFScreen screen, u16 color);
-void sub_0200FC20(u16 color);
-void sub_0200FC60(enum GFScreen screen, u16 color);
-void sub_0200FCDC(u16 color);
+void SetScreenColorBrightness(enum GFScreen screen, u16 color);
+void SetColorBrightness(u16 color);
+void SetupScreenFadeRegisters(enum GFScreen screen, u16 color);
+void SetScreenBackgroundColor(u16 color);
 void SetMasterBrightness(enum GFScreen screen, int brightness);
-void sub_0200FF88(ScreenFadeHBlanks *hblanks, void *data, GFIntrCB callback, enum GFScreen screen, enum HeapID heapID);
-void sub_0200FFB4(ScreenFadeHBlanks *hblanks, enum GFScreen screen, enum HeapID heapID);
+void RequestEnableScreenHBlank(ScreenFadeHBlanks *hblanks, void *data, GFIntrCB callback, enum GFScreen screen, enum HeapID heapID);
+void RequestDisableScreenHBlank(ScreenFadeHBlanks *hblanks, enum GFScreen screen, enum HeapID heapID);
 
 #endif // POKEHEARTGOLD_SCREEN_FADE_H

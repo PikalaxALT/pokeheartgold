@@ -40,7 +40,7 @@
 .public GetStandardWindowPaletteNARCMember
 .public Window_DrawStandardFrame
 .public Window_EraseStandardFrame
-.public sub_0200FBF4
+.public SetScreenColorBrightness
 .public FontSystem_NewInit
 .public sub_020135AC
 .public sub_020135D8
