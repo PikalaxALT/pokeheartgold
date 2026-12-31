@@ -1,6 +1,7 @@
 #include "screen_fade.h"
 
 #include "brightness.h"
+#include "screen_fade_funcs.h"
 
 #define LOCAL_TASK_PRIORIITY 1024
 
@@ -42,16 +43,67 @@ typedef struct ScreenFadeManager {
     u16 savedColor;
 } ScreenFadeManager;
 
-BOOL DoFadeUpdateFrame(ScreenFadeParams *params, ScreenFade *fadeMain, ScreenFade *fadeSub);
+typedef BOOL (*FadeFunc)(ScreenFade *);
+
 void HandleEndFade(ScreenFadeManager *manager);
-void FadeWork_UpdateFrame(BOOL *active, ScreenFade *fade);
+BOOL DoFadeUpdateFrame(ScreenFadeParams *params, ScreenFade *fadeMain, ScreenFade *fadeSub);
+void FadeWork_UpdateFrame(BOOL *running, ScreenFade *fade);
+BOOL CallFadeFunc(ScreenFade *fade);
 void sub_0200FE14(enum FadeMode fadeMode, ScreenFadeParams *params);
 void sub_0200FE84(ScreenFade *fade, enum FadeType type, int steps, int framesPerStep, enum FadeState state, void *data, enum GFScreen screen, HardwareWindowSettings *hwSettings, ScreenFadeHBlanks *hblanks, enum HeapID heapID, u16 color);
 void sub_0200FEB0(ScreenFadeHBlanks *hblanks);
 void sub_0200FF5C(ScreenFadeHBlanks *hblanks, enum GFScreen screen);
 u16 sub_02010018(ScreenFadeManager *manager, u16 color);
+u16 sub_0201002C(ScreenFadeManager *manager);
+void sub_02010094(ScreenFade *fade);
 void sub_02010064(ScreenFade *fade);
 void sub_020100C4(ScreenFadeManager *manager);
+
+static const FadeFunc sScreenFadeFuncs[] = {
+    FadeFunc_00,
+    FadeFunc_01,
+    FadeFunc_02,
+    FadeFunc_03,
+    FadeFunc_04,
+    FadeFunc_05,
+    FadeFunc_06,
+    FadeFunc_07,
+    FadeFunc_08,
+    FadeFunc_09,
+    FadeFunc_10,
+    FadeFunc_11,
+    FadeFunc_12,
+    FadeFunc_13,
+    FadeFunc_14,
+    FadeFunc_15,
+    FadeFunc_16,
+    FadeFunc_17,
+    FadeFunc_18,
+    FadeFunc_19,
+    FadeFunc_20,
+    FadeFunc_21,
+    FadeFunc_22,
+    FadeFunc_23,
+    FadeFunc_24,
+    FadeFunc_25,
+    FadeFunc_26,
+    FadeFunc_27,
+    FadeFunc_28,
+    FadeFunc_29,
+    FadeFunc_30,
+    FadeFunc_31,
+    FadeFunc_32,
+    FadeFunc_33,
+    FadeFunc_34,
+    FadeFunc_35,
+    FadeFunc_36,
+    FadeFunc_37,
+    FadeFunc_38,
+    FadeFunc_39,
+    FadeFunc_40,
+    FadeFunc_41,
+    FadeFunc_42,
+};
 
 ScreenFadeManager sScreenFadeManager;
 
@@ -185,4 +237,66 @@ void SetMasterBrightness(enum GFScreen screen, int brightness) {
     } else {
         GXS_SetMasterBrightness(brightness);
     }
+}
+
+void HandleEndFade(ScreenFadeManager *manager) {
+    manager->active = FALSE;
+    manager->savedColor = sub_0201002C(manager);
+
+    if (manager->screen.existsMain) {
+        sub_02010094(&manager->mainScreenFade);
+        if (manager->mainScreenFade.direction == FADE_IN) {
+            sScreenFadeManager.dummy_14E = 0;
+        }
+    }
+
+    if (manager->screen.existsSub) {
+        sub_02010094(&manager->subScreenFade);
+        if (manager->mainScreenFade.direction == FADE_IN) {
+            sScreenFadeManager.dummy_14F = 0;
+        }
+    }
+
+    sub_020100C4(manager);
+}
+
+BOOL DoFadeUpdateFrame(ScreenFadeParams *screen, ScreenFade *fadeMain, ScreenFade *fadeSub) {
+    switch (screen->order) {
+    case ORDER_SIMULTANEOUS:
+        FadeWork_UpdateFrame(&screen->activeMain, fadeMain);
+        FadeWork_UpdateFrame(&screen->activeSub, fadeSub);
+        break;
+
+    case ORDER_MAIN_FIRST:
+        if (screen->activeMain) {
+            FadeWork_UpdateFrame(&screen->activeMain, fadeMain);
+        } else {
+            FadeWork_UpdateFrame(&screen->activeSub, fadeSub);
+        }
+        break;
+
+    case ORDER_SUB_FIRST:
+        if (screen->activeSub) {
+            FadeWork_UpdateFrame(&screen->activeSub, fadeSub);
+        } else {
+            FadeWork_UpdateFrame(&screen->activeMain, fadeMain);
+        }
+        break;
+    }
+
+    if (screen->activeMain == FALSE && screen->activeSub == FALSE) {
+        return TRUE;
+    }
+
+    return FALSE;
+}
+
+void FadeWork_UpdateFrame(BOOL *running, ScreenFade *fade) {
+    if (*running && CallFadeFunc(fade) == TRUE) {
+        *running = FALSE;
+    }
+}
+
+BOOL CallFadeFunc(ScreenFade *fade) {
+    return sScreenFadeFuncs[fade->type](fade);
 }

@@ -40,9 +40,41 @@ enum FadeType {
     FADE_TYPE_UNK_7,
     FADE_TYPE_CAMERA_SHUTTER_CLOSE, // Used for camera shutter out.
     FADE_TYPE_CAMERA_SHUTTER_OPEN,  // Used for camera shutter in.
-    FADE_TYPE_UNK_20 = 20,          // Used in Voltorb Flip.
+    FADE_TYPE_UNK_10,
+    FADE_TYPE_UNK_11,
+    FADE_TYPE_UNK_12,
+    FADE_TYPE_UNK_13,
+    FADE_TYPE_UNK_14,
+    FADE_TYPE_UNK_15,
+    FADE_TYPE_UNK_16,
+    FADE_TYPE_UNK_17,
+    FADE_TYPE_UNK_18,
+    FADE_TYPE_UNK_19,
+    FADE_TYPE_UNK_20, // Used in Voltorb Flip.
     FADE_TYPE_UNK_21,
-    FADE_TYPE_UNK_43 = 43,
+    FADE_TYPE_UNK_22,
+    FADE_TYPE_UNK_23,
+    FADE_TYPE_UNK_24,
+    FADE_TYPE_UNK_25,
+    FADE_TYPE_UNK_26,
+    FADE_TYPE_UNK_27,
+    FADE_TYPE_UNK_28,
+    FADE_TYPE_UNK_29,
+    FADE_TYPE_UNK_30,
+    FADE_TYPE_UNK_31,
+    FADE_TYPE_UNK_32,
+    FADE_TYPE_UNK_33,
+    FADE_TYPE_UNK_34,
+    FADE_TYPE_UNK_35,
+    FADE_TYPE_UNK_36,
+    FADE_TYPE_UNK_37,
+    FADE_TYPE_UNK_38,
+    FADE_TYPE_UNK_39,
+    FADE_TYPE_UNK_40,
+    FADE_TYPE_UNK_41,
+    FADE_TYPE_UNK_42,
+
+    FADE_TYPE_MAX,
 };
 
 typedef struct ScreenFadeHBlanks {
