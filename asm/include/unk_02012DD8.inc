@@ -15,10 +15,10 @@
 .public sub_02011068
 .public sub_02012DD8
 .public sub_02012E10
-.public sub_020131F4
-.public sub_02013220
-.public sub_020132A8
-.public sub_020132E8
+.public SetVisibleHardwareWindows
+.public SetHardwareWindowMaskInsidePlane
+.public SetHardwareWindowMaskOutsidePlane
+.public GetHardwareWindowInsidePlane
 .public sub_0201333C
 .public sub_02013364
 .public sub_02013424

@@ -81,6 +81,7 @@ typedef struct Window {
 enum GFScreen {
     SCREEN_MAIN = 0,
     SCREEN_SUB = 1,
+    SCREEN_MAX = 2,
 };
 
 enum GFBppMode {

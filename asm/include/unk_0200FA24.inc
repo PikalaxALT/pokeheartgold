@@ -58,7 +58,7 @@
 .public FadeFunc_40
 .public FadeFunc_41
 .public FadeFunc_42
-.public sub_020131F4
+.public SetVisibleHardwareWindows
 .public sub_02013424
 .public sub_02013440
 .public sub_02013468

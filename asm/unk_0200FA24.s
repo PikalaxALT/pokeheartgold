@@ -284,12 +284,12 @@ _0200FBD8: .word _021D0EF4
 
 	thumb_func_start ResetVisibleHardwareWindows
 ResetVisibleHardwareWindows: ; 0x0200FBDC
-	ldr r3, _0200FBE4 ; =sub_020131F4
+	ldr r3, _0200FBE4 ; =SetVisibleHardwareWindows
 	add r1, r0, #0
 	mov r0, #0
 	bx r3
 	.balign 4, 0
-_0200FBE4: .word sub_020131F4
+_0200FBE4: .word SetVisibleHardwareWindows
 	thumb_func_end ResetVisibleHardwareWindows
 
 	thumb_func_start SetMasterBrightnessNeutral

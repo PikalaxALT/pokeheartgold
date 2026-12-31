@@ -1,6 +1,7 @@
 #ifndef POKEHEARTGOLD_SCREEN_FADE_H
 #define POKEHEARTGOLD_SCREEN_FADE_H
 
+#include "hardware_window.h"
 #include "heap.h"
 
 enum FadeMode {
@@ -9,6 +10,23 @@ enum FadeMode {
     FADE_SUB_THEN_MAIN,
     FADE_MAIN_ONLY,
     FADE_SUB_ONLY,
+};
+
+enum FadeDirection {
+    FADE_IN = 0,
+    FADE_OUT,
+};
+
+enum FadeMethod {
+    FADE_BY_WINDOW = 0,
+    FADE_BY_BRIGHTNESS,
+};
+
+enum FadeState {
+    FADE_IDLE,
+    FADE_ACTIVE,
+    FADE_CLEANUP,
+    FADE_DONE,
 };
 
 enum FadeType {
@@ -26,6 +44,29 @@ enum FadeType {
     FADE_TYPE_UNK_21,
     FADE_TYPE_UNK_43 = 43,
 };
+
+typedef struct ScreenFadeHBlanks {
+    void *data[SCREEN_MAX];
+    GFIntrCB callback[SCREEN_MAX];
+    BOOL running[SCREEN_MAX];
+} ScreenFadeHBlanks;
+
+typedef struct ScreenFade {
+    enum FadeType type;
+    int steps;
+    int framesPerStep;
+    enum FadeState state;
+    enum GFScreen screen;
+    void *data;
+    HardwareWindowSettings *hwSettings;
+    ScreenFadeHBlanks *hblanks;
+    enum HeapID heapID;
+    u16 color;
+    // u8 padding_26[2];
+
+    enum FadeDirection direction;
+    enum FadeMethod method;
+} ScreenFade;
 
 void BeginNormalPaletteFade(enum FadeMode fadeMode, enum FadeType typeMain, enum FadeType typeSub, u16 color, int steps, int framesPerStep, enum HeapID heapID);
 void HandleFadeUpdateFrame(void);

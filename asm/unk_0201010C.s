@@ -2112,11 +2112,11 @@ sub_02010F84: ; 0x02010F84
 	mov r1, #0
 	add r2, r5, #0
 	add r3, r4, #0
-	bl sub_02013220
+	bl SetHardwareWindowMaskInsidePlane
 	add r0, r7, #0
 	mov r1, #0
 	add r2, r4, #0
-	bl sub_020132A8
+	bl SetHardwareWindowMaskOutsidePlane
 	str r5, [sp]
 	ldr r0, [sp, #0x24]
 	ldr r1, [sp, #0x28]
@@ -2158,7 +2158,7 @@ sub_02010FEC: ; 0x02010FEC
 	add r0, r5, #0
 	add r1, r4, #0
 	add r7, r3, #0
-	bl sub_020132E8
+	bl GetHardwareWindowInsidePlane
 	add r1, sp, #4
 	strb r0, [r1, #1]
 	ldrb r0, [r1, #1]
@@ -2177,14 +2177,14 @@ sub_02010FEC: ; 0x02010FEC
 	lsl r0, r0, #0x1b
 	lsr r0, r0, #0x1b
 	add r3, r4, #0
-	bl sub_02013220
+	bl SetHardwareWindowMaskInsidePlane
 	add r0, sp, #4
 	ldrb r0, [r0, #3]
 	mov r1, #0
 	add r2, r4, #0
 	lsl r0, r0, #0x1b
 	lsr r0, r0, #0x1b
-	bl sub_020132A8
+	bl SetHardwareWindowMaskOutsidePlane
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 _0201103E:
@@ -2216,7 +2216,7 @@ sub_02011068: ; 0x02011068
 	bne _02011078
 	add r0, r1, #0
 	add r1, r2, #0
-	bl sub_020131F4
+	bl SetVisibleHardwareWindows
 	pop {r3, pc}
 _02011078:
 	bl sub_02013424
