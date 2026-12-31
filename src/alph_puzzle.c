@@ -653,10 +653,10 @@ static void AlphPuzzle_ScreenOff(void) {
     GfGfx_DisableEngineBPlanes();
     GX_SetVisiblePlane(GX_PLANEMASK_NONE);
     GXS_SetVisiblePlane(GX_PLANEMASK_NONE);
-    sub_0200FBF4(PM_LCD_TOP, RGB_BLACK);
-    sub_0200FBF4(PM_LCD_BOTTOM, RGB_BLACK);
-    ResetVisibleHardwareWindows(PM_LCD_TOP);
-    ResetVisibleHardwareWindows(PM_LCD_BOTTOM);
+    sub_0200FBF4(SCREEN_MAIN, RGB_BLACK);
+    sub_0200FBF4(SCREEN_SUB, RGB_BLACK);
+    ResetVisibleHardwareWindows(SCREEN_MAIN);
+    ResetVisibleHardwareWindows(SCREEN_SUB);
 }
 
 static void AlphPuzzle_InitTextOptionsAndPuzzleIndex(AlphPuzzleData *data) {

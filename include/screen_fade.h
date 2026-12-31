@@ -72,8 +72,8 @@ void BeginNormalPaletteFade(enum FadeMode fadeMode, enum FadeType typeMain, enum
 void HandleFadeUpdateFrame(void);
 BOOL IsPaletteFadeFinished(void);
 void sub_0200FB70(void);
-void ResetVisibleHardwareWindows(PMLCDTarget screen);
-void SetMasterBrightnessNeutral(PMLCDTarget screen);
-void sub_0200FBF4(PMLCDTarget screen, u16 color);
+void ResetVisibleHardwareWindows(enum GFScreen screen);
+void SetMasterBrightnessNeutral(enum GFScreen screen);
+void sub_0200FBF4(enum GFScreen screen, u16 color);
 
 #endif // POKEHEARTGOLD_SCREEN_FADE_H

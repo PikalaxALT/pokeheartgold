@@ -126,8 +126,8 @@ void ShowCommunicationError(enum HeapID heapID, u32 error, u32 errorCode) {
         break;
     }
 
-    sub_0200FBF4(PM_LCD_TOP, RGB_BLACK);
-    sub_0200FBF4(PM_LCD_BOTTOM, RGB_BLACK);
+    sub_0200FBF4(SCREEN_MAIN, RGB_BLACK);
+    sub_0200FBF4(SCREEN_SUB, RGB_BLACK);
 
     OS_DisableIrqMask(OS_IE_V_BLANK);
     OS_SetIrqFunction(OS_IE_V_BLANK, VBlankIntr);
@@ -180,8 +180,8 @@ void ShowCommunicationError(enum HeapID heapID, u32 error, u32 errorCode) {
     // BUG: tmp_str is never destroyed.
 
     GfGfx_BothDispOn();
-    SetMasterBrightnessNeutral(PM_LCD_TOP);
-    SetMasterBrightnessNeutral(PM_LCD_BOTTOM);
+    SetMasterBrightnessNeutral(SCREEN_MAIN);
+    SetMasterBrightnessNeutral(SCREEN_SUB);
     SetBlendBrightness(0, (GXBlendPlaneMask)(GX_BLEND_PLANEMASK_BD | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG0), SCREEN_MASK_MAIN | SCREEN_MASK_SUB);
 
     RemoveWindow(&window);

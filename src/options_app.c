@@ -350,8 +350,8 @@ BOOL OptionsMenu_Init(OverlayManager *manager, int *state) {
     TextFlags_SetCanABSpeedUpPrint(FALSE);
     TextFlags_SetCanTouchSpeedUpPrint(FALSE);
 
-    sub_0200FBF4(PM_LCD_TOP, RGB_BLACK);
-    sub_0200FBF4(PM_LCD_BOTTOM, RGB_BLACK);
+    sub_0200FBF4(SCREEN_MAIN, RGB_BLACK);
+    sub_0200FBF4(SCREEN_SUB, RGB_BLACK);
 
     return TRUE;
 }
@@ -482,8 +482,8 @@ static BOOL ov54_021E5CE4(OptionsApp_Data *data) {
 
         GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
 
-        ResetVisibleHardwareWindows(PM_LCD_TOP);
-        ResetVisibleHardwareWindows(PM_LCD_BOTTOM);
+        ResetVisibleHardwareWindows(SCREEN_MAIN);
+        ResetVisibleHardwareWindows(SCREEN_SUB);
 
         OptionsApp_SetupBgConfig(data);
         OptionsApp_SetupSpriteRenderer(data);

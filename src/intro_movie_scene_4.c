@@ -104,8 +104,8 @@ static void IntroMovie_Scene4_Init(IntroMovieOverlayData *data, IntroMovieScene4
     ObjPlttTransfer_Reset();
     gSystem.screensFlipped = TRUE;
     GfGfx_SwapDisplay();
-    sub_0200FBF4(PM_LCD_TOP, RGB_BLACK);
-    sub_0200FBF4(PM_LCD_BOTTOM, RGB_BLACK);
+    sub_0200FBF4(SCREEN_MAIN, RGB_BLACK);
+    sub_0200FBF4(SCREEN_SUB, RGB_BLACK);
     IntroMovie_Scene4_InitBgs(data);
     IntroMovie_InitBgAnimGxState(data);
     Main_SetVBlankIntrCB(IntroMovie_Scene4_VBlankCB, data);
@@ -257,7 +257,7 @@ static BOOL IntroMovie_Scene4_Main(IntroMovieOverlayData *data, IntroMovieScene4
         }
         break;
     case INTRO_SCENE4_SPARKLE:
-        SetMasterBrightnessNeutral(PM_LCD_TOP);
+        SetMasterBrightnessNeutral(SCREEN_MAIN);
         IntroMovie_StartSpriteAnimAndMakeVisible(sceneData->sparklesSprite, TRUE);
         IntroMovie_AdvanceSceneStep(data);
         break;

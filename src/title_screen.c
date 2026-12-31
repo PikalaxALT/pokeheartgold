@@ -108,8 +108,8 @@ static void TitleScreenAnim_FadeInGameTitleLayer(TitleScreenAnimData *animData);
 const OverlayManagerTemplate gApplication_TitleScreen = { TitleScreen_Init, TitleScreen_Main, TitleScreen_Exit, FS_OVERLAY_ID_NONE };
 
 static BOOL TitleScreen_Init(OverlayManager *man, int *state) {
-    sub_0200FBF4(PM_LCD_TOP, RGB_WHITE);
-    sub_0200FBF4(PM_LCD_BOTTOM, RGB_WHITE);
+    sub_0200FBF4(SCREEN_MAIN, RGB_WHITE);
+    sub_0200FBF4(SCREEN_SUB, RGB_WHITE);
     Main_SetVBlankIntrCB(NULL, NULL);
     Main_SetHBlankIntrCB(NULL, NULL);
     GfGfx_DisableEngineAPlanes();
@@ -267,8 +267,8 @@ static void TitleScreen_VBlankCB(void *pVoid) {
     TitleScreenOverlayData *data = (TitleScreenOverlayData *)pVoid;
 
     if (data->needMasterBrightnessNeutral) {
-        SetMasterBrightnessNeutral(PM_LCD_TOP);
-        SetMasterBrightnessNeutral(PM_LCD_BOTTOM);
+        SetMasterBrightnessNeutral(SCREEN_MAIN);
+        SetMasterBrightnessNeutral(SCREEN_SUB);
         data->needMasterBrightnessNeutral = FALSE;
     }
 
@@ -540,8 +540,8 @@ static BOOL TitleScreenAnim_Run(TitleScreenAnimData *animData, BgConfig *bgConfi
         GfGfx_EngineBTogglePlanes(GX_PLANEMASK_BG2, GF_PLANE_TOGGLE_ON);
         GfGfx_EngineBTogglePlanes(GX_PLANEMASK_BG1, GF_PLANE_TOGGLE_ON);
         GfGfx_EngineATogglePlanes(GX_PLANEMASK_BG1, GF_PLANE_TOGGLE_ON);
-        SetMasterBrightnessNeutral(PM_LCD_TOP);
-        SetMasterBrightnessNeutral(PM_LCD_BOTTOM);
+        SetMasterBrightnessNeutral(SCREEN_MAIN);
+        SetMasterBrightnessNeutral(SCREEN_SUB);
         SetBlendBrightness(0, (GXBlendPlaneMask)(GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2), SCREEN_MASK_MAIN);
         SetBlendBrightness(0, (GXBlendPlaneMask)(GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2), SCREEN_MASK_SUB);
         G2S_SetBlendAlpha(4, 0x39, 0, 0x1F);

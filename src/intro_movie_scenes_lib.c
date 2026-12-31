@@ -386,7 +386,7 @@ void IntroMovie_BeginCircleWipeEffect(IntroMovieOverlayData *data, int kind, BOO
     int winIn = 0x1F;
     IntroMovieCircleWipeEffect *effectData = &data->circleWipeEffect;
     BOOL setBrightnessNeutral = FALSE;
-    PMLCDTarget screenId = PM_LCD_BOTTOM;
+    enum GFScreen screenId = SCREEN_SUB;
     int winOut = 0;
     effectData->active = TRUE;
     effectData->finished = FALSE;
@@ -400,10 +400,10 @@ void IntroMovie_BeginCircleWipeEffect(IntroMovieOverlayData *data, int kind, BOO
     int color;
     if (isTopScreen) {
         bgId = GF_BG_LYR_MAIN_0;
-        screenId = PM_LCD_TOP;
+        screenId = SCREEN_MAIN;
     } else {
         bgId = GF_BG_LYR_SUB_0;
-        screenId = PM_LCD_BOTTOM;
+        screenId = SCREEN_SUB;
     }
     if (effectData->kind == 0 || effectData->kind == 1) {
         color = RGB_WHITE;
@@ -449,18 +449,18 @@ void Task_IntroMovie_CircleWipeEffect(SysTask *task, void *pVoid) {
         effectData->finished = TRUE;
         effectData->active = FALSE;
 
-        u8 screen = effectData->whichScreen == 0 ? PM_LCD_BOTTOM : PM_LCD_TOP;
+        u8 screen = effectData->whichScreen == 0 ? SCREEN_SUB : SCREEN_MAIN;
         if (effectData->kind == 1) {
-            sub_0200FBF4((PMLCDTarget)screen, RGB_WHITE);
+            sub_0200FBF4((enum GFScreen)screen, RGB_WHITE);
         } else if (effectData->kind == 3) {
-            sub_0200FBF4((PMLCDTarget)screen, RGB_BLACK);
+            sub_0200FBF4((enum GFScreen)screen, RGB_BLACK);
         } else {
             if (effectData->whichScreen) {
                 GX_SetVisibleWnd(GX_WNDMASK_NONE);
             } else {
                 GXS_SetVisibleWnd(0);
             }
-            SetMasterBrightnessNeutral((PMLCDTarget)screen);
+            SetMasterBrightnessNeutral((enum GFScreen)screen);
         }
         Main_SetHBlankIntrCB(NULL, NULL);
     }

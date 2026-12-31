@@ -2192,8 +2192,8 @@ BOOL ScrCmd_FadeScreen(ScriptContext *ctx) {
     u16 type = ScriptReadHalfword(ctx);
     u16 color = ScriptReadHalfword(ctx);
     BeginNormalPaletteFade(FADE_BOTH_SCREENS, (enum FadeType)type, (enum FadeType)type, color, duration, speed, HEAP_ID_FIELD1);
-    ResetVisibleHardwareWindows(PM_LCD_TOP);
-    ResetVisibleHardwareWindows(PM_LCD_BOTTOM);
+    ResetVisibleHardwareWindows(SCREEN_MAIN);
+    ResetVisibleHardwareWindows(SCREEN_SUB);
     return FALSE;
 }
 

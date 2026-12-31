@@ -306,8 +306,8 @@ static void IntroMovie_Scene1_LoadBgGfx(BgConfig *bgConfig) {
 static void IntroMovie_Scene1_SetBrightnessAndBgMaskColor(IntroMovieOverlayData *data) {
     BG_SetMaskColor(GF_BG_LYR_MAIN_0, RGB_BLACK);
     BG_SetMaskColor(GF_BG_LYR_SUB_0, RGB_BLACK);
-    SetMasterBrightnessNeutral(PM_LCD_BOTTOM);
-    SetMasterBrightnessNeutral(PM_LCD_TOP);
+    SetMasterBrightnessNeutral(SCREEN_SUB);
+    SetMasterBrightnessNeutral(SCREEN_MAIN);
 }
 
 static void IntroMovie_Scene1_LoadSpriteGfx(IntroMovieOverlayData *data, IntroMovieScene1Data *sceneData) {
