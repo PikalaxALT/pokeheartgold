@@ -139,3 +139,50 @@ void sub_0200FBF4(enum GFScreen screen, u16 color) {
 
     SetMasterBrightness(screen, brightness);
 }
+
+void sub_0200FC20(u16 color) {
+    if (color == RGB_SAVED) {
+        color = sScreenFadeManager.savedColor;
+    }
+
+    int brightness;
+    if (color == RGB_WHITE) {
+        brightness = BRIGHTNESS_WHITE;
+    } else {
+        brightness = BRIGHTNESS_BLACK;
+    }
+
+    SetMasterBrightness(SCREEN_MAIN, brightness);
+    SetMasterBrightness(SCREEN_SUB, brightness);
+    sScreenFadeManager.savedColor = color;
+}
+
+void sub_0200FC60(enum GFScreen screen, u16 color) {
+    if (color == RGB_SAVED) {
+        color = sScreenFadeManager.savedColor;
+    }
+
+    if (screen == SCREEN_MAIN) {
+        GX_LoadBGPltt((void *)&color, 0, sizeof(u16));
+    } else {
+        GXS_LoadBGPltt((void *)&color, 0, sizeof(u16));
+    }
+
+    RequestVisibleHardwareWindows(&sScreenFadeManager.hwSettings, GX_WNDMASK_W0, screen);
+    RequestHardwareWindowMaskInsidePlane(&sScreenFadeManager.hwSettings, (GXPlaneMask)(GX_BLEND_PLANEMASK_BD | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG0), FALSE, HW_WINDOW_WND0, screen);
+    RequestHardwareWindowDimensions(&sScreenFadeManager.hwSettings, 0, 0, 0, 0, HW_WINDOW_WND0, screen);
+    RequestHardwareWindowMaskOutsidePlane(&sScreenFadeManager.hwSettings, GX_BLEND_PLANEMASK_BD, FALSE, screen);
+}
+
+void sub_0200FCDC(u16 color) {
+    GX_LoadBGPltt((void *)&color, 0, sizeof(u16));
+    GXS_LoadBGPltt((void *)&color, 0, sizeof(u16));
+}
+
+void SetMasterBrightness(enum GFScreen screen, int brightness) {
+    if (screen == SCREEN_MAIN) {
+        GX_SetMasterBrightness(brightness);
+    } else {
+        GXS_SetMasterBrightness(brightness);
+    }
+}
