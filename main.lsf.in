@@ -53,7 +53,6 @@ Static main
     Object asm/unk_0201010C.s
     Object asm/unk_02012DD8.s
     Object src/hardware_window.c
-    Object asm/hardware_window.s
     Object asm/unk_02013534.s
     Object src/unk_02013FDC.c
     Object src/gf_rtc.c

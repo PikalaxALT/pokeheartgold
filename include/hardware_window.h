@@ -50,5 +50,11 @@ void SetVisibleHardwareWindows(GXWndMask windowMask, enum GFScreen screen);
 void SetHardwareWindowMaskInsidePlane(int wnd, BOOL applyColorEffect, enum HardwareWindow windowID, enum GFScreen screen);
 void SetHardwareWindowMaskOutsidePlane(int wnd, BOOL applyColorEffect, enum GFScreen screen);
 GXWndPlane GetHardwareWindowInsidePlane(enum HardwareWindow windowID, enum GFScreen screen);
+GXWndPlane GetHardwareWindowOutsidePlane(enum GFScreen screen);
+void SetHardwareWindowDimensions(int left, int top, int right, int bottom, enum HardwareWindow windowID, enum GFScreen screen);
+void RequestVisibleHardwareWindows(HardwareWindowSettings *settings, GXWndMask windowMask, enum GFScreen screen);
+void RequestHardwareWindowMaskInsidePlane(HardwareWindowSettings *settings, int wnd, BOOL applyColorEffect, enum HardwareWindow windowID, enum GFScreen screen);
+void RequestHardwareWindowMaskOutsidePlane(HardwareWindowSettings *settings, int wnd, BOOL applyColorEffect, enum GFScreen screen);
+void RequestHardwareWindowDimensions(HardwareWindowSettings *settings, int left, int top, int right, int bottom, enum HardwareWindow windowID, enum GFScreen screen);
 
 #endif // POKEHEARTGOLD_HARDWARE_WINDOW_H

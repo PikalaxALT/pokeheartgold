@@ -59,10 +59,10 @@
 .public FadeFunc_41
 .public FadeFunc_42
 .public SetVisibleHardwareWindows
-.public sub_02013424
-.public sub_02013440
-.public sub_02013468
-.public sub_02013488
+.public RequestVisibleHardwareWindows
+.public RequestHardwareWindowMaskInsidePlane
+.public RequestHardwareWindowMaskOutsidePlane
+.public RequestHardwareWindowDimensions
 .public HBlankInterruptDisable
 .public Main_SetHBlankIntrCB
 .public Heap_AllocAtEnd

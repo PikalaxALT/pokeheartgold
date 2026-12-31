@@ -391,13 +391,13 @@ _0200FC90:
 	ldr r0, _0200FCD8 ; =_021D0F80
 	mov r1, #1
 	add r2, r4, #0
-	bl sub_02013424
+	bl RequestVisibleHardwareWindows
 	mov r2, #0
 	ldr r0, _0200FCD8 ; =_021D0F80
 	mov r1, #0x3f
 	add r3, r2, #0
 	str r4, [sp]
-	bl sub_02013440
+	bl RequestHardwareWindowMaskInsidePlane
 	mov r1, #0
 	str r1, [sp]
 	str r1, [sp, #4]
@@ -405,12 +405,12 @@ _0200FC90:
 	add r2, r1, #0
 	add r3, r1, #0
 	str r4, [sp, #8]
-	bl sub_02013488
+	bl RequestHardwareWindowDimensions
 	ldr r0, _0200FCD8 ; =_021D0F80
 	mov r1, #0x20
 	mov r2, #0
 	add r3, r4, #0
-	bl sub_02013468
+	bl RequestHardwareWindowMaskOutsidePlane
 	add sp, #0xc
 	pop {r3, r4}
 	pop {r3}
