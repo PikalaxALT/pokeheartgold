@@ -283,6 +283,26 @@ typedef struct {
     u8 unk_0B;
 } UnkStruct_02012DD8;
 
+typedef struct {
+    UnkStruct_02010588 unk_00;
+    int unk_0C;
+    int unk_10;
+    int unk_14;
+    int unk_18;
+    int unk_1C;
+    int unk_20;
+    int unk_24;
+    int unk_28;
+    int unk_2C;
+    enum HeapID unk_30;
+    int unk_34;
+    int unk_38;
+    enum GFScreen unk_3C;
+    int unk_40;
+    HardwareWindowSettings *unk_44;
+    ScreenFadeHBlanks *unk_48;
+} UnkHeapStruct_02012DD8; // size: 0x4C
+
 fx32 sub_020109BC(int param0);
 int sub_020109D8(int param0, int param1);
 void sub_02010A00(int param0, int *param1, int param2, int param3);
@@ -362,7 +382,10 @@ BOOL sub_02012C68(UnkStruct_02012290 *param0, ScreenFade *param1);
 void sub_02012CDC(UnkStruct_02012290 *param0, UnkStruct_0201006C *param1, int param2, int param3, enum GFScreen screen, HardwareWindowSettings *param5, ScreenFadeHBlanks *param6, enum HeapID heapID);
 BOOL sub_02012D4C(UnkStruct_02012290 *param0, ScreenFade *param1);
 void sub_02012DD8(ScreenFade *fade, const UnkStruct_02012DD8 *a1);
+void sub_02012E6C(UnkHeapStruct_02012DD8 *a0, const UnkStruct_02012DD8 *a1, int steps, int framesPerStep, enum GFScreen screen, HardwareWindowSettings *hwSettings, ScreenFadeHBlanks *hblanks, enum HeapID heapID);
 BOOL sub_02012E10(ScreenFade *fade);
+BOOL sub_02012F54(UnkHeapStruct_02012DD8 *a0);
+void sub_020131AC(UnkHeapStruct_02012DD8 *a0);
 
 BOOL FadeFunc_00(ScreenFade *param0) {
     if (param0->state == FADE_IDLE) {
@@ -3147,4 +3170,79 @@ BOOL sub_02012D4C(UnkStruct_02012290 *param0, ScreenFade *param1) {
     }
 
     return v1;
+}
+
+void sub_02012DD8(ScreenFade *fade, const UnkStruct_02012DD8 *a1) {
+    fade->data = Heap_Alloc(fade->heapID, sizeof(UnkHeapStruct_02012DD8));
+    sub_02012E6C(fade->data, a1, fade->steps, fade->framesPerStep, fade->screen, fade->hwSettings, fade->hblanks, fade->heapID);
+    ++fade->state;
+}
+
+BOOL sub_02012E10(ScreenFade *fade) {
+    UnkHeapStruct_02012DD8 *data = fade->data;
+    BOOL ret = FALSE;
+
+    switch (fade->state) {
+    case FADE_ACTIVE:
+        if (sub_02012F54(data) == TRUE) {
+            sub_02010F34(data->unk_34, data->unk_44, fade->screen);
+            ++fade->state;
+        }
+        break;
+    case FADE_CLEANUP:
+        sub_02010EC8(&data->unk_00);
+        Heap_Free(fade->data);
+        fade->data = NULL;
+        ret = TRUE;
+        ++fade->state;
+        break;
+    case FADE_DONE:
+        ret = TRUE;
+        break;
+    default:
+        GF_ASSERT(FALSE);
+        break;
+    }
+
+    return ret;
+}
+
+void sub_02012E6C(UnkHeapStruct_02012DD8 *a0, const UnkStruct_02012DD8 *a1, int steps, int framesPerStep, enum GFScreen screen, HardwareWindowSettings *hwSettings, ScreenFadeHBlanks *hblanks, enum HeapID heapID) {
+    sub_02010E64(&a0->unk_00, a1->unk_08, screen, heapID);
+    a0->unk_14 = 0x7FFF80;
+    a0->unk_0C = a1->unk_00;
+    a0->unk_10 = a1->unk_02;
+    a0->unk_18 = a1->unk_04;
+    a0->unk_1C = a1->unk_04;
+    a0->unk_20 = 0xFFFF / steps;
+    a0->unk_24 = steps;
+    a0->unk_28 = framesPerStep;
+    a0->unk_2C = 0;
+    a0->unk_44 = hwSettings;
+    a0->unk_48 = hblanks;
+    a0->unk_30 = heapID;
+    a0->unk_34 = a1->unk_0B;
+    a0->unk_38 = a1->unk_08;
+    a0->unk_3C = screen;
+    a0->unk_40 = 1;
+
+    sub_020131AC(a0);
+    SysTask_CreateOnVWaitQueue(sub_02010F00, &a0->unk_00, 1023);
+    UnkStruct_02010FC0 *r0 = sub_02010EE0(&a0->unk_00, 0);
+    sub_02010F84(hwSettings,
+        a1->unk_09,
+        a1->unk_0A,
+        (enum HardwareWindow)a1->unk_08,
+        screen,
+        r0->unk_300[0][0],
+        0,
+        r0->unk_300[1][0],
+        192,
+        a0->unk_34);
+    if (a1->unk_08 == 0) {
+        sub_02011068(hwSettings, GX_WNDMASK_W0, screen, a0->unk_34);
+    } else {
+        sub_02011068(hwSettings, GX_WNDMASK_W1, screen, a0->unk_34);
+    }
+    RequestEnableScreenHBlank(a0->unk_48, &a0->unk_00, sub_02010C38, screen, heapID);
 }
