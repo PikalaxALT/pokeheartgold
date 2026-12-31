@@ -48,7 +48,6 @@ Static main
     Object src/sys_task_api.c
     Object src/render_window.c
     Object src/screen_fade.c
-    Object asm/unk_0200FA24.s
     Object src/screen_fade_funcs.c
     Object asm/unk_0201010C.s
     Object asm/unk_02012DD8.s
