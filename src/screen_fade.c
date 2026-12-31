@@ -2,6 +2,7 @@
 
 #include "brightness.h"
 #include "screen_fade_funcs.h"
+#include "sys_task_api.h"
 
 #define LOCAL_TASK_PRIORIITY 1024
 
@@ -50,9 +51,15 @@ BOOL DoFadeUpdateFrame(ScreenFadeParams *params, ScreenFade *fadeMain, ScreenFad
 void FadeWork_UpdateFrame(BOOL *running, ScreenFade *fade);
 BOOL CallFadeFunc(ScreenFade *fade);
 void sub_0200FE14(enum FadeMode fadeMode, ScreenFadeParams *params);
+void sub_0200FE78(ScreenFadeParams *params, enum ScreenFadeOrder order, BOOL fadeMain, BOOL fadeSub);
 void sub_0200FE84(ScreenFade *fade, enum FadeType type, int steps, int framesPerStep, enum FadeState state, void *data, enum GFScreen screen, HardwareWindowSettings *hwSettings, ScreenFadeHBlanks *hblanks, enum HeapID heapID, u16 color);
 void sub_0200FEB0(ScreenFadeHBlanks *hblanks);
+void sub_0200FECC(void *data);
+void sub_0200FEE4(ScreenFadeHBlanks *hblanks, void *data, GFIntrCB callback, enum GFScreen screen);
 void sub_0200FF5C(ScreenFadeHBlanks *hblanks, enum GFScreen screen);
+void sub_0200FFD8(SysTask *task, void *data);
+void sub_0200FFF8(SysTask *task, void *data);
+void sub_02010014(void *arg);
 u16 sub_02010018(ScreenFadeManager *manager, u16 color);
 u16 sub_0201002C(ScreenFadeManager *manager);
 void sub_02010094(ScreenFade *fade);
@@ -105,7 +112,7 @@ static const FadeFunc sScreenFadeFuncs[] = {
     FadeFunc_42,
 };
 
-ScreenFadeManager sScreenFadeManager;
+static ScreenFadeManager sScreenFadeManager;
 
 void BeginNormalPaletteFade(enum FadeMode fadeMode, enum FadeType typeMain, enum FadeType typeSub, u16 color, int steps, int framesPerStep, enum HeapID heapID) {
     GF_ASSERT(steps != 0);
@@ -299,4 +306,129 @@ void FadeWork_UpdateFrame(BOOL *running, ScreenFade *fade) {
 
 BOOL CallFadeFunc(ScreenFade *fade) {
     return sScreenFadeFuncs[fade->type](fade);
+}
+
+void sub_0200FE14(enum FadeMode mode, ScreenFadeParams *params) {
+    switch (mode) {
+    case FADE_BOTH_SCREENS:
+        sub_0200FE78(params, ORDER_SIMULTANEOUS, TRUE, TRUE);
+        break;
+
+    case FADE_MAIN_THEN_SUB:
+        sub_0200FE78(params, ORDER_MAIN_FIRST, TRUE, TRUE);
+        break;
+
+    case FADE_SUB_THEN_MAIN:
+        sub_0200FE78(params, ORDER_SUB_FIRST, TRUE, TRUE);
+        break;
+
+    case FADE_MAIN_ONLY:
+        sub_0200FE78(params, ORDER_MAIN_FIRST, TRUE, FALSE);
+        break;
+
+    case FADE_SUB_ONLY:
+        sub_0200FE78(params, ORDER_SUB_FIRST, FALSE, TRUE);
+        break;
+    }
+}
+
+void sub_0200FE78(ScreenFadeParams *params, enum ScreenFadeOrder order, BOOL fadeMain, BOOL fadeSub) {
+    params->order = order;
+    params->activeMain = fadeMain;
+    params->activeSub = fadeSub;
+    params->existsMain = fadeMain;
+    params->existsSub = fadeSub;
+}
+
+void sub_0200FE84(ScreenFade *fade, enum FadeType type, int steps, int framesPerStep, enum FadeState state, void *data, enum GFScreen screen, HardwareWindowSettings *hwSettings, ScreenFadeHBlanks *hblanks, enum HeapID heapID, u16 color) {
+    fade->type = type;
+    fade->steps = steps;
+    fade->framesPerStep = framesPerStep;
+    fade->state = state;
+    fade->data = data;
+    fade->screen = screen;
+    fade->hwSettings = hwSettings;
+    fade->hblanks = hblanks;
+    fade->heapID = heapID;
+    fade->color = color;
+}
+
+void sub_0200FEB0(ScreenFadeHBlanks *hblanks) {
+    for (int screen = 0; screen < SCREEN_MAX; screen++) {
+        hblanks->data[screen] = NULL;
+        hblanks->callback[screen] = sub_02010014;
+        hblanks->running[screen] = FALSE;
+    }
+}
+
+void sub_0200FECC(void *data) {
+    ScreenFadeHBlanks *hblanks = data;
+    for (int screen = 0; screen < SCREEN_MAX; screen++) {
+        hblanks->callback[screen](hblanks->data[screen]);
+    }
+}
+
+void sub_0200FEE4(ScreenFadeHBlanks *hblanks, void *data, GFIntrCB callback, enum GFScreen screen) {
+    u8 validCallback = TRUE;
+    GF_ASSERT(hblanks->running[screen] == FALSE);
+    GF_ASSERT(hblanks->callback[screen] != NULL);
+
+    if (hblanks->running[SCREEN_MAIN] == FALSE && hblanks->running[SCREEN_SUB] == FALSE) {
+        validCallback = Main_SetHBlankIntrCB(sub_0200FECC, hblanks);
+    }
+
+    GF_ASSERT(validCallback == TRUE);
+
+    hblanks->data[screen] = data;
+
+    if (callback) {
+        hblanks->callback[screen] = callback;
+    } else {
+        hblanks->callback[screen] = sub_02010014;
+    }
+
+    hblanks->running[screen] = TRUE;
+}
+
+void sub_0200FF5C(ScreenFadeHBlanks *hblanks, enum GFScreen screen) {
+    hblanks->running[screen] = FALSE;
+
+    if (hblanks->running[SCREEN_MAIN] == FALSE && hblanks->running[SCREEN_SUB] == FALSE) {
+        HBlankInterruptDisable();
+    }
+
+    hblanks->callback[screen] = sub_02010014;
+    hblanks->data[screen] = NULL;
+}
+
+void sub_0200FF88(ScreenFadeHBlanks *hblanks, void *data, GFIntrCB callback, enum GFScreen screen, enum HeapID heapID) {
+    EnableHBlankTemplate *template = Heap_AllocAtEnd(heapID, sizeof(EnableHBlankTemplate));
+    template->hblanks = hblanks;
+    template->data = data;
+    template->callback = callback;
+    template->screen = screen;
+
+    SysTask_CreateOnVWaitQueue(sub_0200FFD8, template, LOCAL_TASK_PRIORIITY);
+}
+
+void sub_0200FFB4(ScreenFadeHBlanks *hblanks, enum GFScreen screen, enum HeapID heapID) {
+    DisableHBlankTemplate *template = Heap_AllocAtEnd(heapID, sizeof(DisableHBlankTemplate));
+    template->hblanks = hblanks;
+    template->screen = screen;
+
+    SysTask_CreateOnVWaitQueue(sub_0200FFF8, template, LOCAL_TASK_PRIORIITY);
+}
+
+void sub_0200FFD8(SysTask *task, void *data) {
+    EnableHBlankTemplate *template = data;
+    sub_0200FEE4(template->hblanks, template->data, template->callback, template->screen);
+    SysTask_Destroy(task);
+    Heap_Free(data);
+}
+
+void sub_0200FFF8(SysTask *task, void *data) {
+    DisableHBlankTemplate *template = data;
+    sub_0200FF5C(template->hblanks, template->screen);
+    SysTask_Destroy(task);
+    Heap_Free(data);
 }

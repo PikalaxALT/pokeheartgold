@@ -111,5 +111,7 @@ void sub_0200FC20(u16 color);
 void sub_0200FC60(enum GFScreen screen, u16 color);
 void sub_0200FCDC(u16 color);
 void SetMasterBrightness(enum GFScreen screen, int brightness);
+void sub_0200FF88(ScreenFadeHBlanks *hblanks, void *data, GFIntrCB callback, enum GFScreen screen, enum HeapID heapID);
+void sub_0200FFB4(ScreenFadeHBlanks *hblanks, enum GFScreen screen, enum HeapID heapID);
 
 #endif // POKEHEARTGOLD_SCREEN_FADE_H
