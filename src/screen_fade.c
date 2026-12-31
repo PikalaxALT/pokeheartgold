@@ -62,8 +62,9 @@ void sub_0200FFF8(SysTask *task, void *data);
 void sub_02010014(void *arg);
 u16 sub_02010018(ScreenFadeManager *manager, u16 color);
 u16 sub_0201002C(ScreenFadeManager *manager);
-void sub_02010094(ScreenFade *fade);
+void sub_02010050(SysTask *task, void *data);
 void sub_02010064(ScreenFade *fade);
+void sub_02010094(ScreenFade *fade);
 void sub_020100C4(ScreenFadeManager *manager);
 
 static const FadeFunc sScreenFadeFuncs[] = {
@@ -431,4 +432,61 @@ void sub_0200FFF8(SysTask *task, void *data) {
     sub_0200FF5C(template->hblanks, template->screen);
     SysTask_Destroy(task);
     Heap_Free(data);
+}
+
+void sub_02010014(void *arg) {
+}
+
+u16 sub_02010018(ScreenFadeManager *manager, u16 color) {
+    if (color == RGB_SAVED) {
+        return manager->savedColor;
+    }
+
+    return color;
+}
+
+u16 sub_0201002C(ScreenFadeManager *manager) {
+    const ScreenFade *fade;
+    if (manager->screen.existsMain == TRUE) {
+        fade = &manager->mainScreenFade;
+    } else {
+        fade = &manager->subScreenFade;
+    }
+
+    if (fade->direction == FADE_OUT) {
+        return fade->color;
+    }
+
+    return manager->savedColor;
+}
+
+void sub_02010050(SysTask *task, void *data) {
+    ScreenFade *fade = data;
+    SetMasterBrightness(fade->screen, BRIGHTNESS_NORMAL);
+    SysTask_Destroy(task);
+}
+
+void sub_02010064(ScreenFade *fade) {
+    if (fade->direction == FADE_IN
+        && (fade->color == RGB_WHITE || fade->color == RGB_BLACK)
+        && fade->method == FADE_BY_WINDOW) {
+        SysTask_CreateOnVWaitQueue(sub_02010050, fade, LOCAL_TASK_PRIORIITY);
+    }
+}
+
+void sub_02010094(ScreenFade *fade) {
+    if (fade->direction == FADE_OUT
+        && (fade->color == RGB_WHITE || fade->color == RGB_BLACK)
+        && fade->method == FADE_BY_WINDOW) {
+        sub_0200FBF4(fade->screen, fade->color);
+        ResetVisibleHardwareWindows(fade->screen);
+    }
+}
+
+void sub_020100C4(ScreenFadeManager *manager) {
+    memset(&manager->screen, 0, sizeof(ScreenFadeParams));
+    memset(&manager->mainScreenFade, 0, sizeof(ScreenFade));
+    memset(&manager->subScreenFade, 0, sizeof(ScreenFade));
+    memset(&manager->hblanks, 0, sizeof(ScreenFadeHBlanks));
+    memset(&manager->hwSettings, 0, sizeof(HardwareWindowSettings));
 }
