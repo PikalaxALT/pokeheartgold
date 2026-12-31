@@ -296,7 +296,7 @@ typedef struct {
     int unk_2C;
     enum HeapID unk_30;
     int unk_34;
-    int unk_38;
+    enum HardwareWindow unk_38;
     enum GFScreen unk_3C;
     int unk_40;
     HardwareWindowSettings *unk_44;
@@ -3222,7 +3222,7 @@ void sub_02012E6C(UnkHeapStruct_02012DD8 *a0, const UnkStruct_02012DD8 *a1, int 
     a0->unk_48 = hblanks;
     a0->unk_30 = heapID;
     a0->unk_34 = a1->unk_0B;
-    a0->unk_38 = a1->unk_08;
+    a0->unk_38 = (enum HardwareWindow)a1->unk_08;
     a0->unk_3C = screen;
     a0->unk_40 = 1;
 
@@ -3245,4 +3245,32 @@ void sub_02012E6C(UnkHeapStruct_02012DD8 *a0, const UnkStruct_02012DD8 *a1, int 
         sub_02011068(hwSettings, GX_WNDMASK_W1, screen, a0->unk_34);
     }
     RequestEnableScreenHBlank(a0->unk_48, &a0->unk_00, sub_02010C38, screen, heapID);
+}
+
+BOOL sub_02012F54(UnkHeapStruct_02012DD8 *a0) {
+    ++a0->unk_2C;
+    if (a0->unk_2C >= a0->unk_28) {
+        a0->unk_2C = 0;
+        if (a0->unk_24 - 1 > 0) {
+            a0->unk_1C += a0->unk_20;
+            --a0->unk_24;
+            while (a0->unk_1C >= 0xFFFF) {
+                a0->unk_1C -= 0xFFFF;
+            }
+            while (a0->unk_1C < 0) {
+                a0->unk_1C += 0xFFFF;
+            }
+            if (a0->unk_1C >= 0x7FFF && a0->unk_1C < a0->unk_18 && a0->unk_40 == 1) {
+                sub_02010FEC(a0->unk_44, a0->unk_38, a0->unk_3C, a0->unk_34);
+                a0->unk_40 = 0;
+            }
+            sub_020131AC(a0);
+            SysTask_CreateOnVWaitQueue(sub_02010F00, a0, 1023);
+        } else {
+            RequestDisableScreenHBlank(a0->unk_48, a0->unk_00.screen, a0->unk_30);
+            return TRUE;
+        }
+    }
+
+    return FALSE;
 }
