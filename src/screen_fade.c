@@ -4,7 +4,7 @@
 #include "screen_fade_funcs.h"
 #include "sys_task_api.h"
 
-#define LOCAL_TASK_PRIORIITY 1024
+#define LOCAL_TASK_PRIORITY 1024
 
 enum ScreenFadeOrder {
     ORDER_SIMULTANEOUS,
@@ -68,49 +68,49 @@ static void ResetWindowScreenFade(ScreenFade *fade);
 static void ZeroScreenFadeManager(ScreenFadeManager *manager);
 
 static const FadeFunc sScreenFadeFuncs[] = {
-    FadeFunc_00,
-    FadeFunc_01,
-    FadeFunc_02,
-    FadeFunc_03,
-    FadeFunc_04,
-    FadeFunc_05,
-    FadeFunc_06,
-    FadeFunc_07,
-    FadeFunc_08,
-    FadeFunc_09,
-    FadeFunc_10,
-    FadeFunc_11,
-    FadeFunc_12,
-    FadeFunc_13,
-    FadeFunc_14,
-    FadeFunc_15,
-    FadeFunc_16,
-    FadeFunc_17,
-    FadeFunc_18,
-    FadeFunc_19,
-    FadeFunc_20,
-    FadeFunc_21,
-    FadeFunc_22,
-    FadeFunc_23,
-    FadeFunc_24,
-    FadeFunc_25,
-    FadeFunc_26,
-    FadeFunc_27,
-    FadeFunc_28,
-    FadeFunc_29,
-    FadeFunc_30,
-    FadeFunc_31,
-    FadeFunc_32,
-    FadeFunc_33,
-    FadeFunc_34,
-    FadeFunc_35,
-    FadeFunc_36,
-    FadeFunc_37,
-    FadeFunc_38,
-    FadeFunc_39,
-    FadeFunc_40,
-    FadeFunc_41,
-    FadeFunc_42,
+    [FADE_TYPE_BRIGHTNESS_OUT] = FadeFunc_BrightnessOut,
+    [FADE_TYPE_BRIGHTNESS_IN] = FadeFunc_BrightnessIn,
+    [FADE_TYPE_DOWNWARD_OUT] = FadeFunc_DownwardOut,
+    [FADE_TYPE_DOWNWARD_IN] = FadeFunc_DownwardIn,
+    [FADE_TYPE_UPWARD_OUT] = FadeFunc_UpwardOut,
+    [FADE_TYPE_UPWARD_IN] = FadeFunc_UpwardIn,
+    [FADE_TYPE_UNK_6] = FadeFunc_06,
+    [FADE_TYPE_UNK_7] = FadeFunc_07,
+    [FADE_TYPE_CAMERA_SHUTTER_CLOSE] = FadeFunc_08,
+    [FADE_TYPE_CAMERA_SHUTTER_OPEN] = FadeFunc_09,
+    [FADE_TYPE_UNK_10] = FadeFunc_10,
+    [FADE_TYPE_UNK_11] = FadeFunc_11,
+    [FADE_TYPE_UNK_12] = FadeFunc_12,
+    [FADE_TYPE_UNK_13] = FadeFunc_13,
+    [FADE_TYPE_UNK_14] = FadeFunc_14,
+    [FADE_TYPE_UNK_15] = FadeFunc_15,
+    [FADE_TYPE_UNK_16] = FadeFunc_16,
+    [FADE_TYPE_UNK_17] = FadeFunc_17,
+    [FADE_TYPE_UNK_18] = FadeFunc_18,
+    [FADE_TYPE_UNK_19] = FadeFunc_19,
+    [FADE_TYPE_UNK_20] = FadeFunc_20,
+    [FADE_TYPE_UNK_21] = FadeFunc_21,
+    [FADE_TYPE_UNK_22] = FadeFunc_22,
+    [FADE_TYPE_UNK_23] = FadeFunc_23,
+    [FADE_TYPE_UNK_24] = FadeFunc_24,
+    [FADE_TYPE_UNK_25] = FadeFunc_25,
+    [FADE_TYPE_UNK_26] = FadeFunc_26,
+    [FADE_TYPE_UNK_27] = FadeFunc_27,
+    [FADE_TYPE_UNK_28] = FadeFunc_28,
+    [FADE_TYPE_UNK_29] = FadeFunc_29,
+    [FADE_TYPE_UNK_30] = FadeFunc_30,
+    [FADE_TYPE_UNK_31] = FadeFunc_31,
+    [FADE_TYPE_UNK_32] = FadeFunc_32,
+    [FADE_TYPE_UNK_33] = FadeFunc_33,
+    [FADE_TYPE_UNK_34] = FadeFunc_34,
+    [FADE_TYPE_UNK_35] = FadeFunc_35,
+    [FADE_TYPE_UNK_36] = FadeFunc_36,
+    [FADE_TYPE_UNK_37] = FadeFunc_37,
+    [FADE_TYPE_UNK_38] = FadeFunc_38,
+    [FADE_TYPE_UNK_39] = FadeFunc_39,
+    [FADE_TYPE_UNK_40] = FadeFunc_40,
+    [FADE_TYPE_UNK_41] = FadeFunc_41,
+    [FADE_TYPE_UNK_42] = FadeFunc_42,
 };
 
 static ScreenFadeManager sScreenFadeManager;
@@ -409,7 +409,7 @@ void RequestEnableScreenHBlank(ScreenFadeHBlanks *hblanks, void *data, GFIntrCB 
     template->callback = callback;
     template->screen = screen;
 
-    SysTask_CreateOnVWaitQueue(Task_EnableScreenHBlank, template, LOCAL_TASK_PRIORIITY);
+    SysTask_CreateOnVWaitQueue(Task_EnableScreenHBlank, template, LOCAL_TASK_PRIORITY);
 }
 
 void RequestDisableScreenHBlank(ScreenFadeHBlanks *hblanks, enum GFScreen screen, enum HeapID heapID) {
@@ -417,7 +417,7 @@ void RequestDisableScreenHBlank(ScreenFadeHBlanks *hblanks, enum GFScreen screen
     template->hblanks = hblanks;
     template->screen = screen;
 
-    SysTask_CreateOnVWaitQueue(Task_DisableScreenHBlank, template, LOCAL_TASK_PRIORIITY);
+    SysTask_CreateOnVWaitQueue(Task_DisableScreenHBlank, template, LOCAL_TASK_PRIORITY);
 }
 
 static void Task_EnableScreenHBlank(SysTask *task, void *data) {
@@ -470,7 +470,7 @@ static void RequestResetScreenMasterBrightness(ScreenFade *fade) {
     if (fade->direction == FADE_IN
         && (fade->color == RGB_WHITE || fade->color == RGB_BLACK)
         && fade->method == FADE_BY_WINDOW) {
-        SysTask_CreateOnVWaitQueue(Task_ResetScreenMasterBrightness, fade, LOCAL_TASK_PRIORIITY);
+        SysTask_CreateOnVWaitQueue(Task_ResetScreenMasterBrightness, fade, LOCAL_TASK_PRIORITY);
     }
 }
 

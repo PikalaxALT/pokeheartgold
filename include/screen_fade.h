@@ -35,7 +35,7 @@ enum FadeType {
     FADE_TYPE_DOWNWARD_OUT,
     FADE_TYPE_DOWNWARD_IN,
     FADE_TYPE_UPWARD_OUT,
-    FADE_TYPE_UNK_5, // Used in intro movie scene 5.
+    FADE_TYPE_UPWARD_IN,
     FADE_TYPE_UNK_6,
     FADE_TYPE_UNK_7,
     FADE_TYPE_CAMERA_SHUTTER_CLOSE, // Used for camera shutter out.

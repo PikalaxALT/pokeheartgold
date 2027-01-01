@@ -3,12 +3,12 @@
 
 #include "screen_fade.h"
 
-BOOL FadeFunc_00(ScreenFade *fade);
-BOOL FadeFunc_01(ScreenFade *fade);
-BOOL FadeFunc_02(ScreenFade *fade);
-BOOL FadeFunc_03(ScreenFade *fade);
-BOOL FadeFunc_04(ScreenFade *fade);
-BOOL FadeFunc_05(ScreenFade *fade);
+BOOL FadeFunc_BrightnessOut(ScreenFade *fade);
+BOOL FadeFunc_BrightnessIn(ScreenFade *fade);
+BOOL FadeFunc_DownwardOut(ScreenFade *fade);
+BOOL FadeFunc_DownwardIn(ScreenFade *fade);
+BOOL FadeFunc_UpwardOut(ScreenFade *fade);
+BOOL FadeFunc_UpwardIn(ScreenFade *fade);
 BOOL FadeFunc_06(ScreenFade *fade);
 BOOL FadeFunc_07(ScreenFade *fade);
 BOOL FadeFunc_08(ScreenFade *fade);
