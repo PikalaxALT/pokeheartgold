@@ -26,7 +26,7 @@ typedef struct {
     u8 y0;
     u8 x1;
     u8 y1;
-} UnkStruct_0200FD8C;
+} FadePathStep_XYWipe;
 
 typedef struct {
     UnkStruct_020101B0 unk_00;
@@ -38,17 +38,17 @@ typedef struct {
     int unk_3C;
     int unk_40;
     int deferToVBlank;
-    HardwareWindowSettings *unk_48;
+    HardwareWindowSettings *hwSettings;
 } UnkStruct_02010EA4;
 
 typedef struct {
-    UnkStruct_0200FD8C unk_00;
-    UnkStruct_0200FD8C unk_04;
+    FadePathStep_XYWipe pos0;
+    FadePathStep_XYWipe pos1;
     u8 windowID;
     u8 wndInside;
     u8 wndOutside;
     u8 deferToVBlank;
-} UnkStruct_0200F980;
+} FadeTemplate_XYLinearWipe;
 
 typedef struct {
     UnkStruct_02010EA4 unk_00;
@@ -56,41 +56,41 @@ typedef struct {
 } UnkStruct_02010D94;
 
 typedef struct {
-    short unk_00[2][192];
-    short wndX[2][192];
-    int unk_600;
-} UnkStruct_02010FC0;
+    short curFrameWndX[2][192];
+    short nextFrameWndX[2][192];
+    int windowID; // enum HardwareWindow, but this doesn't match
+} HBlankWndXBuffers;
 
 typedef struct {
-    UnkStruct_02010FC0 *unk_00;
-    int unk_04;
+    HBlankWndXBuffers *buffers;
+    int num;
     enum GFScreen screen;
 } CustomHBlankWindowParam;
 
 typedef struct {
-    CustomHBlankWindowParam unk_00;
-    int unk_0C;
-    int unk_10;
-    int unk_14;
-    int unk_18;
-    int unk_1C;
-    int unk_20;
-    int unk_24;
+    CustomHBlankWindowParam wndParam;
+    int x0;
+    int x1;
+    int y;
+    int xStep;
+    int steps;
+    int framesPerSteps;
+    int curStepFrame;
     enum HeapID heapID;
-    int unk_2C;
+    int deferToVBlank;
     HardwareWindowSettings *hwSettings;
-    ScreenFadeHBlanks *unk_34;
+    ScreenFadeHBlanks *hblanks;
 } UnkStruct_0201109C;
 
 typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
+    s16 x0;
+    s16 xEnd;
+    s16 x1;
+    s16 y;
     u8 windowID;
     u8 wndInside;
     u8 wndOutside;
-    u8 unk_0B;
+    u8 deferToVBlank;
 } UnkStruct_0200FB7C;
 
 typedef struct {
@@ -101,7 +101,7 @@ typedef struct {
     int unk_18;
     int unk_1C;
     int deferToVBlank;
-    HardwareWindowSettings *unk_24;
+    HardwareWindowSettings *hwSettings;
     ScreenFadeHBlanks *hblanks;
     enum HeapID heapID;
 } UnkStruct_02011360;
@@ -112,7 +112,7 @@ typedef struct {
     u8 windowID;
     u8 wndInside;
     u8 wndOutside;
-    u8 unk_07;
+    u8 deferToVBlank;
 } UnkStruct_0200FC2C;
 
 typedef struct {
@@ -123,9 +123,9 @@ typedef struct {
     int unk_18;
     int unk_1C;
     int unk_20;
-    int unk_24;
-    HardwareWindowSettings *unk_28;
-    ScreenFadeHBlanks *unk_2C;
+    int deferToVBlank;
+    HardwareWindowSettings *hwSettings;
+    ScreenFadeHBlanks *hblanks;
     enum HeapID heapID;
 } UnkStruct_02011568;
 
@@ -135,7 +135,7 @@ typedef struct {
     u8 windowID;
     u8 wndInside;
     u8 wndOutside;
-    u8 unk_07;
+    u8 deferToVBlank;
 } UnkStruct_0200FD34;
 
 typedef struct {
@@ -151,20 +151,20 @@ typedef struct {
     int unk_14;
     int unk_18;
     int unk_1C;
-    int unk_20;
-    HardwareWindowSettings *unk_24;
-    ScreenFadeHBlanks *unk_28;
+    int deferToVBlank;
+    HardwareWindowSettings *hwSettings;
+    ScreenFadeHBlanks *hblanks;
     enum HeapID heapID;
 } UnkStruct_0201184C;
 
 typedef struct {
-    const UnkStruct_0200FD8C *unk_00;
-    const UnkStruct_0200FD8C *unk_04;
-    u16 unk_08;
+    const FadePathStep_XYWipe *unk_00;
+    const FadePathStep_XYWipe *unk_04;
+    u16 num;
     u16 windowID;
     u8 wndInside;
     u8 wndOutside;
-    u16 unk_0E;
+    u16 deferToVBlank;
 } UnkStruct_02011738;
 
 typedef struct {
@@ -237,11 +237,11 @@ typedef struct {
     u8 y0;
     u8 y1;
     u16 direction;
-} UnkStruct_0200F898;
+} FadePath_VerticalWipe;
 
 typedef struct {
     UnkStruct_0201076C unk_00;
-    const UnkStruct_0200F898 *param;
+    const FadePath_VerticalWipe *param;
     int num;
     int steps;
     int unk_318;
@@ -251,23 +251,23 @@ typedef struct {
     enum HeapID heapID;
     HardwareWindowSettings *hwSettings;
     ScreenFadeHBlanks *hblanks;
-} FadeStruct_SimpleWipeInDirection;
+} FadeStruct_VerticalWipe;
 
 typedef struct {
-    const UnkStruct_0200F898 *param;
+    const FadePath_VerticalWipe *param;
     u16 num;
-    u16 unk_06;
-} FadeTemplate_SimpleWipeInDirection;
+    u16 deferToVBlank;
+} FadeTemplate_VerticalWipe;
 
 typedef struct {
-    UnkStruct_0200F980 unk_00;
-    FadeTemplate_SimpleWipeInDirection unk_0C;
+    FadeTemplate_XYLinearWipe unk_00;
+    FadeTemplate_VerticalWipe unk_0C;
     fx32 unk_14;
 } UnkStruct_0201006C;
 
 typedef struct {
     UnkStruct_02010EA4 unk_00;
-    FadeStruct_SimpleWipeInDirection unk_4C;
+    FadeStruct_VerticalWipe unk_4C;
     UnkStruct_0201006C *unk_380;
     u8 unk_384;
     u8 unk_385;
@@ -276,9 +276,9 @@ typedef struct {
 } UnkStruct_02012290;
 
 typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    u32 unk_04;
+    s16 x;
+    s16 y;
+    u32 angle;
     u8 windowId;
     u8 wndInside;
     u8 wndOutside;
@@ -312,13 +312,13 @@ static fx32 sub_02010A54(int idx, int param1);
 static int sub_02010A6C(int param0, int param1, int param2);
 static int sub_02010A7C(int param0, int param1);
 static void sub_02010A8C(UnkStruct_020101B0 *param0, UnkStruct_020101B0 *param1);
-static void sub_02010AB0(UnkStruct_020101B0 *param0, UnkStruct_020101B0 *param1, UnkStruct_020101B0 *param2, const UnkStruct_0200FD8C *param3, const UnkStruct_0200FD8C *param4, int param5);
-static void FadeFinish_SimpleWipeInDirection(int param0, HardwareWindowSettings *param1, enum GFScreen screen);
-static void sub_02010C38(void *param0);
-static void sub_02010EC8(CustomHBlankWindowParam *param0);
-static void sub_02010ED0(CustomHBlankWindowParam *param0);
-static UnkStruct_02010FC0 *sub_02010EE0(CustomHBlankWindowParam *param0, int param1);
-static void sub_02010F00(SysTask *param0, void *param1);
+static void sub_02010AB0(UnkStruct_020101B0 *param0, UnkStruct_020101B0 *param1, UnkStruct_020101B0 *param2, const FadePathStep_XYWipe *param3, const FadePathStep_XYWipe *param4, int param5);
+static void FadeFinish_VerticalWipe(int param0, HardwareWindowSettings *hwSetings, enum GFScreen screen);
+static void HBlankCB_SetCurScanlineWindowsX(void *data);
+static void HBlankWndParam_FreeBuffers(CustomHBlankWindowParam *hblankWndParam);
+static void HBlankWndParam_FreeBuffers_Internal(CustomHBlankWindowParam *hblankWndParam);
+static HBlankWndXBuffers *HBlankWndParam_GetWindowBufferByIndex(CustomHBlankWindowParam *hblankWndParam, int idx);
+static void SysTask_PushWndXBuffers(SysTask *param0, void *param1);
 static void sub_020110C4(UnkStruct_0201076C *param0);
 static void sub_020110DC(ScreenFadeHBlanks *param0, UnkStruct_0201076C *param1, enum HeapID heapID);
 static void sub_020110F4(ScreenFadeHBlanks *param0, UnkStruct_0201076C *param1, enum HeapID param2);
@@ -327,15 +327,15 @@ static void sub_02011130(void *param0);
 static void BeginFade_Brightness(ScreenFade *fade, int param1);
 static BOOL RunFade_Brightness(ScreenFade *fade);
 static BOOL sub_02010BF4(UnkStruct_02010318 *param0);
-static void sub_0201164C(ScreenFade *fade, const UnkStruct_0200F980 *param1);
-static BOOL sub_0201169C(ScreenFade *fade);
-static void sub_020116EC(ScreenFade *fade, const UnkStruct_0200F980 *param1, const UnkStruct_0200F980 *param2);
+static void BeginFade_XYLinearWipe(ScreenFade *fade, const FadeTemplate_XYLinearWipe *param1);
+static BOOL RunFade_XYLinearWipe(ScreenFade *fade);
+static void StartFade_TwoStepXYLinearWipe(ScreenFade *fade, const FadeTemplate_XYLinearWipe *param1, const FadeTemplate_XYLinearWipe *param2);
 static BOOL sub_02011744(ScreenFade *fade);
-static void sub_020117A0(UnkStruct_02010EA4 *param0, const UnkStruct_0200F980 *param1, int param2, int param3, enum GFScreen screen, HardwareWindowSettings *param5);
+static void sub_020117A0(UnkStruct_02010EA4 *param0, const FadeTemplate_XYLinearWipe *param1, int param2, int param3, enum GFScreen screen, HardwareWindowSettings *param5);
 static BOOL sub_020117FC(UnkStruct_02010EA4 *param0);
 static void sub_02011884(ScreenFade *fade, const UnkStruct_0200FB7C *param1);
 static BOOL sub_020118BC(ScreenFade *fade);
-static void sub_02011918(UnkStruct_0201109C *param0, const UnkStruct_0200FB7C *param1, int param2, int param3, enum GFScreen screen, HardwareWindowSettings *param5, ScreenFadeHBlanks *param6, enum HeapID heapID);
+static void sub_02011918(UnkStruct_0201109C *param0, const UnkStruct_0200FB7C *param1, int steps, int framesPerStep, enum GFScreen screen, HardwareWindowSettings *hwSettings, ScreenFadeHBlanks *hblanks, enum HeapID heapID);
 static BOOL sub_020119F4(UnkStruct_0201109C *param0);
 static void sub_02011AD8(UnkStruct_0201109C *param0);
 static void sub_02011B5C(ScreenFade *fade, const UnkStruct_0200FC2C *param1);
@@ -370,13 +370,13 @@ static BOOL sub_0201275C(UnkStruct_02011E04 *param0);
 static void sub_020127B4(UnkStruct_02011E04 *param0);
 static void sub_020127B8(UnkStruct_02011E04 *param0);
 static void sub_02012884(UnkStruct_02011F2C *param0, int param1, int param2);
-static void BeginFade_SimpleWipeInDirection(ScreenFade *fade, FadeTemplate_SimpleWipeInDirection *param1);
-static BOOL RunFade_SimpleWipeInDirection(ScreenFade *fade);
-static void InitFadeStruct_SimpleWipeInDirection(FadeStruct_SimpleWipeInDirection *data, FadeTemplate_SimpleWipeInDirection *tmplate, int steps, int framesPerStep, enum GFScreen screen, HardwareWindowSettings *hwSettings, ScreenFadeHBlanks *hblanks, enum HeapID heapID);
-static BOOL FadeStep_SimpleWipeInDirection(FadeStruct_SimpleWipeInDirection *param0);
-static void FadeCleanup_SimpleWipeInDirection(FadeStruct_SimpleWipeInDirection *param0);
-static void sub_02012A90(FadeStruct_SimpleWipeInDirection *param0);
-static void sub_02012ACC(const UnkStruct_0200F898 *param0, UnkStruct_02012174 *param1, int param2, int param3);
+static void BeginFade_VerticalWipe(ScreenFade *fade, FadeTemplate_VerticalWipe *param1);
+static BOOL RunFade_VerticalWipe(ScreenFade *fade);
+static void InitFadeStruct_VerticalWipe(FadeStruct_VerticalWipe *data, FadeTemplate_VerticalWipe *tmplate, int steps, int framesPerStep, enum GFScreen screen, HardwareWindowSettings *hwSettings, ScreenFadeHBlanks *hblanks, enum HeapID heapID);
+static BOOL FadeStep_VerticalWipe(FadeStruct_VerticalWipe *param0);
+static void FadeCleanup_VerticalWipe(FadeStruct_VerticalWipe *param0);
+static void sub_02012A90(FadeStruct_VerticalWipe *param0);
+static void sub_02012ACC(const FadePath_VerticalWipe *param0, UnkStruct_02012174 *param1, int param2, int param3);
 static void sub_02012B1C(ScreenFade *fade, UnkStruct_0201006C *param1);
 static BOOL sub_02012B80(ScreenFade *fade);
 static void sub_02012BE8(UnkStruct_02012290 *param0, UnkStruct_0201006C *param1, int param2, int param3, enum GFScreen screen, HardwareWindowSettings *param5, ScreenFadeHBlanks *param6, int param7);
@@ -415,17 +415,17 @@ BOOL FadeFunc_BrightnessIn(ScreenFade *fade) {
 
 BOOL FadeFunc_DownwardOut(ScreenFade *fade) {
     if (fade->state == FADE_IDLE) {
-        static const UnkStruct_0200F898 v0 = {
+        static const FadePath_VerticalWipe v0 = {
             0, 192, 1
         };
-        static FadeTemplate_SimpleWipeInDirection v1 = {
+        static FadeTemplate_VerticalWipe v1 = {
             NULL, 1, 1
         };
 
         v1.param = &v0;
 
         SetScreenBackgroundColor(fade->color);
-        BeginFade_SimpleWipeInDirection(fade, &v1);
+        BeginFade_VerticalWipe(fade, &v1);
 
         fade->direction = FADE_OUT;
         fade->method = FADE_BY_WINDOW;
@@ -433,22 +433,22 @@ BOOL FadeFunc_DownwardOut(ScreenFade *fade) {
         return FALSE;
     }
 
-    return RunFade_SimpleWipeInDirection(fade);
+    return RunFade_VerticalWipe(fade);
 }
 
 BOOL FadeFunc_DownwardIn(ScreenFade *fade) {
     if (fade->state == FADE_IDLE) {
-        static const UnkStruct_0200F898 v0 = {
+        static const FadePath_VerticalWipe v0 = {
             0, 192, 0
         };
-        static FadeTemplate_SimpleWipeInDirection v1 = {
+        static FadeTemplate_VerticalWipe v1 = {
             NULL, 1, 0
         };
 
         v1.param = &v0;
 
         SetScreenBackgroundColor(fade->color);
-        BeginFade_SimpleWipeInDirection(fade, &v1);
+        BeginFade_VerticalWipe(fade, &v1);
 
         fade->direction = FADE_IN;
         fade->method = FADE_BY_WINDOW;
@@ -456,17 +456,17 @@ BOOL FadeFunc_DownwardIn(ScreenFade *fade) {
         return FALSE;
     }
 
-    return RunFade_SimpleWipeInDirection(fade);
+    return RunFade_VerticalWipe(fade);
 }
 
 BOOL FadeFunc_UpwardOut(ScreenFade *fade) {
     if (fade->state == FADE_IDLE) {
-        static const UnkStruct_0200F898 v0 = {
+        static const FadePath_VerticalWipe v0 = {
             192,
             0,
             1
         };
-        static FadeTemplate_SimpleWipeInDirection v1 = {
+        static FadeTemplate_VerticalWipe v1 = {
             NULL,
             1,
             1
@@ -475,7 +475,7 @@ BOOL FadeFunc_UpwardOut(ScreenFade *fade) {
         v1.param = &v0;
 
         SetScreenBackgroundColor(fade->color);
-        BeginFade_SimpleWipeInDirection(fade, &v1);
+        BeginFade_VerticalWipe(fade, &v1);
 
         fade->direction = FADE_OUT;
         fade->method = FADE_BY_WINDOW;
@@ -483,17 +483,17 @@ BOOL FadeFunc_UpwardOut(ScreenFade *fade) {
         return FALSE;
     }
 
-    return RunFade_SimpleWipeInDirection(fade);
+    return RunFade_VerticalWipe(fade);
 }
 
 BOOL FadeFunc_UpwardIn(ScreenFade *fade) {
     if (fade->state == FADE_IDLE) {
-        static const UnkStruct_0200F898 v0 = {
+        static const FadePath_VerticalWipe v0 = {
             192,
             0,
             0
         };
-        static FadeTemplate_SimpleWipeInDirection v1 = {
+        static FadeTemplate_VerticalWipe v1 = {
             NULL,
             1,
             0
@@ -502,7 +502,7 @@ BOOL FadeFunc_UpwardIn(ScreenFade *fade) {
         v1.param = &v0;
 
         SetScreenBackgroundColor(fade->color);
-        BeginFade_SimpleWipeInDirection(fade, &v1);
+        BeginFade_VerticalWipe(fade, &v1);
 
         fade->direction = FADE_IN;
         fade->method = FADE_BY_WINDOW;
@@ -510,44 +510,45 @@ BOOL FadeFunc_UpwardIn(ScreenFade *fade) {
         return FALSE;
     }
 
-    return RunFade_SimpleWipeInDirection(fade);
+    return RunFade_VerticalWipe(fade);
 }
 
-BOOL FadeFunc_06(ScreenFade *fade) {
+BOOL FadeFunc_RightToLeftOut(ScreenFade *fade) {
     if (fade->state == FADE_IDLE) {
-        static const UnkStruct_0200F980 v0 = {
+        static const FadeTemplate_XYLinearWipe v0 = {
             { 0, 0, 255, 192 },
             { 0, 0, 0,   192 },
-            0,
+            HW_WINDOW_WND0,
             GX_BLEND_ALL,
             GX_BLEND_PLANEMASK_BD,
             1
         };
 
         SetScreenBackgroundColor(fade->color);
-        sub_0201164C(fade, &v0);
+        BeginFade_XYLinearWipe(fade, &v0);
 
         fade->direction = FADE_OUT;
         fade->method = FADE_BY_WINDOW;
+
         return FALSE;
     }
 
-    return sub_0201169C(fade);
+    return RunFade_XYLinearWipe(fade);
 }
 
-BOOL FadeFunc_07(ScreenFade *fade) {
+BOOL FadeFunc_LeftToRightIn(ScreenFade *fade) {
     if (fade->state == FADE_IDLE) {
-        static const UnkStruct_0200F980 v0 = {
+        static const FadeTemplate_XYLinearWipe v0 = {
             { 0, 0, 0,   192 },
             { 0, 0, 255, 192 },
-            0,
+            HW_WINDOW_WND0,
             GX_BLEND_ALL,
             GX_BLEND_PLANEMASK_BD,
             0
         };
 
         SetScreenBackgroundColor(fade->color);
-        sub_0201164C(fade, &v0);
+        BeginFade_XYLinearWipe(fade, &v0);
 
         fade->direction = FADE_IN;
         fade->method = FADE_BY_WINDOW;
@@ -555,16 +556,16 @@ BOOL FadeFunc_07(ScreenFade *fade) {
         return FALSE;
     }
 
-    return sub_0201169C(fade);
+    return RunFade_XYLinearWipe(fade);
 }
 
-BOOL FadeFunc_08(ScreenFade *fade) {
+BOOL FadeFunc_CameraShutterClose(ScreenFade *fade) {
     if (fade->state == FADE_IDLE) {
-        static const UnkStruct_0200F898 v0[2] = {
+        static const FadePath_VerticalWipe v0[2] = {
             { 0,   96, 1 },
             { 192, 96, 1 }
         };
-        static FadeTemplate_SimpleWipeInDirection v1 = {
+        static FadeTemplate_VerticalWipe v1 = {
             NULL,
             2,
             1
@@ -572,7 +573,7 @@ BOOL FadeFunc_08(ScreenFade *fade) {
 
         v1.param = v0;
         SetScreenBackgroundColor(fade->color);
-        BeginFade_SimpleWipeInDirection(fade, &v1);
+        BeginFade_VerticalWipe(fade, &v1);
 
         fade->direction = FADE_OUT;
         fade->method = FADE_BY_WINDOW;
@@ -580,16 +581,16 @@ BOOL FadeFunc_08(ScreenFade *fade) {
         return FALSE;
     }
 
-    return RunFade_SimpleWipeInDirection(fade);
+    return RunFade_VerticalWipe(fade);
 }
 
-BOOL FadeFunc_09(ScreenFade *fade) {
+BOOL FadeFunc_CameraShutterOpen(ScreenFade *fade) {
     if (fade->state == FADE_IDLE) {
-        static const UnkStruct_0200F898 v0[2] = {
+        static const FadePath_VerticalWipe v0[2] = {
             { 96, 0,   0 },
             { 96, 192, 0 }
         };
-        static FadeTemplate_SimpleWipeInDirection v1 = {
+        static FadeTemplate_VerticalWipe v1 = {
             NULL,
             2,
             0
@@ -598,7 +599,7 @@ BOOL FadeFunc_09(ScreenFade *fade) {
         v1.param = v0;
 
         SetScreenBackgroundColor(fade->color);
-        BeginFade_SimpleWipeInDirection(fade, &v1);
+        BeginFade_VerticalWipe(fade, &v1);
 
         fade->direction = FADE_IN;
         fade->method = FADE_BY_WINDOW;
@@ -606,16 +607,16 @@ BOOL FadeFunc_09(ScreenFade *fade) {
         return FALSE;
     }
 
-    return RunFade_SimpleWipeInDirection(fade);
+    return RunFade_VerticalWipe(fade);
 }
 
-BOOL FadeFunc_10(ScreenFade *fade) {
+BOOL FadeFunc_SeparateFromMiddleV(ScreenFade *fade) {
     if (fade->state == FADE_IDLE) {
-        static const UnkStruct_0200F898 v0[2] = {
+        static const FadePath_VerticalWipe v0[2] = {
             { 96, 0,   1 },
             { 96, 192, 1 }
         };
-        static FadeTemplate_SimpleWipeInDirection v1 = {
+        static FadeTemplate_VerticalWipe v1 = {
             NULL,
             2,
             1
@@ -624,7 +625,7 @@ BOOL FadeFunc_10(ScreenFade *fade) {
         v1.param = v0;
 
         SetScreenBackgroundColor(fade->color);
-        BeginFade_SimpleWipeInDirection(fade, &v1);
+        BeginFade_VerticalWipe(fade, &v1);
 
         fade->direction = FADE_OUT;
         fade->method = FADE_BY_WINDOW;
@@ -632,16 +633,16 @@ BOOL FadeFunc_10(ScreenFade *fade) {
         return FALSE;
     }
 
-    return RunFade_SimpleWipeInDirection(fade);
+    return RunFade_VerticalWipe(fade);
 }
 
-BOOL FadeFunc_11(ScreenFade *fade) {
+BOOL FadeFunc_JoinInMiddleV(ScreenFade *fade) {
     if (fade->state == FADE_IDLE) {
-        static const UnkStruct_0200F898 v0[2] = {
+        static const FadePath_VerticalWipe v0[2] = {
             { 0,   96, 0 },
             { 192, 96, 0 }
         };
-        static FadeTemplate_SimpleWipeInDirection v1 = {
+        static FadeTemplate_VerticalWipe v1 = {
             NULL,
             2,
             0
@@ -650,7 +651,7 @@ BOOL FadeFunc_11(ScreenFade *fade) {
         v1.param = v0;
 
         SetScreenBackgroundColor(fade->color);
-        BeginFade_SimpleWipeInDirection(fade, &v1);
+        BeginFade_VerticalWipe(fade, &v1);
 
         fade->direction = FADE_IN;
         fade->method = FADE_BY_WINDOW;
@@ -658,22 +659,22 @@ BOOL FadeFunc_11(ScreenFade *fade) {
         return FALSE;
     }
 
-    return RunFade_SimpleWipeInDirection(fade);
+    return RunFade_VerticalWipe(fade);
 }
 
-BOOL FadeFunc_12(ScreenFade *fade) {
+BOOL FadeFunc_ShutterDoorsClose(ScreenFade *fade) {
     if (fade->state == FADE_IDLE) {
-        static const UnkStruct_0200F980 v0 = {
+        static const FadeTemplate_XYLinearWipe v0 = {
             { 0,   0, 255, 192 },
             { 128, 0, 128, 192 },
-            0,
+            HW_WINDOW_WND0,
             GX_BLEND_ALL,
             GX_BLEND_PLANEMASK_BD,
-            1
+            TRUE
         };
 
         SetScreenBackgroundColor(fade->color);
-        sub_0201164C(fade, &v0);
+        BeginFade_XYLinearWipe(fade, &v0);
 
         fade->direction = FADE_OUT;
         fade->method = FADE_BY_WINDOW;
@@ -681,52 +682,52 @@ BOOL FadeFunc_12(ScreenFade *fade) {
         return FALSE;
     }
 
-    return sub_0201169C(fade);
+    return RunFade_XYLinearWipe(fade);
 }
 
-BOOL FadeFunc_13(ScreenFade *fade) {
+BOOL FadeFunc_ShutterDoorsOpen(ScreenFade *fade) {
     if (fade->state == FADE_IDLE) {
-        static const UnkStruct_0200F980 v0 = {
+        static const FadeTemplate_XYLinearWipe v0 = {
             { 128, 0, 128, 192 },
             { 0,   0, 255, 192 },
-            0,
+            HW_WINDOW_WND0,
             GX_BLEND_ALL,
             GX_BLEND_PLANEMASK_BD,
             0
         };
 
         SetScreenBackgroundColor(fade->color);
-        sub_0201164C(fade, &v0);
+        BeginFade_XYLinearWipe(fade, &v0);
 
         fade->direction = FADE_IN;
         fade->method = FADE_BY_WINDOW;
         return FALSE;
     }
 
-    return sub_0201169C(fade);
+    return RunFade_XYLinearWipe(fade);
 }
 
-BOOL FadeFunc_14(ScreenFade *fade) {
+BOOL FadeFunc_SeparateFromMiddleH(ScreenFade *fade) {
     if (fade->state == FADE_IDLE) {
-        static const UnkStruct_0200F980 v0 = {
+        static const FadeTemplate_XYLinearWipe v0 = {
             { 128, 0, 128, 192 },
             { 0,   0, 128, 192 },
-            0,
+            HW_WINDOW_WND0,
             GX_BLEND_PLANEMASK_BD,
             GX_BLEND_ALL,
             1
         };
-        static const UnkStruct_0200F980 v1 = {
+        static const FadeTemplate_XYLinearWipe v1 = {
             { 128, 0, 128, 192 },
             { 128, 0, 255, 192 },
-            1,
+            HW_WINDOW_WND1,
             GX_BLEND_PLANEMASK_BD,
             GX_BLEND_ALL,
             1
         };
 
         SetScreenBackgroundColor(fade->color);
-        sub_020116EC(fade, &v0, &v1);
+        StartFade_TwoStepXYLinearWipe(fade, &v0, &v1);
 
         fade->direction = FADE_OUT;
         fade->method = FADE_BY_WINDOW;
@@ -737,9 +738,9 @@ BOOL FadeFunc_14(ScreenFade *fade) {
     return sub_02011744(fade);
 }
 
-BOOL FadeFunc_15(ScreenFade *fade) {
+BOOL FadeFunc_JoinInMiddleH(ScreenFade *fade) {
     if (fade->state == FADE_IDLE) {
-        static const UnkStruct_0200F980 v0 = {
+        static const FadeTemplate_XYLinearWipe v0 = {
             { 0,   0, 128, 192 },
             { 128, 0, 128, 192 },
             0,
@@ -747,7 +748,7 @@ BOOL FadeFunc_15(ScreenFade *fade) {
             GX_BLEND_ALL,
             0
         };
-        static const UnkStruct_0200F980 v1 = {
+        static const FadeTemplate_XYLinearWipe v1 = {
             { 128, 0, 255, 192 },
             { 128, 0, 128, 192 },
             1,
@@ -757,7 +758,7 @@ BOOL FadeFunc_15(ScreenFade *fade) {
         };
 
         SetScreenBackgroundColor(fade->color);
-        sub_020116EC(fade, &v0, &v1);
+        StartFade_TwoStepXYLinearWipe(fade, &v0, &v1);
 
         fade->direction = FADE_IN;
         fade->method = FADE_BY_WINDOW;
@@ -775,7 +776,7 @@ BOOL FadeFunc_16(ScreenFade *fade) {
             0,
             128,
             96,
-            0,
+            HW_WINDOW_WND0,
             GX_BLEND_ALL,
             GX_BLEND_PLANEMASK_BD,
             1
@@ -800,7 +801,7 @@ BOOL FadeFunc_17(ScreenFade *fade) {
             256,
             128,
             96,
-            0,
+            HW_WINDOW_WND0,
             GX_BLEND_ALL,
             GX_BLEND_PLANEMASK_BD,
             0
@@ -825,7 +826,7 @@ BOOL FadeFunc_18(ScreenFade *fade) {
             0,
             128,
             288,
-            0,
+            HW_WINDOW_WND0,
             GX_BLEND_ALL,
             GX_BLEND_PLANEMASK_BD,
             1
@@ -850,7 +851,7 @@ BOOL FadeFunc_19(ScreenFade *fade) {
             512,
             128,
             288,
-            0,
+            HW_WINDOW_WND0,
             GX_BLEND_ALL,
             GX_BLEND_PLANEMASK_BD,
             0
@@ -873,7 +874,7 @@ BOOL FadeFunc_20(ScreenFade *fade) {
         static const UnkStruct_0200FC2C v0 = {
             ((0xffff * 90) / 360),
             0,
-            0,
+            HW_WINDOW_WND0,
             GX_BLEND_ALL,
             GX_BLEND_PLANEMASK_BD,
             1
@@ -896,7 +897,7 @@ BOOL FadeFunc_21(ScreenFade *fade) {
         static const UnkStruct_0200FC2C v0 = {
             0,
             (0xffff * 90) / 360,
-            0,
+            HW_WINDOW_WND0,
             GX_BLEND_ALL,
             GX_BLEND_PLANEMASK_BD,
             0
@@ -914,19 +915,19 @@ BOOL FadeFunc_21(ScreenFade *fade) {
     return sub_02011B94(fade);
 }
 
-BOOL FadeFunc_22(ScreenFade *fade) {
+BOOL FadeFunc_LinearOutToCenter(ScreenFade *fade) {
     if (fade->state == FADE_IDLE) {
-        static const UnkStruct_0200F980 v0 = {
+        static const FadeTemplate_XYLinearWipe v0 = {
             { 0,   0,  255, 192 },
             { 128, 96, 128, 96  },
-            0,
+            HW_WINDOW_WND0,
             GX_BLEND_ALL,
             GX_BLEND_PLANEMASK_BD,
             1
         };
 
         SetScreenBackgroundColor(fade->color);
-        sub_0201164C(fade, &v0);
+        BeginFade_XYLinearWipe(fade, &v0);
 
         fade->direction = FADE_OUT;
         fade->method = FADE_BY_WINDOW;
@@ -934,22 +935,22 @@ BOOL FadeFunc_22(ScreenFade *fade) {
         return FALSE;
     }
 
-    return sub_0201169C(fade);
+    return RunFade_XYLinearWipe(fade);
 }
 
-BOOL FadeFunc_23(ScreenFade *fade) {
+BOOL FadeFunc_LinearInFromCenter(ScreenFade *fade) {
     if (fade->state == FADE_IDLE) {
-        static const UnkStruct_0200F980 v0 = {
+        static const FadeTemplate_XYLinearWipe v0 = {
             { 128, 96, 128, 96  },
             { 0,   0,  255, 192 },
-            0,
+            HW_WINDOW_WND0,
             GX_BLEND_ALL,
             GX_BLEND_PLANEMASK_BD,
             0
         };
 
         SetScreenBackgroundColor(fade->color);
-        sub_0201164C(fade, &v0);
+        BeginFade_XYLinearWipe(fade, &v0);
 
         fade->direction = FADE_IN;
         fade->method = FADE_BY_WINDOW;
@@ -957,22 +958,22 @@ BOOL FadeFunc_23(ScreenFade *fade) {
         return FALSE;
     }
 
-    return sub_0201169C(fade);
+    return RunFade_XYLinearWipe(fade);
 }
 
-BOOL FadeFunc_24(ScreenFade *fade) {
+BOOL FadeFunc_LinearOutFromCenter(ScreenFade *fade) {
     if (fade->state == FADE_IDLE) {
-        static const UnkStruct_0200F980 v0 = {
+        static const FadeTemplate_XYLinearWipe v0 = {
             { 128, 96, 128, 96  },
             { 0,   0,  255, 192 },
-            0,
+            HW_WINDOW_WND0,
             GX_BLEND_PLANEMASK_BD,
             GX_BLEND_ALL,
             1
         };
 
         SetScreenBackgroundColor(fade->color);
-        sub_0201164C(fade, &v0);
+        BeginFade_XYLinearWipe(fade, &v0);
 
         fade->direction = FADE_OUT;
         fade->method = FADE_BY_WINDOW;
@@ -980,22 +981,22 @@ BOOL FadeFunc_24(ScreenFade *fade) {
         return FALSE;
     }
 
-    return sub_0201169C(fade);
+    return RunFade_XYLinearWipe(fade);
 }
 
-BOOL FadeFunc_25(ScreenFade *fade) {
+BOOL FadeFunc_LinearInToCenter(ScreenFade *fade) {
     if (fade->state == FADE_IDLE) {
-        static const UnkStruct_0200F980 v0 = {
+        static const FadeTemplate_XYLinearWipe v0 = {
             { 0,   0,  255, 192 },
             { 128, 96, 128, 96  },
-            0,
+            HW_WINDOW_WND0,
             GX_BLEND_PLANEMASK_BD,
             GX_BLEND_ALL,
             0
         };
 
         SetScreenBackgroundColor(fade->color);
-        sub_0201164C(fade, &v0);
+        BeginFade_XYLinearWipe(fade, &v0);
 
         fade->direction = FADE_IN;
         fade->method = FADE_BY_WINDOW;
@@ -1003,7 +1004,7 @@ BOOL FadeFunc_25(ScreenFade *fade) {
         return FALSE;
     }
 
-    return sub_0201169C(fade);
+    return RunFade_XYLinearWipe(fade);
 }
 
 BOOL FadeFunc_26(ScreenFade *fade) {
@@ -1011,7 +1012,7 @@ BOOL FadeFunc_26(ScreenFade *fade) {
         static const UnkStruct_0200FD34 v0 = {
             ((0xffff * 90) / 360),
             (0xffff * 0) / 360,
-            0,
+            HW_WINDOW_WND0,
             GX_BLEND_ALL,
             GX_BLEND_PLANEMASK_BD,
             1
@@ -1033,7 +1034,7 @@ BOOL FadeFunc_27(ScreenFade *fade) {
         static const UnkStruct_0200FD34 v0 = {
             ((0xffff * 0) / 360),
             (0xffff * 90) / 360,
-            0,
+            HW_WINDOW_WND0,
             GX_BLEND_ALL,
             GX_BLEND_PLANEMASK_BD,
             0
@@ -1053,13 +1054,13 @@ BOOL FadeFunc_27(ScreenFade *fade) {
 
 BOOL FadeFunc_28(ScreenFade *fade) {
     if (fade->state == FADE_IDLE) {
-        static const UnkStruct_0200FD8C v0[] = {
+        static const FadePathStep_XYWipe v0[] = {
             { 0, 0,   255, 48  },
             { 0, 47,  255, 96  },
             { 0, 96,  255, 144 },
             { 0, 144, 255, 192 }
         };
-        static const UnkStruct_0200FD8C v1[] = {
+        static const FadePathStep_XYWipe v1[] = {
             { 0,   0,   0,   48  },
             { 255, 47,  255, 96  },
             { 0,   96,  0,   144 },
@@ -1069,11 +1070,11 @@ BOOL FadeFunc_28(ScreenFade *fade) {
 
         v2.unk_00 = v0;
         v2.unk_04 = v1;
-        v2.unk_08 = 4;
-        v2.windowID = 0;
+        v2.num = 4;
+        v2.windowID = HW_WINDOW_WND0;
         v2.wndInside = GX_BLEND_ALL;
         v2.wndOutside = GX_BLEND_PLANEMASK_BD;
-        v2.unk_0E = 1;
+        v2.deferToVBlank = 1;
 
         SetScreenBackgroundColor(fade->color);
         sub_02011FF8(fade, &v2);
@@ -1088,13 +1089,13 @@ BOOL FadeFunc_28(ScreenFade *fade) {
 
 BOOL FadeFunc_29(ScreenFade *fade) {
     if (fade->state == FADE_IDLE) {
-        static const UnkStruct_0200FD8C v0[] = {
+        static const FadePathStep_XYWipe v0[] = {
             { 255, 0,   255, 48  },
             { 0,   47,  0,   96  },
             { 255, 96,  255, 144 },
             { 0,   144, 0,   192 }
         };
-        static const UnkStruct_0200FD8C v1[] = {
+        static const FadePathStep_XYWipe v1[] = {
             { 0, 0,   255, 48  },
             { 0, 47,  255, 96  },
             { 0, 96,  255, 144 },
@@ -1104,11 +1105,11 @@ BOOL FadeFunc_29(ScreenFade *fade) {
 
         v2.unk_00 = v0;
         v2.unk_04 = v1;
-        v2.unk_08 = 4;
-        v2.windowID = 0;
+        v2.num = 4;
+        v2.windowID = HW_WINDOW_WND0;
         v2.wndInside = GX_BLEND_ALL;
         v2.wndOutside = GX_BLEND_PLANEMASK_BD;
-        v2.unk_0E = 0;
+        v2.deferToVBlank = 0;
 
         SetScreenBackgroundColor(fade->color);
         sub_02011FF8(fade, &v2);
@@ -1123,18 +1124,18 @@ BOOL FadeFunc_29(ScreenFade *fade) {
 
 BOOL FadeFunc_30(ScreenFade *fade) {
     if (fade->state == FADE_IDLE) {
-        static const UnkStruct_0200F898 v0[3] = {
+        static const FadePath_VerticalWipe v0[3] = {
             { 0,   64,  1 },
             { 64,  128, 1 },
             { 128, 192, 1 },
         };
-        static FadeTemplate_SimpleWipeInDirection v1 = {
+        static FadeTemplate_VerticalWipe v1 = {
             NULL, 3, 1
         };
 
         v1.param = v0;
         SetScreenBackgroundColor(fade->color);
-        BeginFade_SimpleWipeInDirection(fade, &v1);
+        BeginFade_VerticalWipe(fade, &v1);
 
         fade->direction = FADE_OUT;
         fade->method = FADE_BY_WINDOW;
@@ -1142,23 +1143,23 @@ BOOL FadeFunc_30(ScreenFade *fade) {
         return FALSE;
     }
 
-    return RunFade_SimpleWipeInDirection(fade);
+    return RunFade_VerticalWipe(fade);
 }
 
 BOOL FadeFunc_31(ScreenFade *fade) {
     if (fade->state == FADE_IDLE) {
-        static const UnkStruct_0200F898 v0[3] = {
+        static const FadePath_VerticalWipe v0[3] = {
             { 64,  0,   0 },
             { 128, 64,  0 },
             { 192, 128, 0 },
         };
-        static FadeTemplate_SimpleWipeInDirection v1 = {
+        static FadeTemplate_VerticalWipe v1 = {
             NULL, 3, 0
         };
 
         v1.param = v0;
         SetScreenBackgroundColor(fade->color);
-        BeginFade_SimpleWipeInDirection(fade, &v1);
+        BeginFade_VerticalWipe(fade, &v1);
 
         fade->direction = FADE_IN;
         fade->method = FADE_BY_WINDOW;
@@ -1166,7 +1167,7 @@ BOOL FadeFunc_31(ScreenFade *fade) {
         return FALSE;
     }
 
-    return RunFade_SimpleWipeInDirection(fade);
+    return RunFade_VerticalWipe(fade);
 }
 
 BOOL FadeFunc_32(ScreenFade *fade) {
@@ -1240,7 +1241,7 @@ BOOL FadeFunc_35(ScreenFade *fade) {
 BOOL FadeFunc_36(ScreenFade *fade) {
     if (fade->state == FADE_IDLE) {
         static const UnkStruct_0200FB7C v0 = {
-            512, 0, 128, -80, 0, GX_BLEND_ALL, GX_BLEND_PLANEMASK_BD, 1
+            512, 0, 128, -80, HW_WINDOW_WND0, GX_BLEND_ALL, GX_BLEND_PLANEMASK_BD, 1
         };
 
         SetScreenBackgroundColor(fade->color);
@@ -1257,7 +1258,7 @@ BOOL FadeFunc_36(ScreenFade *fade) {
 BOOL FadeFunc_37(ScreenFade *fade) {
     if (fade->state == FADE_IDLE) {
         static const UnkStruct_0200FB7C v0 = {
-            0, 512, 128, -80, 0, GX_BLEND_ALL, GX_BLEND_PLANEMASK_BD, 0
+            0, 512, 128, -80, HW_WINDOW_WND0, GX_BLEND_ALL, GX_BLEND_PLANEMASK_BD, 0
         };
 
         SetScreenBackgroundColor(fade->color);
@@ -1273,51 +1274,51 @@ BOOL FadeFunc_37(ScreenFade *fade) {
 
 BOOL FadeFunc_38(ScreenFade *fade) {
     if (fade->state == FADE_IDLE) {
-        static const UnkStruct_0200F980 v0 = {
+        static const FadeTemplate_XYLinearWipe v0 = {
             { 0, 0, 0,   192 },
             { 0, 0, 255, 192 },
-            0,
+            HW_WINDOW_WND0,
             GX_BLEND_PLANEMASK_BD,
             GX_BLEND_ALL,
             1
         };
 
         SetScreenBackgroundColor(fade->color);
-        sub_0201164C(fade, &v0);
+        BeginFade_XYLinearWipe(fade, &v0);
 
         fade->direction = FADE_OUT;
         fade->method = FADE_BY_WINDOW;
         return FALSE;
     }
 
-    return sub_0201169C(fade);
+    return RunFade_XYLinearWipe(fade);
 }
 
 BOOL FadeFunc_39(ScreenFade *fade) {
     if (fade->state == FADE_IDLE) {
-        static const UnkStruct_0200F980 v0 = {
+        static const FadeTemplate_XYLinearWipe v0 = {
             { 0, 0, 255, 192 },
             { 0, 0, 0,   192 },
-            0,
+            HW_WINDOW_WND0,
             GX_BLEND_PLANEMASK_BD,
             GX_BLEND_ALL,
             0
         };
 
         SetScreenBackgroundColor(fade->color);
-        sub_0201164C(fade, &v0);
+        BeginFade_XYLinearWipe(fade, &v0);
 
         fade->direction = FADE_IN;
         fade->method = FADE_BY_WINDOW;
         return FALSE;
     }
 
-    return sub_0201169C(fade);
+    return RunFade_XYLinearWipe(fade);
 }
 
 BOOL FadeFunc_40(ScreenFade *fade) {
     if (fade->state == FADE_IDLE) {
-        static const UnkStruct_0200F898 v0[2] = {
+        static const FadePath_VerticalWipe v0[2] = {
             { 0,   94, 1 },
             { 192, 98, 1 },
         };
@@ -1325,7 +1326,7 @@ BOOL FadeFunc_40(ScreenFade *fade) {
             {
              { 0, 94, 255, 98 },
              { 128, 96, 128, 96 },
-             0,
+             HW_WINDOW_WND0,
              GX_BLEND_ALL,
              GX_BLEND_PLANEMASK_BD,
              1,
@@ -1353,7 +1354,7 @@ BOOL FadeFunc_40(ScreenFade *fade) {
 
 BOOL FadeFunc_41(ScreenFade *fade) {
     if (fade->state == FADE_IDLE) {
-        static const UnkStruct_0200F898 v0[2] = {
+        static const FadePath_VerticalWipe v0[2] = {
             { 94, 0,   0 },
             { 98, 192, 0 },
         };
@@ -1361,7 +1362,7 @@ BOOL FadeFunc_41(ScreenFade *fade) {
             {
              { 128, 96, 128, 96 },
              { 0, 94, 255, 98 },
-             0,
+             HW_WINDOW_WND0,
              GX_BLEND_ALL,
              GX_BLEND_PLANEMASK_BD,
              0,
@@ -1391,13 +1392,13 @@ BOOL FadeFunc_41(ScreenFade *fade) {
 BOOL FadeFunc_42(ScreenFade *fade) {
     if (fade->state == FADE_IDLE) {
         static const UnkStruct_02012DD8 v0 = {
-            0x80,
-            0x60,
-            0x8E38,
+            128,
+            96,
+            (200 * 0xFFFF) / 360,
             HW_WINDOW_WND0,
-            0x20,
-            0x3F,
-            0x01,
+            GX_BLEND_PLANEMASK_BD,
+            (GXBlendPlaneMask)GX_BLEND_ALL,
+            1,
         };
 
         SetScreenBackgroundColor(fade->color);
@@ -1483,7 +1484,7 @@ static void sub_02010A8C(UnkStruct_020101B0 *param0, UnkStruct_020101B0 *param1)
     param0->y1 += param1->y1;
 }
 
-static void sub_02010AB0(UnkStruct_020101B0 *param0, UnkStruct_020101B0 *param1, UnkStruct_020101B0 *param2, const UnkStruct_0200FD8C *param3, const UnkStruct_0200FD8C *param4, int param5) {
+static void sub_02010AB0(UnkStruct_020101B0 *param0, UnkStruct_020101B0 *param1, UnkStruct_020101B0 *param2, const FadePathStep_XYWipe *param3, const FadePathStep_XYWipe *param4, int param5) {
     param0->x0 = param3->x0 * 128;
     param0->y0 = param3->y0 * 128;
     param0->x1 = param3->x1 * 128;
@@ -1601,77 +1602,77 @@ static BOOL sub_02010BF4(UnkStruct_02010318 *param0) {
     return v0;
 }
 
-static inline void inline_0201035C_sub(int param0, int param1, int param2, int param3, int param4, enum GFScreen screen) {
-    if (param4 == 0) {
+static inline void setWindowCoordsEx(int x1, int y1, int x2, int y2, int windowID, enum GFScreen screen) {
+    if (windowID == HW_WINDOW_WND0) {
         if (screen == SCREEN_MAIN) {
             if (GX_IsHBlank()) {
-                G2_SetWnd0Position(param0, param1, param2, param3);
+                G2_SetWnd0Position(x1, y1, x2, y2);
             }
         } else {
             if (GX_IsHBlank()) {
-                G2S_SetWnd0Position(param0, param1, param2, param3);
+                G2S_SetWnd0Position(x1, y1, x2, y2);
             }
         }
     } else {
         if (screen == SCREEN_MAIN) {
             if (GX_IsHBlank()) {
-                G2_SetWnd1Position(param0, param1, param2, param3);
+                G2_SetWnd1Position(x1, y1, x2, y2);
             }
         } else {
             if (GX_IsHBlank()) {
-                G2S_SetWnd1Position(param0, param1, param2, param3);
+                G2S_SetWnd1Position(x1, y1, x2, y2);
             }
         }
     }
 }
 
-static inline void inline_0201035C(CustomHBlankWindowParam *param0, int param1, int param2) {
-    UnkStruct_02010FC0 *v0 = sub_02010EE0(param0, param2);
-    inline_0201035C_sub(v0->unk_00[0][param1], 0, v0->unk_00[1][param1], 192, v0->unk_600, param0->screen);
+static inline void HBlankWndParam_SetCurScanlineWindowX(CustomHBlankWindowParam *hblankWndParam, int vcount, int idx) {
+    HBlankWndXBuffers *buffers = HBlankWndParam_GetWindowBufferByIndex(hblankWndParam, idx);
+    setWindowCoordsEx(buffers->curFrameWndX[0][vcount], 0, buffers->curFrameWndX[1][vcount], 192, buffers->windowID, hblankWndParam->screen);
 }
 
-static void sub_02010C38(void *param0) {
-    CustomHBlankWindowParam *v0 = (CustomHBlankWindowParam *)param0;
-    int v1;
+static void HBlankCB_SetCurScanlineWindowsX(void *param0) {
+    CustomHBlankWindowParam *hblankWndParam = (CustomHBlankWindowParam *)param0;
+    int vcount;
 
     GF_ASSERT(param0);
 
-    v1 = GX_GetVCount();
+    vcount = GX_GetVCount();
 
-    if (v1 < 192) {
-        v1++;
+    if (vcount < 192) {
+        vcount++;
 
-        if (v1 > 191) {
-            v1 -= 192;
+        if (vcount > 191) {
+            vcount -= 192;
         }
 
-        if (v0->unk_04 == 1) {
-            inline_0201035C(v0, v1, 0);
+        if (hblankWndParam->num == 1) {
+            HBlankWndParam_SetCurScanlineWindowX(hblankWndParam, vcount, 0);
         } else {
-            inline_0201035C(v0, v1, 0);
-            inline_0201035C(v0, v1, 1);
+            HBlankWndParam_SetCurScanlineWindowX(hblankWndParam, vcount, 0);
+            HBlankWndParam_SetCurScanlineWindowX(hblankWndParam, vcount, 1);
         }
     }
 }
 
-static void sub_02010E64(CustomHBlankWindowParam *param0, int param1, enum GFScreen screen, enum HeapID heapID) {
-    switch (param1) {
-    case 0:
-    case 1:
-        param0->unk_00 = Heap_Alloc(heapID, sizeof(UnkStruct_02010FC0));
-        param0->unk_04 = 1;
-        param0->screen = screen;
-        param0->unk_00->unk_600 = param1;
+static void HBlankWndParam_AllocBuffers(CustomHBlankWindowParam *hblankParam, int windowID, enum GFScreen screen, enum HeapID heapID) {
+    switch (windowID) {
+    case HW_WINDOW_WND0:
+    case HW_WINDOW_WND1:
+        hblankParam->buffers = Heap_Alloc(heapID, sizeof(HBlankWndXBuffers));
+        hblankParam->num = 1;
+        hblankParam->screen = screen;
+        hblankParam->buffers->windowID = windowID;
         break;
-    case 2: {
-        int v0;
+    case HW_WINDOW_MAX: {
+        int i;
 
-        param0->unk_00 = Heap_Alloc(heapID, sizeof(UnkStruct_02010FC0) * 2);
-        param0->unk_04 = 2;
-        param0->screen = screen;
+        hblankParam->buffers = Heap_Alloc(heapID, sizeof(HBlankWndXBuffers) * 2);
+        hblankParam->num = 2;
+        hblankParam->screen = screen;
 
-        for (v0 = 0; v0 < 2; v0++) {
-            param0->unk_00[v0].unk_600 = v0;
+        for (i = 0; i < 2; i++) {
+            hblankParam->buffers[i].windowID = i;
         }
     } break;
     default:
@@ -1679,41 +1680,41 @@ static void sub_02010E64(CustomHBlankWindowParam *param0, int param1, enum GFScr
     }
 }
 
-static void sub_02010EC8(CustomHBlankWindowParam *param0) {
-    sub_02010ED0(param0);
+static void HBlankWndParam_FreeBuffers(CustomHBlankWindowParam *hblankWndParam) {
+    HBlankWndParam_FreeBuffers_Internal(hblankWndParam);
 }
 
-static void sub_02010ED0(CustomHBlankWindowParam *param0) {
-    Heap_Free(param0->unk_00);
-    param0->unk_00 = NULL;
+static void HBlankWndParam_FreeBuffers_Internal(CustomHBlankWindowParam *hblankWndParam) {
+    Heap_Free(hblankWndParam->buffers);
+    hblankWndParam->buffers = NULL;
 }
 
-static UnkStruct_02010FC0 *sub_02010EE0(CustomHBlankWindowParam *param0, int param1) {
-    GF_ASSERT(param0->unk_04 > param1);
-    return param0->unk_00 + param1;
+static HBlankWndXBuffers *HBlankWndParam_GetWindowBufferByIndex(CustomHBlankWindowParam *hblankWndParam, int idx) {
+    GF_ASSERT(hblankWndParam->num > idx);
+    return hblankWndParam->buffers + idx;
 }
 
-static void sub_02010F00(SysTask *param0, void *param1) {
-    CustomHBlankWindowParam *v0 = (CustomHBlankWindowParam *)param1;
-    UnkStruct_02010FC0 *v1;
-    int v2;
+static void SysTask_PushWndXBuffers(SysTask *task, void *data) {
+    CustomHBlankWindowParam *hblankWndParam = (CustomHBlankWindowParam *)data;
+    HBlankWndXBuffers *buffers;
+    int i;
 
-    for (v2 = 0; v2 < v0->unk_04; v2++) {
-        v1 = sub_02010EE0(v0, v2);
-        memcpy(v1->unk_00, v1->wndX, sizeof(short) * 2 * 192);
+    for (i = 0; i < hblankWndParam->num; i++) {
+        buffers = HBlankWndParam_GetWindowBufferByIndex(hblankWndParam, i);
+        memcpy(buffers->curFrameWndX, buffers->nextFrameWndX, sizeof(short) * 2 * 192);
     }
 
-    SysTask_Destroy(param0);
+    SysTask_Destroy(task);
 }
 
-static void FadeFinish_SimpleWipeInDirection(int param0, HardwareWindowSettings *param1, enum GFScreen screen) {
-    if (param0 == 0) {
-        RequestVisibleHardwareWindows(param1, GX_WNDMASK_NONE, screen);
+static void FadeFinish_VerticalWipe(int deferToVBlank, HardwareWindowSettings *hwSettings, enum GFScreen screen) {
+    if (deferToVBlank == 0) {
+        RequestVisibleHardwareWindows(hwSettings, GX_WNDMASK_NONE, screen);
     } else {
-        RequestVisibleHardwareWindows(param1, GX_WNDMASK_W0, screen);
-        RequestHardwareWindowMaskInsidePlane(param1, GX_BLEND_ALL, 0, HW_WINDOW_WND0, screen);
-        RequestHardwareWindowDimensions(param1, 0, 0, 0, 0, HW_WINDOW_WND0, screen);
-        RequestHardwareWindowMaskOutsidePlane(param1, GX_BLEND_PLANEMASK_BD, 0, screen);
+        RequestVisibleHardwareWindows(hwSettings, GX_WNDMASK_W0, screen);
+        RequestHardwareWindowMaskInsidePlane(hwSettings, GX_BLEND_ALL, 0, HW_WINDOW_WND0, screen);
+        RequestHardwareWindowDimensions(hwSettings, 0, 0, 0, 0, HW_WINDOW_WND0, screen);
+        RequestHardwareWindowMaskOutsidePlane(hwSettings, GX_BLEND_PLANEMASK_BD, 0, screen);
     }
 }
 
@@ -1863,7 +1864,7 @@ static void sub_02011130(void *param0) {
     }
 }
 
-static void sub_0201164C(ScreenFade *fade, const UnkStruct_0200F980 *param1) {
+static void BeginFade_XYLinearWipe(ScreenFade *fade, const FadeTemplate_XYLinearWipe *param1) {
     UnkStruct_02010EA4 *v0;
 
     fade->data = Heap_Alloc(fade->heapID, sizeof(UnkStruct_02010EA4));
@@ -1881,7 +1882,7 @@ static void sub_0201164C(ScreenFade *fade, const UnkStruct_0200F980 *param1) {
     fade->state++;
 }
 
-static BOOL sub_0201169C(ScreenFade *fade) {
+static BOOL RunFade_XYLinearWipe(ScreenFade *fade) {
     UnkStruct_02010EA4 *v0;
     BOOL v1;
     BOOL v2 = 0;
@@ -1893,7 +1894,7 @@ static BOOL sub_0201169C(ScreenFade *fade) {
         v1 = sub_020117FC(v0);
 
         if (v1 == 1) {
-            FadeFinish_SimpleWipeInDirection(v0->deferToVBlank, fade->hwSettings, fade->screen);
+            FadeFinish_VerticalWipe(v0->deferToVBlank, fade->hwSettings, fade->screen);
             fade->state++;
         }
         break;
@@ -1915,7 +1916,7 @@ static BOOL sub_0201169C(ScreenFade *fade) {
     return v2;
 }
 
-static void sub_020116EC(ScreenFade *fade, const UnkStruct_0200F980 *param1, const UnkStruct_0200F980 *param2) {
+static void StartFade_TwoStepXYLinearWipe(ScreenFade *fade, const FadeTemplate_XYLinearWipe *param1, const FadeTemplate_XYLinearWipe *param2) {
     UnkStruct_02010D94 *v0;
 
     fade->data = Heap_Alloc(fade->heapID, sizeof(UnkStruct_02010D94));
@@ -1941,7 +1942,7 @@ static BOOL sub_02011744(ScreenFade *fade) {
         v1 += sub_020117FC(&v0->unk_4C);
 
         if (v1 == 2) {
-            FadeFinish_SimpleWipeInDirection(v0->unk_00.deferToVBlank, fade->hwSettings, fade->screen);
+            FadeFinish_VerticalWipe(v0->unk_00.deferToVBlank, fade->hwSettings, fade->screen);
 
             fade->state++;
         }
@@ -1960,18 +1961,18 @@ static BOOL sub_02011744(ScreenFade *fade) {
     return v2;
 }
 
-static void sub_020117A0(UnkStruct_02010EA4 *param0, const UnkStruct_0200F980 *param1, int param2, int param3, enum GFScreen screen, HardwareWindowSettings *hwSettings) {
-    sub_02010AB0(&param0->unk_00, &param0->unk_20, &param0->unk_10, &param1->unk_00, &param1->unk_04, param2);
+static void sub_020117A0(UnkStruct_02010EA4 *param0, const FadeTemplate_XYLinearWipe *param1, int param2, int param3, enum GFScreen screen, HardwareWindowSettings *hwSettings) {
+    sub_02010AB0(&param0->unk_00, &param0->unk_20, &param0->unk_10, &param1->pos0, &param1->pos1, param2);
 
     param0->screen = screen;
     param0->windowID = param1->windowID;
     param0->unk_38 = param2;
     param0->unk_3C = param3;
     param0->unk_40 = 0;
-    param0->unk_48 = hwSettings;
+    param0->hwSettings = hwSettings;
     param0->deferToVBlank = param1->deferToVBlank;
 
-    sub_02010F84(hwSettings, (GXBlendPlaneMask)param1->wndInside, (GXBlendPlaneMask)param1->wndOutside, (enum HardwareWindow)param1->windowID, (enum GFScreen)screen, param1->unk_00.x0, param1->unk_00.y0, param1->unk_00.x1, param1->unk_00.y1, param0->deferToVBlank);
+    sub_02010F84(hwSettings, (GXBlendPlaneMask)param1->wndInside, (GXBlendPlaneMask)param1->wndOutside, (enum HardwareWindow)param1->windowID, (enum GFScreen)screen, param1->pos0.x0, param1->pos0.y0, param1->pos0.x1, param1->pos0.y1, param0->deferToVBlank);
 }
 
 static BOOL sub_020117FC(UnkStruct_02010EA4 *param0) {
@@ -1984,11 +1985,11 @@ static BOOL sub_020117FC(UnkStruct_02010EA4 *param0) {
             param0->unk_38--;
             sub_02010A8C(&param0->unk_00, &param0->unk_10);
         } else {
-            RequestHardwareWindowDimensions(param0->unk_48, param0->unk_20.x0, param0->unk_20.y0, param0->unk_20.x1, param0->unk_20.y1, (enum HardwareWindow)param0->windowID, (enum GFScreen)param0->screen);
+            RequestHardwareWindowDimensions(param0->hwSettings, param0->unk_20.x0, param0->unk_20.y0, param0->unk_20.x1, param0->unk_20.y1, (enum HardwareWindow)param0->windowID, (enum GFScreen)param0->screen);
             return TRUE;
         }
 
-        RequestHardwareWindowDimensions(param0->unk_48, param0->unk_00.x0 / 128, param0->unk_00.y0 / 128, param0->unk_00.x1 / 128, param0->unk_00.y1 / 128, (enum HardwareWindow)param0->windowID, (enum GFScreen)param0->screen);
+        RequestHardwareWindowDimensions(param0->hwSettings, param0->unk_00.x0 / 128, param0->unk_00.y0 / 128, param0->unk_00.x1 / 128, param0->unk_00.y1 / 128, (enum HardwareWindow)param0->windowID, (enum GFScreen)param0->screen);
     }
 
     return FALSE;
@@ -2017,12 +2018,12 @@ static BOOL sub_020118BC(ScreenFade *fade) {
         v1 = sub_020119F4(v0);
 
         if (v1 == 1) {
-            FadeFinish_SimpleWipeInDirection(v0->unk_2C, v0->hwSettings, fade->screen);
+            FadeFinish_VerticalWipe(v0->deferToVBlank, v0->hwSettings, fade->screen);
             fade->state++;
         }
         break;
     case 2:
-        sub_02010EC8(&v0->unk_00);
+        HBlankWndParam_FreeBuffers(&v0->wndParam);
         Heap_Free(fade->data);
         fade->data = NULL;
         fade->state++;
@@ -2039,53 +2040,53 @@ static BOOL sub_020118BC(ScreenFade *fade) {
     return v2;
 }
 
-static void sub_02011918(UnkStruct_0201109C *param0, const UnkStruct_0200FB7C *param1, int param2, int param3, enum GFScreen screen, HardwareWindowSettings *hwSettings, ScreenFadeHBlanks *param6, enum HeapID heapID) {
-    int v0;
-    UnkStruct_02010FC0 *v1;
+static void sub_02011918(UnkStruct_0201109C *param0, const UnkStruct_0200FB7C *param1, int steps, int framesPerStep, enum GFScreen screen, HardwareWindowSettings *hwSettings, ScreenFadeHBlanks *hblanks, enum HeapID heapID) {
+    int xStep;
+    HBlankWndXBuffers *buffers;
 
-    v0 = sub_02010A6C(param1->unk_00, param1->unk_02, param2);
-    sub_02010E64(&param0->unk_00, param1->windowID, screen, heapID);
+    xStep = sub_02010A6C(param1->x0, param1->xEnd, steps);
+    HBlankWndParam_AllocBuffers(&param0->wndParam, param1->windowID, screen, heapID);
 
-    param0->unk_0C = param1->unk_00 * 128;
-    param0->unk_10 = param1->unk_04;
-    param0->unk_14 = param1->unk_06;
-    param0->unk_18 = v0;
-    param0->unk_1C = param2;
-    param0->unk_20 = param3;
-    param0->unk_24 = 0;
+    param0->x0 = param1->x0 * 128;
+    param0->x1 = param1->x1;
+    param0->y = param1->y;
+    param0->xStep = xStep;
+    param0->steps = steps;
+    param0->framesPerSteps = framesPerStep;
+    param0->curStepFrame = 0;
     param0->hwSettings = hwSettings;
-    param0->unk_34 = param6;
+    param0->hblanks = hblanks;
     param0->heapID = heapID;
-    param0->unk_2C = param1->unk_0B;
+    param0->deferToVBlank = param1->deferToVBlank;
 
     sub_02011AD8(param0);
-    SysTask_CreateOnVWaitQueue(sub_02010F00, &param0->unk_00, LOCAL_TASK_PRIORITY);
+    SysTask_CreateOnVWaitQueue(SysTask_PushWndXBuffers, &param0->wndParam, LOCAL_TASK_PRIORITY);
 
-    v1 = sub_02010EE0(&param0->unk_00, 0);
-    sub_02010F84(hwSettings, (GXBlendPlaneMask)param1->wndInside, (GXBlendPlaneMask)param1->wndOutside, (enum HardwareWindow)param1->windowID, (enum GFScreen)screen, v1->wndX[0][0], 0, v1->wndX[1][0], 192, param0->unk_2C);
+    buffers = HBlankWndParam_GetWindowBufferByIndex(&param0->wndParam, 0);
+    sub_02010F84(hwSettings, (GXBlendPlaneMask)param1->wndInside, (GXBlendPlaneMask)param1->wndOutside, (enum HardwareWindow)param1->windowID, (enum GFScreen)screen, buffers->nextFrameWndX[0][0], 0, buffers->nextFrameWndX[1][0], 192, param0->deferToVBlank);
 
     if (param1->windowID == HW_WINDOW_WND0) {
-        sub_02011068(hwSettings, GX_WNDMASK_W0, screen, param0->unk_2C);
+        sub_02011068(hwSettings, GX_WNDMASK_W0, screen, param0->deferToVBlank);
     } else {
-        sub_02011068(hwSettings, GX_WNDMASK_W1, screen, param0->unk_2C);
+        sub_02011068(hwSettings, GX_WNDMASK_W1, screen, param0->deferToVBlank);
     }
 
-    RequestEnableScreenHBlank(param0->unk_34, &param0->unk_00, sub_02010C38, screen, heapID);
+    RequestEnableScreenHBlank(param0->hblanks, &param0->wndParam, HBlankCB_SetCurScanlineWindowsX, screen, heapID);
 }
 
 static BOOL sub_020119F4(UnkStruct_0201109C *param0) {
-    param0->unk_24++;
+    param0->curStepFrame++;
 
-    if (param0->unk_24 >= param0->unk_20) {
-        param0->unk_24 = 0;
+    if (param0->curStepFrame >= param0->framesPerSteps) {
+        param0->curStepFrame = 0;
 
-        if ((param0->unk_1C - 1) > 0) {
-            param0->unk_1C--;
-            param0->unk_0C += param0->unk_18;
+        if ((param0->steps - 1) > 0) {
+            param0->steps--;
+            param0->x0 += param0->xStep;
             sub_02011AD8(param0);
-            SysTask_CreateOnVWaitQueue(sub_02010F00, &param0->unk_00, LOCAL_TASK_PRIORITY);
+            SysTask_CreateOnVWaitQueue(SysTask_PushWndXBuffers, &param0->wndParam, LOCAL_TASK_PRIORITY);
         } else {
-            RequestDisableScreenHBlank(param0->unk_34, param0->unk_00.screen, param0->heapID);
+            RequestDisableScreenHBlank(param0->hblanks, param0->wndParam.screen, param0->heapID);
             return TRUE;
         }
     }
@@ -2093,62 +2094,62 @@ static BOOL sub_020119F4(UnkStruct_0201109C *param0) {
     return FALSE;
 }
 
-static void sub_02011A44(int param0, int param1, int param2, int param3, int *param4, int *param5) {
-    fx32 v0;
-    fx32 v1;
-    fx32 v2;
+static void sub_02011A44(int x0, int x1, int y0, int vcount, int *x0Out, int *x1Out) {
+    fx32 x;
+    fx32 y;
+    fx32 r;
 
-    v0 = param0 / 128;
-    v1 = param3 - param2;
+    x = x0 / 128;
+    y = vcount - y0;
 
-    if (v1 < 0) {
-        v1 = -v1;
+    if (y < 0) {
+        y = -y;
     }
 
-    if (v1 >= v0) {
-        *param4 = 0;
-        *param5 = 0;
+    if (y >= x) {
+        *x0Out = 0;
+        *x1Out = 0;
     } else {
-        v1 <<= FX32_SHIFT;
-        v0 <<= FX32_SHIFT;
-        v2 = FX_Sqrt(FX_Mul(v0, v0) - FX_Mul(v1, v1));
-        v2 >>= FX32_SHIFT;
+        y <<= FX32_SHIFT;
+        x <<= FX32_SHIFT;
+        r = FX_Sqrt(FX_Mul(x, x) - FX_Mul(y, y));
+        r >>= FX32_SHIFT;
 
-        *param4 = param1 - v2;
+        *x0Out = x1 - r;
 
-        if (*param4 < 0) {
-            *param4 = 0;
+        if (*x0Out < 0) {
+            *x0Out = 0;
         }
 
-        *param5 = *param4 + (v2 * 2);
+        *x1Out = *x0Out + (r * 2);
 
-        if (*param5 > 255) {
-            *param5 = 255;
+        if (*x1Out > 255) {
+            *x1Out = 255;
         }
     }
 }
 
 static void sub_02011AD8(UnkStruct_0201109C *param0) {
-    CustomHBlankWindowParam *v0 = &param0->unk_00;
-    int v1;
-    int v2;
-    int v3;
-    UnkStruct_02010FC0 *v5 = sub_02010EE0(v0, 0);
+    CustomHBlankWindowParam *hblankWndParam = &param0->wndParam;
+    int i;
+    int x0;
+    int x1;
+    HBlankWndXBuffers *buffers = HBlankWndParam_GetWindowBufferByIndex(hblankWndParam, 0);
 
-    for (v1 = 0; v1 < 192; v1++) {
-        if (v1 <= param0->unk_14) {
-            sub_02011A44(param0->unk_0C, param0->unk_10, param0->unk_14, v1, &v2, &v3);
+    for (i = 0; i < 192; i++) {
+        if (i <= param0->y) {
+            sub_02011A44(param0->x0, param0->x1, param0->y, i, &x0, &x1);
         } else {
-            if (v1 <= (param0->unk_14 * 2)) {
-                v2 = v5->wndX[0][(param0->unk_14 * 2) - v1];
-                v3 = v5->wndX[1][(param0->unk_14 * 2) - v1];
+            if (i <= (param0->y * 2)) {
+                x0 = buffers->nextFrameWndX[0][(param0->y * 2) - i];
+                x1 = buffers->nextFrameWndX[1][(param0->y * 2) - i];
             } else {
-                sub_02011A44(param0->unk_0C, param0->unk_10, param0->unk_14, v1, &v2, &v3);
+                sub_02011A44(param0->x0, param0->x1, param0->y, i, &x0, &x1);
             }
         }
 
-        v5->wndX[0][v1] = v2;
-        v5->wndX[1][v1] = v3;
+        buffers->nextFrameWndX[0][i] = x0;
+        buffers->nextFrameWndX[1][i] = x1;
     }
 }
 
@@ -2174,12 +2175,12 @@ static BOOL sub_02011B94(ScreenFade *fade) {
         v1 = sub_02011CB8(v0);
 
         if (v1 == 1) {
-            FadeFinish_SimpleWipeInDirection(v0->deferToVBlank, v0->unk_24, fade->screen);
+            FadeFinish_VerticalWipe(v0->deferToVBlank, v0->hwSettings, fade->screen);
             fade->state++;
         }
         break;
     case 2:
-        sub_02010EC8(&v0->hblankWndParam);
+        HBlankWndParam_FreeBuffers(&v0->hblankWndParam);
         Heap_Free(fade->data);
         fade->data = NULL;
         fade->state++;
@@ -2196,26 +2197,26 @@ static BOOL sub_02011B94(ScreenFade *fade) {
     return v2;
 }
 
-static void sub_02011BF0(UnkStruct_02011360 *param0, const UnkStruct_0200FC2C *param1, int param2, int param3, enum GFScreen screen, HardwareWindowSettings *hwSettings, ScreenFadeHBlanks *param6, enum HeapID heapID) {
-    UnkStruct_02010FC0 *v0;
+static void sub_02011BF0(UnkStruct_02011360 *param0, const UnkStruct_0200FC2C *param1, int param2, int param3, enum GFScreen screen, HardwareWindowSettings *hwSettings, ScreenFadeHBlanks *hblanks, enum HeapID heapID) {
+    HBlankWndXBuffers *v0;
 
     param0->unk_10 = sub_02010A6C(param1->unk_00, param1->unk_02, param2);
-    sub_02010E64(&param0->hblankWndParam, param1->windowID, screen, heapID);
+    HBlankWndParam_AllocBuffers(&param0->hblankWndParam, param1->windowID, screen, heapID);
 
     param0->unk_0C = param1->unk_00 * 128;
     param0->unk_14 = param2;
     param0->unk_18 = param3;
     param0->unk_1C = 0;
-    param0->unk_24 = hwSettings;
-    param0->hblanks = param6;
+    param0->hwSettings = hwSettings;
+    param0->hblanks = hblanks;
     param0->heapID = heapID;
-    param0->deferToVBlank = param1->unk_07;
+    param0->deferToVBlank = param1->deferToVBlank;
 
     sub_02011D08(param0);
-    SysTask_CreateOnVWaitQueue(sub_02010F00, &param0->hblankWndParam, LOCAL_TASK_PRIORITY);
+    SysTask_CreateOnVWaitQueue(SysTask_PushWndXBuffers, &param0->hblankWndParam, LOCAL_TASK_PRIORITY);
 
-    v0 = sub_02010EE0(&param0->hblankWndParam, 0);
-    sub_02010F84(hwSettings, (GXBlendPlaneMask)param1->wndInside, (GXBlendPlaneMask)param1->wndOutside, (enum HardwareWindow)param1->windowID, (enum GFScreen)screen, v0->wndX[0][0], 0, v0->wndX[1][0], 192, param0->deferToVBlank);
+    v0 = HBlankWndParam_GetWindowBufferByIndex(&param0->hblankWndParam, 0);
+    sub_02010F84(hwSettings, (GXBlendPlaneMask)param1->wndInside, (GXBlendPlaneMask)param1->wndOutside, (enum HardwareWindow)param1->windowID, (enum GFScreen)screen, v0->nextFrameWndX[0][0], 0, v0->nextFrameWndX[1][0], 192, param0->deferToVBlank);
 
     if (param1->windowID == HW_WINDOW_WND0) {
         sub_02011068(hwSettings, GX_WNDMASK_W0, screen, param0->deferToVBlank);
@@ -2223,7 +2224,7 @@ static void sub_02011BF0(UnkStruct_02011360 *param0, const UnkStruct_0200FC2C *p
         sub_02011068(hwSettings, GX_WNDMASK_W1, screen, param0->deferToVBlank);
     }
 
-    RequestEnableScreenHBlank(param0->hblanks, &param0->hblankWndParam, sub_02010C38, screen, heapID);
+    RequestEnableScreenHBlank(param0->hblanks, &param0->hblankWndParam, HBlankCB_SetCurScanlineWindowsX, screen, heapID);
 }
 
 static BOOL sub_02011CB8(UnkStruct_02011360 *param0) {
@@ -2236,7 +2237,7 @@ static BOOL sub_02011CB8(UnkStruct_02011360 *param0) {
             param0->unk_14--;
             param0->unk_0C += param0->unk_10;
             sub_02011D08(param0);
-            SysTask_CreateOnVWaitQueue(sub_02010F00, &param0->hblankWndParam, LOCAL_TASK_PRIORITY);
+            SysTask_CreateOnVWaitQueue(SysTask_PushWndXBuffers, &param0->hblankWndParam, LOCAL_TASK_PRIORITY);
         } else {
             RequestDisableScreenHBlank(param0->hblanks, param0->hblankWndParam.screen, param0->heapID);
             return TRUE;
@@ -2249,12 +2250,12 @@ static BOOL sub_02011CB8(UnkStruct_02011360 *param0) {
 static void sub_02011D08(UnkStruct_02011360 *param0) {
     int v0;
     int v3[192];
-    UnkStruct_02010FC0 *v4 = sub_02010EE0(&param0->hblankWndParam, 0);
+    HBlankWndXBuffers *v4 = HBlankWndParam_GetWindowBufferByIndex(&param0->hblankWndParam, 0);
     sub_02010A00(param0->unk_0C / 128, v3, 192, 0);
 
     for (v0 = 0; v0 < 192; v0++) {
-        v4->wndX[0][v0] = sub_02010A7C(128, -v3[v0]);
-        v4->wndX[1][v0] = sub_02010A7C(128, v3[v0]);
+        v4->nextFrameWndX[0][v0] = sub_02010A7C(128, -v3[v0]);
+        v4->nextFrameWndX[1][v0] = sub_02010A7C(128, v3[v0]);
     }
 }
 
@@ -2280,12 +2281,12 @@ static BOOL sub_02011D98(ScreenFade *fade) {
         v1 = sub_02011EC0(v0);
 
         if (v1 == 1) {
-            FadeFinish_SimpleWipeInDirection(v0->unk_24, v0->unk_28, fade->screen);
+            FadeFinish_VerticalWipe(v0->deferToVBlank, v0->hwSettings, fade->screen);
             fade->state++;
         }
         break;
     case 2:
-        sub_02010EC8(&v0->unk_00);
+        HBlankWndParam_FreeBuffers(&v0->unk_00);
         Heap_Free(fade->data);
         fade->data = NULL;
         fade->state++;
@@ -2299,14 +2300,14 @@ static BOOL sub_02011D98(ScreenFade *fade) {
     return v2;
 }
 
-static void sub_02011DEC(UnkStruct_02011568 *param0, const UnkStruct_0200FD34 *param1, int param2, int param3, enum GFScreen screen, HardwareWindowSettings *param5, ScreenFadeHBlanks *param6, enum HeapID heapID) {
+static void sub_02011DEC(UnkStruct_02011568 *param0, const UnkStruct_0200FD34 *param1, int param2, int param3, enum GFScreen screen, HardwareWindowSettings *hwSettings, ScreenFadeHBlanks *hblanks, enum HeapID heapID) {
     int v0;
-    UnkStruct_02010FC0 *v1;
+    HBlankWndXBuffers *v1;
 
     v0 = (param1->unk_02 - param1->unk_00);
     v0 /= param2;
 
-    sub_02010E64(&param0->unk_00, param1->windowID, screen, heapID);
+    HBlankWndParam_AllocBuffers(&param0->unk_00, param1->windowID, screen, heapID);
 
     param0->unk_0C = 128 * FX32_ONE;
     param0->unk_10 = param1->unk_00;
@@ -2314,24 +2315,24 @@ static void sub_02011DEC(UnkStruct_02011568 *param0, const UnkStruct_0200FD34 *p
     param0->unk_18 = param2;
     param0->unk_1C = param3;
     param0->unk_20 = 0;
-    param0->unk_28 = param5;
-    param0->unk_2C = param6;
+    param0->hwSettings = hwSettings;
+    param0->hblanks = hblanks;
     param0->heapID = heapID;
-    param0->unk_24 = param1->unk_07;
+    param0->deferToVBlank = param1->deferToVBlank;
 
     sub_02011F10(param0);
-    SysTask_CreateOnVWaitQueue(sub_02010F00, &param0->unk_00, LOCAL_TASK_PRIORITY);
+    SysTask_CreateOnVWaitQueue(SysTask_PushWndXBuffers, &param0->unk_00, LOCAL_TASK_PRIORITY);
 
-    v1 = sub_02010EE0(&param0->unk_00, 0);
-    sub_02010F84(param5, (GXBlendPlaneMask)param1->wndInside, (GXBlendPlaneMask)param1->wndOutside, (enum HardwareWindow)param1->windowID, (enum GFScreen)screen, v1->wndX[0][96], 0, v1->wndX[1][96], 192, param0->unk_24);
+    v1 = HBlankWndParam_GetWindowBufferByIndex(&param0->unk_00, 0);
+    sub_02010F84(hwSettings, (GXBlendPlaneMask)param1->wndInside, (GXBlendPlaneMask)param1->wndOutside, (enum HardwareWindow)param1->windowID, (enum GFScreen)screen, v1->nextFrameWndX[0][96], 0, v1->nextFrameWndX[1][96], 192, param0->deferToVBlank);
 
     if (param1->windowID == 0) {
-        sub_02011068(param5, GX_WNDMASK_W0, screen, param0->unk_24);
+        sub_02011068(hwSettings, GX_WNDMASK_W0, screen, param0->deferToVBlank);
     } else {
-        sub_02011068(param5, GX_WNDMASK_W1, screen, param0->unk_24);
+        sub_02011068(hwSettings, GX_WNDMASK_W1, screen, param0->deferToVBlank);
     }
 
-    RequestEnableScreenHBlank(param0->unk_2C, &param0->unk_00, sub_02010C38, screen, heapID);
+    RequestEnableScreenHBlank(param0->hblanks, &param0->unk_00, HBlankCB_SetCurScanlineWindowsX, screen, heapID);
 }
 
 static BOOL sub_02011EC0(UnkStruct_02011568 *param0) {
@@ -2344,9 +2345,9 @@ static BOOL sub_02011EC0(UnkStruct_02011568 *param0) {
             param0->unk_18--;
             param0->unk_10 += param0->unk_14;
             sub_02011F10(param0);
-            SysTask_CreateOnVWaitQueue(sub_02010F00, &param0->unk_00, LOCAL_TASK_PRIORITY);
+            SysTask_CreateOnVWaitQueue(SysTask_PushWndXBuffers, &param0->unk_00, LOCAL_TASK_PRIORITY);
         } else {
-            RequestDisableScreenHBlank(param0->unk_2C, param0->unk_00.screen, param0->heapID);
+            RequestDisableScreenHBlank(param0->hblanks, param0->unk_00.screen, param0->heapID);
             return TRUE;
         }
     }
@@ -2363,7 +2364,7 @@ static void sub_02011F10(UnkStruct_02011568 *param0) {
     int v5;
     int v6;
     int v7, v8;
-    UnkStruct_02010FC0 *v9 = sub_02010EE0(&param0->unk_00, 0);
+    HBlankWndXBuffers *v9 = HBlankWndParam_GetWindowBufferByIndex(&param0->unk_00, 0);
     v5 = FX_Mul(FX_SinIdx(param0->unk_10), param0->unk_0C);
 
     v5 >>= FX32_SHIFT;
@@ -2394,10 +2395,10 @@ static void sub_02011F10(UnkStruct_02011568 *param0) {
         v7 = sub_02010A7C(128, -v6);
         v8 = sub_02010A7C(128, v6);
 
-        v9->wndX[0][v0] = v7;
-        v9->wndX[1][v0] = v8;
-        v9->wndX[0][191 - v0] = v7;
-        v9->wndX[1][191 - v0] = v8;
+        v9->nextFrameWndX[0][v0] = v7;
+        v9->nextFrameWndX[1][v0] = v8;
+        v9->nextFrameWndX[0][191 - v0] = v7;
+        v9->nextFrameWndX[1][191 - v0] = v8;
     }
 }
 
@@ -2423,13 +2424,13 @@ static BOOL sub_02012030(ScreenFade *fade) {
         v1 = sub_020121A4(v0);
 
         if (v1 == 1) {
-            FadeFinish_SimpleWipeInDirection(v0->unk_20, v0->unk_24, fade->screen);
+            FadeFinish_VerticalWipe(v0->deferToVBlank, v0->hwSettings, fade->screen);
             fade->state++;
         }
         break;
     case 2:
         sub_020121F4(v0);
-        sub_02010EC8(&v0->unk_00);
+        HBlankWndParam_FreeBuffers(&v0->unk_00);
         Heap_Free(fade->data);
         fade->data = NULL;
         fade->state++;
@@ -2446,41 +2447,41 @@ static BOOL sub_02012030(ScreenFade *fade) {
     return v2;
 }
 
-static void sub_02012090(UnkStruct_0201184C *param0, const UnkStruct_02011738 *param1, int param2, int param3, enum GFScreen screen, HardwareWindowSettings *hwSettings, ScreenFadeHBlanks *param6, enum HeapID heapID) {
+static void sub_02012090(UnkStruct_0201184C *param0, const UnkStruct_02011738 *param1, int param2, int param3, enum GFScreen screen, HardwareWindowSettings *hwSettings, ScreenFadeHBlanks *hblanks, enum HeapID heapID) {
     int v0;
-    UnkStruct_02010FC0 *v1;
+    HBlankWndXBuffers *v1;
 
-    param0->unk_0C = Heap_Alloc(heapID, sizeof(UnkStruct_0201184C_sub1) * param1->unk_08);
+    param0->unk_0C = Heap_Alloc(heapID, sizeof(UnkStruct_0201184C_sub1) * param1->num);
     GF_ASSERT(param0->unk_0C != NULL);
-    param0->unk_10 = param1->unk_08;
+    param0->unk_10 = param1->num;
 
-    for (v0 = 0; v0 < param1->unk_08; v0++) {
+    for (v0 = 0; v0 < param1->num; v0++) {
         sub_02010AB0(&param0->unk_0C[v0].unk_00, &param0->unk_0C[v0].unk_20, &param0->unk_0C[v0].unk_10, param1->unk_00 + v0, param1->unk_04 + v0, param2);
     }
 
-    sub_02010E64(&param0->unk_00, param1->windowID, screen, heapID);
+    HBlankWndParam_AllocBuffers(&param0->unk_00, param1->windowID, screen, heapID);
 
     param0->unk_14 = param2;
     param0->unk_18 = param3;
     param0->unk_1C = 0;
-    param0->unk_24 = hwSettings;
-    param0->unk_28 = param6;
+    param0->hwSettings = hwSettings;
+    param0->hblanks = hblanks;
     param0->heapID = heapID;
-    param0->unk_20 = param1->unk_0E;
+    param0->deferToVBlank = param1->deferToVBlank;
 
     sub_02012204(param0);
-    SysTask_CreateOnVWaitQueue(sub_02010F00, &param0->unk_00, LOCAL_TASK_PRIORITY);
+    SysTask_CreateOnVWaitQueue(SysTask_PushWndXBuffers, &param0->unk_00, LOCAL_TASK_PRIORITY);
 
-    v1 = sub_02010EE0(&param0->unk_00, 0);
-    sub_02010F84(hwSettings, (GXBlendPlaneMask)param1->wndInside, (GXBlendPlaneMask)param1->wndOutside, (enum HardwareWindow)param1->windowID, screen, v1->wndX[0][0], 0, v1->wndX[1][0], 192, param0->unk_20);
+    v1 = HBlankWndParam_GetWindowBufferByIndex(&param0->unk_00, 0);
+    sub_02010F84(hwSettings, (GXBlendPlaneMask)param1->wndInside, (GXBlendPlaneMask)param1->wndOutside, (enum HardwareWindow)param1->windowID, screen, v1->nextFrameWndX[0][0], 0, v1->nextFrameWndX[1][0], 192, param0->deferToVBlank);
 
     if (param1->windowID == 0) {
-        sub_02011068(param0->unk_24, GX_WNDMASK_W0, screen, param0->unk_20);
+        sub_02011068(param0->hwSettings, GX_WNDMASK_W0, screen, param0->deferToVBlank);
     } else {
-        sub_02011068(param0->unk_24, GX_WNDMASK_W1, screen, param0->unk_20);
+        sub_02011068(param0->hwSettings, GX_WNDMASK_W1, screen, param0->deferToVBlank);
     }
 
-    RequestEnableScreenHBlank(param0->unk_28, &param0->unk_00, sub_02010C38, screen, heapID);
+    RequestEnableScreenHBlank(param0->hblanks, &param0->unk_00, HBlankCB_SetCurScanlineWindowsX, screen, heapID);
 }
 
 static BOOL sub_020121A4(UnkStruct_0201184C *param0) {
@@ -2493,9 +2494,9 @@ static BOOL sub_020121A4(UnkStruct_0201184C *param0) {
             param0->unk_14--;
             sub_02012290(param0);
             sub_02012204(param0);
-            SysTask_CreateOnVWaitQueue(sub_02010F00, &param0->unk_00, LOCAL_TASK_PRIORITY);
+            SysTask_CreateOnVWaitQueue(SysTask_PushWndXBuffers, &param0->unk_00, LOCAL_TASK_PRIORITY);
         } else {
-            RequestDisableScreenHBlank(param0->unk_28, param0->unk_00.screen, param0->heapID);
+            RequestDisableScreenHBlank(param0->hblanks, param0->unk_00.screen, param0->heapID);
             return TRUE;
         }
     }
@@ -2510,8 +2511,8 @@ static void sub_020121F4(UnkStruct_0201184C *param0) {
 
 static void sub_02012204(UnkStruct_0201184C *param0) {
     int v0;
-    UnkStruct_02010FC0 *v1 = sub_02010EE0(&param0->unk_00, 0);
-    memset(v1->wndX, 0, 768);
+    HBlankWndXBuffers *v1 = HBlankWndParam_GetWindowBufferByIndex(&param0->unk_00, 0);
+    memset(v1->nextFrameWndX, 0, 768);
 
     for (v0 = (param0->unk_10 - 1); v0 >= 0; v0--) {
         sub_02012238(&param0->unk_00, &param0->unk_0C[v0].unk_00);
@@ -2520,10 +2521,10 @@ static void sub_02012204(UnkStruct_0201184C *param0) {
 
 static void sub_02012238(CustomHBlankWindowParam *param0, UnkStruct_020101B0 *param1) {
     int v0;
-    UnkStruct_02010FC0 *v1;
+    HBlankWndXBuffers *v1;
     UnkStruct_020101B0 v2;
 
-    v1 = sub_02010EE0(param0, 0);
+    v1 = HBlankWndParam_GetWindowBufferByIndex(param0, 0);
 
     v2.x0 = param1->x0 / 128;
     v2.y0 = param1->y0 / 128;
@@ -2531,8 +2532,8 @@ static void sub_02012238(CustomHBlankWindowParam *param0, UnkStruct_020101B0 *pa
     v2.y1 = param1->y1 / 128;
 
     for (v0 = v2.y0; v0 < v2.y1; v0++) {
-        v1->wndX[0][v0] = v2.x0;
-        v1->wndX[1][v0] = v2.x1;
+        v1->nextFrameWndX[0][v0] = v2.x0;
+        v1->nextFrameWndX[1][v0] = v2.x1;
     }
 }
 
@@ -2568,13 +2569,13 @@ static BOOL sub_020122F8(ScreenFade *fade) {
         v1 = sub_02012454(v0);
 
         if (v1 == 1) {
-            FadeFinish_SimpleWipeInDirection(v0->deferToVBlank, v0->hwSettings, fade->screen);
+            FadeFinish_VerticalWipe(v0->deferToVBlank, v0->hwSettings, fade->screen);
             fade->state++;
         }
         break;
     case 2:
         sub_020124AC(v0);
-        sub_02010EC8(&v0->unk_00);
+        HBlankWndParam_FreeBuffers(&v0->unk_00);
         Heap_Free(fade->data);
         fade->data = NULL;
         fade->state++;
@@ -2591,36 +2592,36 @@ static BOOL sub_020122F8(ScreenFade *fade) {
     return v2;
 }
 
-static void sub_02012358(UnkStruct_02011AFC *param0, UnkStruct_0200FEA4 *param1, int param2, int param3, enum GFScreen screen, HardwareWindowSettings *hwSettings, ScreenFadeHBlanks *param6, enum HeapID heapID) {
-    UnkStruct_02010FC0 *v0;
-    UnkStruct_02010FC0 *v1;
+static void sub_02012358(UnkStruct_02011AFC *param0, UnkStruct_0200FEA4 *param1, int param2, int param3, enum GFScreen screen, HardwareWindowSettings *hwSettings, ScreenFadeHBlanks *hblank, enum HeapID heapID) {
+    HBlankWndXBuffers *v0;
+    HBlankWndXBuffers *v1;
 
     param0->unk_0C.unk_00 = 0;
     param0->unk_0C.unk_04 = param1->unk_00;
     param0->unk_0C.unk_08 = param1->unk_02 - param1->unk_00;
 
-    sub_02010E64(&param0->unk_00, 2, screen, heapID);
+    HBlankWndParam_AllocBuffers(&param0->unk_00, 2, screen, heapID);
 
     param0->unk_18 = param2;
     param0->unk_1C = 0;
     param0->unk_20 = param3;
     param0->unk_24 = 0;
     param0->hwSettings = hwSettings;
-    param0->hblanks = param6;
+    param0->hblanks = hblank;
     param0->heapID = heapID;
     param0->deferToVBlank = param1->deferToVBlank;
 
     sub_020125D4(&param0->unk_0C, param0->unk_1C, param0->unk_18);
     sub_020124B0(param0);
-    SysTask_CreateOnVWaitQueue(sub_02010F00, &param0->unk_00, LOCAL_TASK_PRIORITY);
+    SysTask_CreateOnVWaitQueue(SysTask_PushWndXBuffers, &param0->unk_00, LOCAL_TASK_PRIORITY);
 
-    v0 = sub_02010EE0(&param0->unk_00, 0);
-    v1 = sub_02010EE0(&param0->unk_00, 1);
+    v0 = HBlankWndParam_GetWindowBufferByIndex(&param0->unk_00, 0);
+    v1 = HBlankWndParam_GetWindowBufferByIndex(&param0->unk_00, 1);
 
-    sub_02010F84(hwSettings, (GXBlendPlaneMask)param1->wndInside, (GXBlendPlaneMask)param1->wndOutside, HW_WINDOW_WND0, (enum GFScreen)screen, v0->wndX[0][0], 0, v0->wndX[1][0], 192, param0->deferToVBlank);
-    sub_02010F84(hwSettings, (GXBlendPlaneMask)param1->wndInside, (GXBlendPlaneMask)param1->wndOutside, HW_WINDOW_WND1, (enum GFScreen)screen, v1->wndX[0][0], 0, v1->wndX[1][0], 192, param0->deferToVBlank);
+    sub_02010F84(hwSettings, (GXBlendPlaneMask)param1->wndInside, (GXBlendPlaneMask)param1->wndOutside, HW_WINDOW_WND0, (enum GFScreen)screen, v0->nextFrameWndX[0][0], 0, v0->nextFrameWndX[1][0], 192, param0->deferToVBlank);
+    sub_02010F84(hwSettings, (GXBlendPlaneMask)param1->wndInside, (GXBlendPlaneMask)param1->wndOutside, HW_WINDOW_WND1, (enum GFScreen)screen, v1->nextFrameWndX[0][0], 0, v1->nextFrameWndX[1][0], 192, param0->deferToVBlank);
     sub_02011068(hwSettings, (GXWndMask)(GX_WNDMASK_W0 | GX_WNDMASK_W1), screen, param0->deferToVBlank);
-    RequestEnableScreenHBlank(param0->hblanks, &param0->unk_00, sub_02010C38, screen, heapID);
+    RequestEnableScreenHBlank(param0->hblanks, &param0->unk_00, HBlankCB_SetCurScanlineWindowsX, screen, heapID);
 }
 
 static BOOL sub_02012454(UnkStruct_02011AFC *param0) {
@@ -2634,7 +2635,7 @@ static BOOL sub_02012454(UnkStruct_02011AFC *param0) {
 
             sub_020125D4(&param0->unk_0C, param0->unk_1C, param0->unk_18);
             sub_020124B0(param0);
-            SysTask_CreateOnVWaitQueue(sub_02010F00, &param0->unk_00, LOCAL_TASK_PRIORITY);
+            SysTask_CreateOnVWaitQueue(SysTask_PushWndXBuffers, &param0->unk_00, LOCAL_TASK_PRIORITY);
         } else {
             RequestDisableScreenHBlank(param0->hblanks, param0->unk_00.screen, param0->heapID);
             return TRUE;
@@ -2649,15 +2650,15 @@ static void sub_020124AC(UnkStruct_02011AFC *param0) {
 }
 
 static void sub_020124B0(UnkStruct_02011AFC *param0) {
-    UnkStruct_02010FC0 *v0;
-    UnkStruct_02010FC0 *v1;
+    HBlankWndXBuffers *v0;
+    HBlankWndXBuffers *v1;
     u16 v2;
     int v3, v4;
     int v5;
 
     v2 = param0->unk_0C.unk_00 % ((90 * 0xffff) / 360);
-    v0 = sub_02010EE0(&param0->unk_00, 0);
-    v1 = sub_02010EE0(&param0->unk_00, 1);
+    v0 = HBlankWndParam_GetWindowBufferByIndex(&param0->unk_00, 0);
+    v1 = HBlankWndParam_GetWindowBufferByIndex(&param0->unk_00, 1);
 
     for (v5 = 0; v5 < 96; v5++) {
         if (param0->unk_0C.unk_00 < ((90 * 0xffff) / 360)) {
@@ -2668,27 +2669,27 @@ static void sub_020124B0(UnkStruct_02011AFC *param0) {
                 v4 = 127;
             }
 
-            v0->wndX[0][191 - v5] = v3 - v4;
-            v0->wndX[1][191 - v5] = v3;
+            v0->nextFrameWndX[0][191 - v5] = v3 - v4;
+            v0->nextFrameWndX[1][191 - v5] = v3;
 
-            v1->wndX[0][v5] = v3;
-            v1->wndX[1][v5] = v3 + v4;
+            v1->nextFrameWndX[0][v5] = v3;
+            v1->nextFrameWndX[1][v5] = v3 + v4;
         } else {
-            v0->wndX[0][191 - v5] = 0;
-            v0->wndX[1][191 - v5] = 128;
+            v0->nextFrameWndX[0][191 - v5] = 0;
+            v0->nextFrameWndX[1][191 - v5] = 128;
 
-            v1->wndX[0][v5] = 128;
-            v1->wndX[1][v5] = 255;
+            v1->nextFrameWndX[0][v5] = 128;
+            v1->nextFrameWndX[1][v5] = 255;
         }
     }
 
     for (v5 = 96; v5 < 192; v5++) {
         if (param0->unk_0C.unk_00 < ((90 * 0xffff) / 360)) {
-            v0->wndX[0][191 - v5] = 128;
-            v0->wndX[1][191 - v5] = 128;
+            v0->nextFrameWndX[0][191 - v5] = 128;
+            v0->nextFrameWndX[1][191 - v5] = 128;
 
-            v1->wndX[0][v5] = 128;
-            v1->wndX[1][v5] = 128;
+            v1->nextFrameWndX[0][v5] = 128;
+            v1->nextFrameWndX[1][v5] = 128;
         } else {
             v3 = sub_020109D8(((90 * 0xffff) / 360) - v2, v5 - 96);
 
@@ -2696,11 +2697,11 @@ static void sub_020124B0(UnkStruct_02011AFC *param0) {
                 v3 = 127;
             }
 
-            v0->wndX[0][191 - v5] = 0;
-            v0->wndX[1][191 - v5] = 128 - v3;
+            v0->nextFrameWndX[0][191 - v5] = 0;
+            v0->nextFrameWndX[1][191 - v5] = 128 - v3;
 
-            v1->wndX[0][v5] = 128 + v3;
-            v1->wndX[1][v5] = 255;
+            v1->nextFrameWndX[0][v5] = 128 + v3;
+            v1->nextFrameWndX[1][v5] = 255;
         }
     }
 }
@@ -2736,13 +2737,13 @@ static BOOL sub_0201262C(ScreenFade *fade) {
         v1 = sub_0201275C(v0);
 
         if (v1 == 1) {
-            FadeFinish_SimpleWipeInDirection(v0->deferToVBlank, v0->hwSettings, fade->screen);
+            FadeFinish_VerticalWipe(v0->deferToVBlank, v0->hwSettings, fade->screen);
             fade->state++;
         }
         break;
     case 2:
         sub_020127B4(v0);
-        sub_02010EC8(&v0->unk_00);
+        HBlankWndParam_FreeBuffers(&v0->unk_00);
         Heap_Free(fade->data);
         fade->data = NULL;
         fade->state++;
@@ -2759,35 +2760,35 @@ static BOOL sub_0201262C(ScreenFade *fade) {
     return v2;
 }
 
-static void sub_0201268C(UnkStruct_02011E04 *param0, UnkStruct_0200FF30 *param1, int param2, int param3, enum GFScreen screen, HardwareWindowSettings *hwSettings, ScreenFadeHBlanks *param6, enum HeapID heapID) {
-    UnkStruct_02010FC0 *v0;
-    UnkStruct_02010FC0 *v1;
+static void sub_0201268C(UnkStruct_02011E04 *param0, UnkStruct_0200FF30 *param1, int param2, int param3, enum GFScreen screen, HardwareWindowSettings *hwSettings, ScreenFadeHBlanks *hblanks, enum HeapID heapID) {
+    HBlankWndXBuffers *v0;
+    HBlankWndXBuffers *v1;
 
     param0->unk_0C.unk_00 = param1->unk_00;
     param0->unk_0C.unk_04 = param1->unk_00;
     param0->unk_0C.unk_08 = param1->unk_02 - param1->unk_00;
 
-    sub_02010E64(&param0->unk_00, 2, screen, heapID);
+    HBlankWndParam_AllocBuffers(&param0->unk_00, 2, screen, heapID);
 
     param0->unk_18 = param2;
     param0->unk_1C = 0;
     param0->unk_20 = param3;
     param0->unk_24 = 0;
     param0->hwSettings = hwSettings;
-    param0->hblanks = param6;
+    param0->hblanks = hblanks;
     param0->heapID = heapID;
     param0->deferToVBlank = param1->deferToVBlank;
 
     sub_020127B8(param0);
-    SysTask_CreateOnVWaitQueue(sub_02010F00, &param0->unk_00, LOCAL_TASK_PRIORITY);
+    SysTask_CreateOnVWaitQueue(SysTask_PushWndXBuffers, &param0->unk_00, LOCAL_TASK_PRIORITY);
 
-    v0 = sub_02010EE0(&param0->unk_00, 0);
-    v1 = sub_02010EE0(&param0->unk_00, 1);
+    v0 = HBlankWndParam_GetWindowBufferByIndex(&param0->unk_00, 0);
+    v1 = HBlankWndParam_GetWindowBufferByIndex(&param0->unk_00, 1);
 
     sub_02010F84(hwSettings, (GXBlendPlaneMask)param1->wndInside, (GXBlendPlaneMask)param1->wndOutside, HW_WINDOW_WND0, (enum GFScreen)screen, 0, 0, 255, 192, param0->deferToVBlank);
     sub_02010F84(hwSettings, (GXBlendPlaneMask)param1->wndInside, (GXBlendPlaneMask)param1->wndOutside, HW_WINDOW_WND1, (enum GFScreen)screen, 0, 0, 255, 192, param0->deferToVBlank);
     sub_02011068(hwSettings, (GXWndMask)(GX_WNDMASK_W0 | GX_WNDMASK_W1), screen, param0->deferToVBlank);
-    RequestEnableScreenHBlank(param0->hblanks, &param0->unk_00, sub_02010C38, screen, heapID);
+    RequestEnableScreenHBlank(param0->hblanks, &param0->unk_00, HBlankCB_SetCurScanlineWindowsX, screen, heapID);
 }
 
 static BOOL sub_0201275C(UnkStruct_02011E04 *param0) {
@@ -2801,7 +2802,7 @@ static BOOL sub_0201275C(UnkStruct_02011E04 *param0) {
 
             sub_02012884(&param0->unk_0C, param0->unk_1C, param0->unk_18);
             sub_020127B8(param0);
-            SysTask_CreateOnVWaitQueue(sub_02010F00, &param0->unk_00, LOCAL_TASK_PRIORITY);
+            SysTask_CreateOnVWaitQueue(SysTask_PushWndXBuffers, &param0->unk_00, LOCAL_TASK_PRIORITY);
         } else {
             RequestDisableScreenHBlank(param0->hblanks, param0->unk_00.screen, param0->heapID);
             return TRUE;
@@ -2816,15 +2817,15 @@ static void sub_020127B4(UnkStruct_02011E04 *param0) {
 }
 
 static void sub_020127B8(UnkStruct_02011E04 *param0) {
-    UnkStruct_02010FC0 *v0;
-    UnkStruct_02010FC0 *v1;
+    HBlankWndXBuffers *v0;
+    HBlankWndXBuffers *v1;
     u16 v2;
     int v3, v4;
     int v5;
 
     v2 = param0->unk_0C.unk_00;
-    v0 = sub_02010EE0(&param0->unk_00, 0);
-    v1 = sub_02010EE0(&param0->unk_00, 1);
+    v0 = HBlankWndParam_GetWindowBufferByIndex(&param0->unk_00, 0);
+    v1 = HBlankWndParam_GetWindowBufferByIndex(&param0->unk_00, 1);
 
     for (v5 = 0; v5 < 96; v5++) {
         v3 = sub_020109D8(v2, 96 - v5);
@@ -2838,17 +2839,17 @@ static void sub_020127B8(UnkStruct_02011E04 *param0) {
             v4 = 127;
         }
 
-        v0->wndX[0][v5] = 128 - v4;
-        v0->wndX[1][v5] = 128 - v3;
+        v0->nextFrameWndX[0][v5] = 128 - v4;
+        v0->nextFrameWndX[1][v5] = 128 - v3;
 
-        v0->wndX[0][191 - v5] = 128 - v4;
-        v0->wndX[1][191 - v5] = 128 - v3;
+        v0->nextFrameWndX[0][191 - v5] = 128 - v4;
+        v0->nextFrameWndX[1][191 - v5] = 128 - v3;
 
-        v1->wndX[0][v5] = 128 + v3;
-        v1->wndX[1][v5] = 128 + v4;
+        v1->nextFrameWndX[0][v5] = 128 + v3;
+        v1->nextFrameWndX[1][v5] = 128 + v4;
 
-        v1->wndX[0][191 - v5] = 128 + v3;
-        v1->wndX[1][191 - v5] = 128 + v4;
+        v1->nextFrameWndX[0][191 - v5] = 128 + v3;
+        v1->nextFrameWndX[1][191 - v5] = 128 + v4;
     }
 }
 
@@ -2859,36 +2860,36 @@ static void sub_02012884(UnkStruct_02011F2C *param0, int param1, int param2) {
     param0->unk_00 = v0 + param0->unk_04;
 }
 
-static void BeginFade_SimpleWipeInDirection(ScreenFade *fade, FadeTemplate_SimpleWipeInDirection *param1) {
-    FadeStruct_SimpleWipeInDirection *data;
+static void BeginFade_VerticalWipe(ScreenFade *fade, FadeTemplate_VerticalWipe *param1) {
+    FadeStruct_VerticalWipe *data;
 
-    fade->data = Heap_Alloc(fade->heapID, sizeof(FadeStruct_SimpleWipeInDirection));
-    memset(fade->data, 0, sizeof(FadeStruct_SimpleWipeInDirection));
+    fade->data = Heap_Alloc(fade->heapID, sizeof(FadeStruct_VerticalWipe));
+    memset(fade->data, 0, sizeof(FadeStruct_VerticalWipe));
 
     data = fade->data;
-    InitFadeStruct_SimpleWipeInDirection(data, param1, fade->steps, fade->framesPerStep, fade->screen, fade->hwSettings, fade->hblanks, fade->heapID);
+    InitFadeStruct_VerticalWipe(data, param1, fade->steps, fade->framesPerStep, fade->screen, fade->hwSettings, fade->hblanks, fade->heapID);
 
     fade->state++;
 }
 
-static BOOL RunFade_SimpleWipeInDirection(ScreenFade *fade) {
-    FadeStruct_SimpleWipeInDirection *data;
+static BOOL RunFade_VerticalWipe(ScreenFade *fade) {
+    FadeStruct_VerticalWipe *data;
     BOOL stepFinished;
     BOOL ret = FALSE;
 
-    data = (FadeStruct_SimpleWipeInDirection *)fade->data;
+    data = (FadeStruct_VerticalWipe *)fade->data;
 
     switch (fade->state) {
     case FADE_ACTIVE:
-        stepFinished = FadeStep_SimpleWipeInDirection(data);
+        stepFinished = FadeStep_VerticalWipe(data);
 
         if (stepFinished == TRUE) {
-            FadeFinish_SimpleWipeInDirection(data->unk_324, data->hwSettings, fade->screen);
+            FadeFinish_VerticalWipe(data->unk_324, data->hwSettings, fade->screen);
             fade->state++;
         }
         break;
     case FADE_CLEANUP:
-        FadeCleanup_SimpleWipeInDirection(data);
+        FadeCleanup_VerticalWipe(data);
         Heap_Free(fade->data);
         fade->data = NULL;
         fade->state++;
@@ -2905,10 +2906,10 @@ static BOOL RunFade_SimpleWipeInDirection(ScreenFade *fade) {
     return ret;
 }
 
-static void InitFadeStruct_SimpleWipeInDirection(FadeStruct_SimpleWipeInDirection *data, FadeTemplate_SimpleWipeInDirection *tmplate, int steps, int framesPerStep, enum GFScreen screen, HardwareWindowSettings *hwSettings, ScreenFadeHBlanks *hblanks, enum HeapID heapID) {
+static void InitFadeStruct_VerticalWipe(FadeStruct_VerticalWipe *data, FadeTemplate_VerticalWipe *tmplate, int steps, int framesPerStep, enum GFScreen screen, HardwareWindowSettings *hwSettings, ScreenFadeHBlanks *hblanks, enum HeapID heapID) {
     Fade_InitHBlankWindowPositionsBuffer(&data->unk_00, screen, 1, 0, 0);
 
-    if (tmplate->unk_06 == 0) {
+    if (tmplate->deferToVBlank == 0) {
         memset(data->unk_00.unk_00[0].unk_00, 1, sizeof(u8) * 192);
         memset(data->unk_00.unk_00[0].unk_C0, 1, sizeof(u8) * 192);
     } else {
@@ -2918,7 +2919,7 @@ static void InitFadeStruct_SimpleWipeInDirection(FadeStruct_SimpleWipeInDirectio
 
     data->param = tmplate->param;
     data->num = tmplate->num;
-    data->unk_324 = tmplate->unk_06;
+    data->unk_324 = tmplate->deferToVBlank;
     data->heapID = heapID;
     data->steps = steps;
     data->unk_318 = 0;
@@ -2929,16 +2930,16 @@ static void InitFadeStruct_SimpleWipeInDirection(FadeStruct_SimpleWipeInDirectio
 
     sub_020110DC(hblanks, &data->unk_00, heapID);
 
-    if (tmplate->unk_06 == 1) {
-        sub_02010F84(hwSettings, GX_BLEND_PLANEMASK_BD, (GXBlendPlaneMask)GX_BLEND_ALL, HW_WINDOW_WND0, (enum GFScreen)screen, 0, 0, 0, 0, tmplate->unk_06);
+    if (tmplate->deferToVBlank == 1) {
+        sub_02010F84(hwSettings, GX_BLEND_PLANEMASK_BD, (GXBlendPlaneMask)GX_BLEND_ALL, HW_WINDOW_WND0, (enum GFScreen)screen, 0, 0, 0, 0, tmplate->deferToVBlank);
     } else {
-        sub_02010F84(hwSettings, (GXBlendPlaneMask)GX_BLEND_ALL, GX_BLEND_PLANEMASK_BD, HW_WINDOW_WND0, (enum GFScreen)screen, 0, 0, 0, 0, tmplate->unk_06);
+        sub_02010F84(hwSettings, (GXBlendPlaneMask)GX_BLEND_ALL, GX_BLEND_PLANEMASK_BD, HW_WINDOW_WND0, (enum GFScreen)screen, 0, 0, 0, 0, tmplate->deferToVBlank);
     }
 
     sub_02011068(hwSettings, GX_WNDMASK_W0, screen, data->unk_324);
 }
 
-static BOOL FadeStep_SimpleWipeInDirection(FadeStruct_SimpleWipeInDirection *param0) {
+static BOOL FadeStep_VerticalWipe(FadeStruct_VerticalWipe *param0) {
     param0->unk_320++;
 
     if (param0->unk_320 >= param0->framesPerStep) {
@@ -2958,14 +2959,14 @@ static BOOL FadeStep_SimpleWipeInDirection(FadeStruct_SimpleWipeInDirection *par
     return FALSE;
 }
 
-static void FadeCleanup_SimpleWipeInDirection(FadeStruct_SimpleWipeInDirection *param0) {
+static void FadeCleanup_VerticalWipe(FadeStruct_VerticalWipe *param0) {
     return;
 }
 
-static void sub_02012A90(FadeStruct_SimpleWipeInDirection *param0) {
+static void sub_02012A90(FadeStruct_VerticalWipe *param0) {
     int v0;
     UnkStruct_02012174 *v1;
-    const UnkStruct_0200F898 *v2;
+    const FadePath_VerticalWipe *v2;
 
     v1 = &param0->unk_00.unk_00[0];
 
@@ -2975,7 +2976,7 @@ static void sub_02012A90(FadeStruct_SimpleWipeInDirection *param0) {
     }
 }
 
-static void sub_02012ACC(const UnkStruct_0200F898 *param0, UnkStruct_02012174 *param1, int param2, int param3) {
+static void sub_02012ACC(const FadePath_VerticalWipe *param0, UnkStruct_02012174 *param1, int param2, int param3) {
     int v0;
     int v1;
     int v2;
@@ -3049,7 +3050,7 @@ static BOOL sub_02012B80(ScreenFade *fade) {
         }
 
         if (v1 == 1) {
-            FadeFinish_SimpleWipeInDirection(fade->direction, fade->hwSettings, fade->screen);
+            FadeFinish_VerticalWipe(fade->direction, fade->hwSettings, fade->screen);
             fade->state++;
         }
         break;
@@ -3099,11 +3100,11 @@ static BOOL sub_02012C68(UnkStruct_02012290 *param0, ScreenFade *param1) {
         if (v0 == 1) {
             param0->unk_385++;
 
-            InitFadeStruct_SimpleWipeInDirection(&param0->unk_4C, &param0->unk_380->unk_0C, param0->unk_384, param1->framesPerStep, param1->screen, param1->hwSettings, param1->hblanks, param1->heapID);
+            InitFadeStruct_VerticalWipe(&param0->unk_4C, &param0->unk_380->unk_0C, param0->unk_384, param1->framesPerStep, param1->screen, param1->hwSettings, param1->hblanks, param1->heapID);
         }
         break;
     case 1:
-        v0 = FadeStep_SimpleWipeInDirection(&param0->unk_4C);
+        v0 = FadeStep_VerticalWipe(&param0->unk_4C);
 
         if (v0 == 1) {
             v1 = 1;
@@ -3128,7 +3129,7 @@ static void sub_02012CDC(UnkStruct_02012290 *param0, UnkStruct_0201006C *param1,
     param0->unk_380 = param1;
     param0->unk_386 = param1->unk_00.deferToVBlank;
 
-    InitFadeStruct_SimpleWipeInDirection(&param0->unk_4C, &param0->unk_380->unk_0C, v0, param3, screen, param5, param6, heapID);
+    InitFadeStruct_VerticalWipe(&param0->unk_4C, &param0->unk_380->unk_0C, v0, param3, screen, param5, param6, heapID);
 
     param0->unk_385 = 0;
 }
@@ -3139,7 +3140,7 @@ static BOOL sub_02012D4C(UnkStruct_02012290 *param0, ScreenFade *param1) {
 
     switch (param0->unk_385) {
     case 0:
-        v0 = FadeStep_SimpleWipeInDirection(&param0->unk_4C);
+        v0 = FadeStep_VerticalWipe(&param0->unk_4C);
 
         if (v0 == 1) {
             param0->unk_385++;
@@ -3181,12 +3182,12 @@ static BOOL sub_02012E10(ScreenFade *fade) {
     switch (fade->state) {
     case FADE_ACTIVE:
         if (sub_02012F54(data) == TRUE) {
-            FadeFinish_SimpleWipeInDirection(data->deferToVBlank, data->hwSettings, fade->screen);
+            FadeFinish_VerticalWipe(data->deferToVBlank, data->hwSettings, fade->screen);
             ++fade->state;
         }
         break;
     case FADE_CLEANUP:
-        sub_02010EC8(&data->hblankParam);
+        HBlankWndParam_FreeBuffers(&data->hblankParam);
         Heap_Free(fade->data);
         fade->data = NULL;
         ret = TRUE;
@@ -3204,12 +3205,12 @@ static BOOL sub_02012E10(ScreenFade *fade) {
 }
 
 static void sub_02012E6C(UnkHeapStruct_02012DD8 *a0, const UnkStruct_02012DD8 *a1, int steps, int framesPerStep, enum GFScreen screen, HardwareWindowSettings *hwSettings, ScreenFadeHBlanks *hblanks, enum HeapID heapID) {
-    sub_02010E64(&a0->hblankParam, a1->windowId, screen, heapID);
+    HBlankWndParam_AllocBuffers(&a0->hblankParam, a1->windowId, screen, heapID);
     a0->unk_14 = 0x7FFF80;
-    a0->x_center = a1->unk_00;
-    a0->y_center = a1->unk_02;
-    a0->angle_0 = a1->unk_04;
-    a0->angle_1 = a1->unk_04;
+    a0->x_center = a1->x;
+    a0->y_center = a1->y;
+    a0->angle_0 = a1->angle;
+    a0->angle_1 = a1->angle;
     a0->angleRate = 0xFFFF / steps;
     a0->steps = steps;
     a0->framesPerStep = framesPerStep;
@@ -3223,16 +3224,16 @@ static void sub_02012E6C(UnkHeapStruct_02012DD8 *a0, const UnkStruct_02012DD8 *a
     a0->unk_40 = TRUE;
 
     sub_020131AC(a0);
-    SysTask_CreateOnVWaitQueue(sub_02010F00, &a0->hblankParam, LOCAL_TASK_PRIORITY);
-    UnkStruct_02010FC0 *r0 = sub_02010EE0(&a0->hblankParam, 0);
+    SysTask_CreateOnVWaitQueue(SysTask_PushWndXBuffers, &a0->hblankParam, LOCAL_TASK_PRIORITY);
+    HBlankWndXBuffers *r0 = HBlankWndParam_GetWindowBufferByIndex(&a0->hblankParam, 0);
     sub_02010F84(hwSettings,
         (GXBlendPlaneMask)a1->wndInside,
         (GXBlendPlaneMask)a1->wndOutside,
         (enum HardwareWindow)a1->windowId,
         screen,
-        r0->wndX[0][0],
+        r0->nextFrameWndX[0][0],
         0,
-        r0->wndX[1][0],
+        r0->nextFrameWndX[1][0],
         192,
         a0->deferToVBlank);
     if (a1->windowId == 0) {
@@ -3240,7 +3241,7 @@ static void sub_02012E6C(UnkHeapStruct_02012DD8 *a0, const UnkStruct_02012DD8 *a
     } else {
         sub_02011068(hwSettings, GX_WNDMASK_W1, screen, a0->deferToVBlank);
     }
-    RequestEnableScreenHBlank(a0->hblanks, &a0->hblankParam, sub_02010C38, screen, heapID);
+    RequestEnableScreenHBlank(a0->hblanks, &a0->hblankParam, HBlankCB_SetCurScanlineWindowsX, screen, heapID);
 }
 
 static BOOL sub_02012F54(UnkHeapStruct_02012DD8 *a0) {
@@ -3261,7 +3262,7 @@ static BOOL sub_02012F54(UnkHeapStruct_02012DD8 *a0) {
                 a0->unk_40 = FALSE;
             }
             sub_020131AC(a0);
-            SysTask_CreateOnVWaitQueue(sub_02010F00, a0, LOCAL_TASK_PRIORITY);
+            SysTask_CreateOnVWaitQueue(SysTask_PushWndXBuffers, a0, LOCAL_TASK_PRIORITY);
         } else {
             RequestDisableScreenHBlank(a0->hblanks, a0->hblankParam.screen, a0->heapID);
             return TRUE;
@@ -3326,12 +3327,12 @@ static void sub_02013004(int unused, int x_center, int y_center, int y_cur, int 
 }
 
 static void sub_020131AC(UnkHeapStruct_02012DD8 *a0) {
-    UnkStruct_02010FC0 *r4 = sub_02010EE0(&a0->hblankParam, 0);
+    HBlankWndXBuffers *r4 = HBlankWndParam_GetWindowBufferByIndex(&a0->hblankParam, 0);
     int x0, x1;
 
     for (int i = 0; i < 192; ++i) {
         sub_02013004(a0->unk_14, a0->x_center, a0->y_center, i, a0->angle_0, a0->angle_1, &x0, &x1);
-        r4->wndX[0][i] = x0;
-        r4->wndX[1][i] = x1;
+        r4->nextFrameWndX[0][i] = x0;
+        r4->nextFrameWndX[1][i] = x1;
     }
 }
